@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Tracker</title>
+  <meta name="description" content="Local, private, offline-first gacha tracker for Arknights: Endfield, Wuthering Waves, and more.">
+  <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=pure_black_contrast_2">
+  <style>
+    /* Absolute failsafe constraint for drop avatar chips */
+    .drop-avatar-item,
+    .drops-gallery-wrap .drop-avatar-item,
+    #nte-drops-gallery .drop-avatar-item {
+      width: 52px !important;
+      height: 52px !important;
+      min-width: 52px !important;
+      max-width: 52px !important;
+      min-height: 52px !important;
+      max-height: 52px !important;
+      flex: 0 0 52px !important;
+      border-radius: 50% !important;
+      position: relative !important;
+      box-sizing: border-box !important;
+    }
+    .drop-avatar-inner,
+    .drops-gallery-wrap .drop-avatar-inner,
+    #nte-drops-gallery .drop-avatar-inner {
+      width: 52px !important;
+      height: 52px !important;
+      min-width: 52px !important;
+      max-width: 52px !important;
+      min-height: 52px !important;
+      max-height: 52px !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      position: relative !important;
+      box-sizing: border-box !important;
+    }
+    .avatar-img,
+    .drops-gallery-wrap .avatar-img,
+    #nte-drops-gallery .avatar-img {
+      width: 52px !important;
+      height: 52px !important;
+      min-width: 52px !important;
+      max-width: 52px !important;
+      min-height: 52px !important;
+      max-height: 52px !important;
+      object-fit: cover !important;
+      border-radius: 50% !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      display: block !important;
+      z-index: 2 !important;
+    }
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main Navigation">
+    <div class="sidebar-header">
+      <div class="brand-logo" id="brand-logo" onclick="handleBrandLogoClick()" title="Aether Tracker">
+        <span class="brand-monogram">AT</span>
+        <span class="brand-name">Aether Tracker</span>
+      </div>
+      <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" onclick="toggleSidebarCollapse()" title="Toggle Sidebar (Zen Mode)" aria-label="Toggle Sidebar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"/>
+          <path d="M9 3v18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Navigation</div>
+      
+      <!-- 1. Dashboard (Command Center) -->
+      <button class="nav-item active" id="nav-item-dashboard" onclick="navigateTo('dashboard')" title="Dashboard">
+        <span class="nav-icon" aria-hidden="true">⊞</span>
+        <span class="nav-label">Dashboard</span>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-section-title" style="margin-top: 18px;">Games</div>
+
+      <!-- 2. Wuthering Waves -->
+      <button class="nav-item" id="nav-item-wuwa" onclick="navigateTo('wuwa')" title="Wuthering Waves">
+        <span class="nav-icon"><img src="assets/icons/wuwa.webp" class="sidebar-game-avatar" alt="WuWa" onerror="this.outerHTML='🌊'" /></span>
+        <span class="nav-label">Wuthering Waves</span>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </button>
+
+      <!-- 3. Arknights: Endfield -->
+      <button class="nav-item" id="nav-item-endfield" onclick="navigateTo('endfield')" title="Arknights: Endfield">
+        <span class="nav-icon"><img src="assets/icons/endfield.webp" class="sidebar-game-avatar" alt="Endfield" onerror="this.outerHTML='⚔'" /></span>
+        <span class="nav-label">Arknights: Endfield</span>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </button>
+
+      <!-- 4. Neverness to Everness -->
+      <button class="nav-item" id="nav-item-nte" onclick="navigateTo('nte')" title="Neverness to Everness">
+        <span class="nav-icon"><img src="assets/icons/nte.webp" class="sidebar-game-avatar" alt="NTE" onerror="this.outerHTML='🎲'" /></span>
+        <span class="nav-label">Neverness to Everness</span>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </button>
+
+      <!-- 5. Silver Palace -->
+      <button class="nav-item" id="nav-item-silver_palace" onclick="navigateTo('silver_palace')" title="Silver Palace">
+        <span class="nav-icon"><img src="assets/icons/silver_palace.webp" class="sidebar-game-avatar" alt="Silver Palace" onerror="this.outerHTML='🕵️'" /></span>
+        <span class="nav-label">Silver Palace</span>
+        <span class="nav-indicator" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <div class="connection-status">
+        <span class="status-dot online" id="status-dot"></span>
+        <span class="status-text" id="status-text">127.0.0.1:8000</span>
+      </div>
+      <div class="cloud-sync-status" id="cloud-sync-status" style="display: none; cursor: pointer;" onclick="openD1HistoryModal()" title="Cloudflare D1 Auto-Sync & Version History (Click to view rollback snapshots)">
+        <span class="cloud-sync-dot"></span>
+        <span class="cloud-sync-label">☁️ D1 History &amp; Sync</span>
+      </div>
+      <div class="privacy-note">🔒 Local &amp; Private</div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content Area ── -->
+  <div class="main-wrapper">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="breadcrumbs" id="breadcrumbs">
+        <span class="breadcrumb-item">Overview</span>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current" id="breadcrumb-current">Dashboard</span>
+      </div>
+      <div class="top-bar-actions">
+        <button class="top-bar-btn" id="top-export-btn" onclick="openExportModal()" title="Export & Backup Pull History">
+          <span class="btn-icon">📤</span>
+          <span class="btn-text">Export / Backup</span>
+        </button>
+        <button class="top-bar-btn" id="top-import-btn" onclick="openImportModal()" title="Import & Restore Pull History">
+          <span class="btn-icon">📥</span>
+          <span class="btn-text">Import / Restore</span>
+        </button>
+        <button class="top-bar-btn" id="top-d1-history-btn" onclick="openD1HistoryModal()" title="Cloudflare D1 Version History & Rollback Snapshots">
+          <span class="btn-icon">☁️</span>
+          <span class="btn-text">D1 History &amp; Rollback</span>
+        </button>
+        <div class="quick-stat-chip" id="quick-stat-chip">
+          <span class="chip-label">Total Pulls:</span>
+          <span class="chip-val" id="top-total-pulls">—</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="main-content" role="main">
+      
+      <!-- ── View 1: Dashboard (Cross-Game Command Center) ── -->
+      <section class="view-panel active" id="view-dashboard" style="display: block;" aria-label="Command Center Dashboard">
+        
+        <!-- Dashboard Header Card -->
+        <div class="game-header-card dashboard-hero-header">
+          <div class="game-header-main">
+            <div class="game-avatar-wrap dashboard-avatar-wrap">
+              <span class="game-avatar-icon dashboard-avatar-icon">⊞</span>
+            </div>
+            <div class="game-header-info">
+              <div class="game-header-title-row">
+                <h1 id="dashboard-title">Command Center</h1>
+                <span class="badge badge-verified">Cross-Game Engine</span>
+                <span class="badge badge-running" id="dashboard-running-badge" style="display: none; cursor: pointer;" title="Game or launcher process detected active">🛑 Process Active</span>
+              </div>
+              <p class="game-header-sub" id="dashboard-subtitle">Multi-game convene aggregation, real-time pity radar &amp; instant intelligence lookup</p>
+            </div>
+          </div>
+
+          <div class="game-header-controls">
+            <button class="btn btn-secondary" onclick="openExportModal()" title="Export / Backup All Games">
+              <span class="btn-icon">📤</span>
+              <span class="btn-text">Export All</span>
+            </button>
+            <button class="btn btn-secondary" onclick="openImportModal()" title="Import Pull History">
+              <span class="btn-icon">📥</span>
+              <span class="btn-text">Import</span>
+            </button>
+            <button class="btn btn-secondary" id="dashboard-clear-all-btn" onclick="confirmClearGameData('all')" title="Clear all recorded pull history across all games">
+              <span class="btn-icon">🗑️</span>
+              <span class="btn-text">Clear All History</span>
+            </button>
+            <button class="btn btn-primary" id="dashboard-refresh-all-btn" onclick="loadDashboardFullView(true)" aria-label="Refresh all games data">
+              <span class="btn-icon">↻</span>
+              <span class="btn-text">Refresh Data</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Top Master Metrics Strip ── -->
+        <div class="dashboard-hero-metrics-grid">
+          <!-- Metric 1: Total Pulls -->
+          <div class="dash-metric-card" id="card-dash-total-pulls">
+            <div class="dash-metric-header">
+              <span class="dash-metric-label">Total Pulls Recorded</span>
+              <span class="dash-metric-icon">✦</span>
+            </div>
+            <div class="dash-metric-main">
+              <span class="dash-metric-val" id="dash-ov-total-pulls">—</span>
+            </div>
+            <div class="dash-metric-footer" id="dash-ov-pulls-breakdown">
+              <span class="dash-pill-chip chip-wuwa">🌊 —</span>
+              <span class="dash-pill-chip chip-endfield">⚔ —</span>
+              <span class="dash-pill-chip chip-nte">🎲 —</span>
+            </div>
+          </div>
+
+          <!-- Metric 2: Premium Currency Equivalent -->
+          <div class="dash-metric-card" id="card-dash-currency">
+            <div class="dash-metric-header">
+              <span class="dash-metric-label">Currency Equivalent</span>
+              <span class="dash-metric-icon">💎</span>
+            </div>
+            <div class="dash-metric-main">
+              <span class="dash-metric-val" id="dash-ov-total-currency">—</span>
+            </div>
+            <div class="dash-metric-footer" id="dash-ov-currency-breakdown">
+              <span class="dash-pill-chip chip-cyan" title="Astrite">Astrite: —</span>
+              <span class="dash-pill-chip chip-amber" title="Oroberyl">Oroberyl: —</span>
+              <span class="dash-pill-chip chip-purple" title="Anulith">Anulith: —</span>
+            </div>
+          </div>
+
+          <!-- Metric 3: Top-Tier Acquisitions (5★ / 6★ / S-Rank) -->
+          <div class="dash-metric-card" id="card-dash-top-drops">
+            <div class="dash-metric-header">
+              <span class="dash-metric-label">Top-Tier Drops</span>
+              <span class="dash-metric-icon">👑</span>
+            </div>
+            <div class="dash-metric-main">
+              <span class="dash-metric-val gold" id="dash-ov-top-pulls">—</span>
+              <span class="dash-metric-subtag" id="dash-ov-top-rate">—%</span>
+            </div>
+            <div class="dash-metric-footer" id="dash-ov-top-breakdown">
+              <span class="dash-pill-chip chip-gold">5★: —</span>
+              <span class="dash-pill-chip chip-gold">6★: —</span>
+              <span class="dash-pill-chip chip-gold">S-Rank: —</span>
+            </div>
+          </div>
+
+          <!-- Metric 4: Cross-Game Luck & 50/50 -->
+          <div class="dash-metric-card" id="card-dash-luck">
+            <div class="dash-metric-header">
+              <span class="dash-metric-label">Cross-Game Fortune</span>
+              <span class="dash-metric-icon">🎯</span>
+            </div>
+            <div class="dash-metric-main">
+              <div class="dash-metric-dual">
+                <div>
+                  <span class="dash-dual-label">Avg Pity</span>
+                  <span class="dash-dual-val" id="dash-ov-avg-pity">—</span>
+                </div>
+                <div class="dash-dual-sep"></div>
+                <div>
+                  <span class="dash-dual-label">50/50 Win</span>
+                  <span class="dash-dual-val" id="dash-ov-5050-rate">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="dash-metric-footer" id="dash-ov-luck-badge">
+              <span class="badge badge-luck-good" id="dash-ov-luck-text">Calculating luck...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Section: Pity Radar — "Nearest Guarantees Across All Games" ── -->
+        <div class="dash-section-card" id="dash-radar-section">
+          <div class="dash-section-header">
+            <div class="dash-section-title-wrap">
+              <span class="dash-section-icon">🎯</span>
+              <div>
+                <h2>Pity Radar — Nearest Guarantees</h2>
+                <p>Live countdown to your next high-rarity drop across active banners.</p>
+              </div>
+            </div>
+            <div class="dash-section-actions">
+              <span class="dash-badge-pulse">Live Tracking</span>
+            </div>
+          </div>
+          <div class="dash-radar-grid" id="dash-radar-grid">
+            <!-- Dynamically populated banner pity progress cards -->
+            <div class="dash-radar-loading">Loading live pity proximity...</div>
+          </div>
+        </div>
+
+        <!-- ── Section: Game Ecosystem Summary Cards ── -->
+        <div class="dash-games-section">
+          <div class="dash-section-title-row">
+            <h2>Ecosystem Overview</h2>
+            <p>Full breakdown and quick actions for each connected game engine</p>
+          </div>
+          <div class="dash-games-grid" id="dash-games-cards-grid">
+            <!-- Game cards populated dynamically for wuwa, endfield, nte -->
+          </div>
+        </div>
+
+        <!-- ── Dual Column: Recent Top Drops Feed + Global Quick Lookup ── -->
+        <div class="dash-dual-column-layout">
+          
+          <!-- Column A: Cross-Game Top Drops Trophy Timeline -->
+          <div class="dash-column-card">
+            <div class="dash-section-header">
+              <div class="dash-section-title-wrap">
+                <span class="dash-section-icon">🏆</span>
+                <div>
+                  <h2>Latest Top-Tier Drops</h2>
+                  <p>Chronological trophy hall of recent 5★, 6★, and S-Rank drops</p>
+                </div>
+              </div>
+              <div class="dash-feed-filter-tabs" id="dash-feed-filter-tabs">
+                <button class="dash-tab-btn active" id="dash-feed-tab-all" onclick="filterDashFeed('all')">All</button>
+                <button class="dash-tab-btn" id="dash-feed-tab-wuwa" onclick="filterDashFeed('wuwa')">WuWa</button>
+                <button class="dash-tab-btn" id="dash-feed-tab-endfield" onclick="filterDashFeed('endfield')">Endfield</button>
+                <button class="dash-tab-btn" id="dash-feed-tab-nte" onclick="filterDashFeed('nte')">NTE</button>
+                <button class="dash-tab-btn" id="dash-feed-tab-silver_palace" onclick="filterDashFeed('silver_palace')">Silver Palace</button>
+              </div>
+            </div>
+            <div class="dash-feed-list" id="dash-feed-list">
+              <!-- Dynamically populated top drop chips -->
+              <div class="dash-empty-feed">Loading recent acquisitions...</div>
+            </div>
+          </div>
+
+          <!-- Column B: Global Quick Lookup Tool -->
+          <div class="dash-column-card">
+            <div class="dash-section-header">
+              <div class="dash-section-title-wrap">
+                <span class="dash-section-icon">🔍</span>
+                <div>
+                  <h2>Quick Item &amp; Banner Lookup</h2>
+                  <p>Search any character, weapon, or banner across your entire history</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search Input Box -->
+            <div class="dash-lookup-search-bar">
+              <span class="dash-search-icon">🔎</span>
+              <input type="text" id="dash-search-input" placeholder="Search by name (e.g. Chisa, Lifeng, Akekuri, Stringmaster)..." oninput="onDashSearchInput(this.value)" autocomplete="off" />
+              <button class="dash-search-clear-btn" id="dash-search-clear-btn" onclick="clearDashSearch()" style="display: none;" title="Clear search">✕</button>
+            </div>
+
+            <div class="dash-lookup-filters">
+              <span class="dash-filter-label">Game:</span>
+              <button class="dash-filter-chip active" id="dash-filter-game-all" onclick="setDashLookupGameFilter('all')">All</button>
+              <button class="dash-filter-chip" id="dash-filter-game-wuwa" onclick="setDashLookupGameFilter('wuwa')"><img src="assets/icons/wuwa.webp" class="filter-chip-img" alt="" onerror="this.remove()" /> WuWa</button>
+              <button class="dash-filter-chip" id="dash-filter-game-endfield" onclick="setDashLookupGameFilter('endfield')"><img src="assets/icons/endfield.webp" class="filter-chip-img" alt="" onerror="this.remove()" /> Endfield</button>
+              <button class="dash-filter-chip" id="dash-filter-game-nte" onclick="setDashLookupGameFilter('nte')"><img src="assets/icons/nte.webp" class="filter-chip-img" alt="" onerror="this.remove()" /> NTE</button>
+              <button class="dash-filter-chip" id="dash-filter-game-silver_palace" onclick="setDashLookupGameFilter('silver_palace')"><img src="assets/icons/silver_palace.webp" class="filter-chip-img" alt="" onerror="this.remove()" /> Silver Palace</button>
+            </div>
+
+            <!-- Lookup Results Container -->
+            <div class="dash-lookup-results" id="dash-lookup-results">
+              <div class="dash-lookup-hint">Start typing above to quickly locate any pulled item across all games.</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── View 2: Wuthering Waves (FULL ACTIVE VIEW) ── -->
+      <section class="view-panel" id="view-wuwa" style="display: none;" aria-label="Wuthering Waves Tracker">
+        <div class="game-header-card">
+          <div class="game-header-main">
+            <div class="game-avatar-wrap" style="background: transparent; border: 1px solid rgba(56, 189, 248, 0.4); padding: 0; overflow: hidden;">
+              <img src="assets/icons/wuwa.webp" class="game-header-avatar-img" alt="Wuthering Waves" onerror="this.outerHTML='<span class=\'game-avatar-icon\' style=\'color: #38bdf8;\'>🌊</span>'" />
+            </div>
+            <div class="game-header-info">
+              <div class="game-header-title-row">
+                <h1 id="wuwa-title">Wuthering Waves</h1>
+                <span class="badge badge-verified" id="wuwa-verified-badge">✓ Verified Rules</span>
+                <span class="badge badge-running" id="wuwa-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('wuwa')" title="Game or launcher is currently running. Click for details.">🛑 Game/Launcher Running</span>
+              </div>
+              <p class="game-header-sub" id="wuwa-subtitle">Kuro Games Convene History &amp; 50/50 Pity Engine</p>
+            </div>
+          </div>
+
+          <div class="game-header-controls">
+            <button class="btn btn-secondary" id="wuwa-export-btn" onclick="openExportModal('wuwa')">
+              <span class="btn-icon">📤</span>
+              <span class="btn-text">Export / Backup</span>
+            </button>
+            <button class="btn btn-secondary" id="wuwa-import-btn" onclick="openImportModal('wuwa')">
+              <span class="btn-icon">📥</span>
+              <span class="btn-text">Import History</span>
+            </button>
+            <button class="btn btn-secondary" id="wuwa-clear-btn" onclick="confirmClearGameData('wuwa')" title="Clear all recorded pulls for Wuthering Waves">
+              <span class="btn-icon">🗑️</span>
+              <span class="btn-text">Clear History</span>
+            </button>
+            <button class="btn btn-primary" id="wuwa-refresh-btn" aria-label="Refresh pull history">
+              <span class="btn-icon">↻</span>
+              <span class="btn-text">Auto-Detect &amp; Refresh</span>
+            </button>
+            <div class="refresh-status-box" id="wuwa-refresh-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Error banner -->
+        <div class="error-banner" id="wuwa-error" style="display:none;" role="alert">
+          <div class="error-msg" id="wuwa-error-msg"></div>
+          <div class="hint-text" id="wuwa-error-hint"></div>
+          <div class="error-actions" id="wuwa-error-actions" style="display: none; margin-top: 10px;">
+            <button class="btn btn-sm btn-alert" onclick="openGameRunningModal('wuwa')">⚠️ View Running Processes &amp; Instructions →</button>
+          </div>
+        </div>
+
+        <!-- ── Top Analytics: Overview & Luck Rating ── -->
+        <div class="analytics-grid" id="wuwa-analytics-grid">
+          <!-- Overview Card -->
+          <div class="analytics-card" id="wuwa-card-overview">
+            <div class="card-heading-row">
+              <h2>Convene Overview</h2>
+              <span class="card-brand-tag" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Wuthering Waves</span>
+            </div>
+            <div class="overview-list">
+              <div class="overview-row">
+                <span class="ov-label">Total Convenes</span>
+                <span class="ov-val" id="wuwa-ov-total-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label">Astrite Equiv.</span>
+                <span class="ov-val" id="wuwa-ov-total-currency">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label gold">5★ Convenes</span>
+                <span class="ov-val gold" id="wuwa-ov-top-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label purple">4★ Convenes</span>
+                <span class="ov-val purple" id="wuwa-ov-second-pulls">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Luck Rating Card -->
+          <div class="analytics-card" id="wuwa-card-luck">
+            <div class="card-heading-row">
+              <h2>5★ Luck Rating</h2>
+              <span class="card-badge-rating" id="wuwa-luck-overall-badge">Lucky 🔥</span>
+            </div>
+            <div class="luck-list">
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">Average 5★ Pity</span>
+                  <span class="luck-val" id="wuwa-luck-avg-pity">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="wuwa-luck-bar-pity" style="width: 50%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">5★ Pull Ratio</span>
+                  <span class="luck-val" id="wuwa-luck-ratio">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="wuwa-luck-bar-ratio" style="width: 80%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">50/50 Win Rate</span>
+                  <span class="luck-val" id="wuwa-luck-5050">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill green" id="wuwa-luck-bar-5050" style="width: 50%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Recent Drops Gallery Card (5★ & 4★ Resonators & Weapons) ── -->
+        <div class="recent-drops-card" id="wuwa-recent-drops-card">
+          <div class="recent-drops-header">
+            <div class="recent-title-group">
+              <h2>Recent Drops</h2>
+              <span class="recent-subtitle">Top rarity Resonators &amp; Weapons with exact pull pity</span>
+            </div>
+            <div class="recent-controls">
+              <div class="rarity-filter-pills" id="wuwa-drop-rarity-filter">
+                <button class="pill-btn" id="wuwa-btn-filter-4" onclick="setWuwaDropRarityFilter(4)">4★</button>
+                <button class="pill-btn active" id="wuwa-btn-filter-5" onclick="setWuwaDropRarityFilter(5)">5★</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drops-gallery-wrap" id="wuwa-drops-gallery">
+            <!-- Injected by JavaScript -->
+          </div>
+
+          <div class="drops-footer">
+            <span class="drops-count-label" id="wuwa-drops-count-label">1–16 of 29</span>
+            <div class="drops-pagination">
+              <button class="btn btn-secondary btn-sm" id="wuwa-drops-prev-btn" onclick="prevWuwaDropPage()">‹</button>
+              <button class="btn btn-secondary btn-sm" id="wuwa-drops-next-btn" onclick="nextWuwaDropPage()">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pity Group Tabs -->
+        <div class="tabs-container">
+          <div class="tabs" id="wuwa-group-tabs" role="tablist" aria-label="Wuthering Waves pity groups">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Group Content Container -->
+        <div id="wuwa-tab-content" class="tab-content-area">
+          <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading Wuthering Waves convene data…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── View 3: Arknights Endfield (DEFAULT FULL VIEW) ── -->
+      <section class="view-panel active" id="view-endfield" aria-label="Arknights Endfield Tracker">
+        <div class="game-header-card">
+          <div class="game-header-main">
+            <div class="game-avatar-wrap" style="background: transparent; border: 1px solid rgba(245, 158, 11, 0.4); padding: 0; overflow: hidden;">
+              <img src="assets/icons/endfield.webp" class="game-header-avatar-img" alt="Arknights: Endfield" onerror="this.outerHTML='<span class=\'game-avatar-icon\'>⚔</span>'" />
+            </div>
+            <div class="game-header-info">
+              <div class="game-header-title-row">
+                <h1 id="endfield-title">Arknights: Endfield</h1>
+                <span class="badge badge-verified" id="endfield-verified-badge">✓ Verified Rules</span>
+                <span class="badge badge-unverified" id="unverified-badge" style="display: none;">⚠ Review Rules</span>
+                <span class="badge badge-running" id="endfield-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('endfield')" title="Game or launcher is currently running. Click for details.">🛑 Game/Launcher Running</span>
+              </div>
+              <p class="game-header-sub" id="endfield-subtitle">Gryphline Headhunting History &amp; 50/50 Pity Engine</p>
+            </div>
+          </div>
+
+          <div class="game-header-controls">
+            <button class="btn btn-secondary" id="endfield-export-btn" onclick="openExportModal('endfield')">
+              <span class="btn-icon">📤</span>
+              <span class="btn-text">Export / Backup</span>
+            </button>
+            <button class="btn btn-secondary" id="endfield-import-btn" onclick="openImportModal('endfield')">
+              <span class="btn-icon">📥</span>
+              <span class="btn-text">Import History</span>
+            </button>
+            <button class="btn btn-secondary" id="endfield-clear-btn" onclick="confirmClearGameData('endfield')" title="Clear all recorded pulls for Arknights: Endfield">
+              <span class="btn-icon">🗑️</span>
+              <span class="btn-text">Clear History</span>
+            </button>
+            <button class="btn btn-primary" id="game-refresh-btn" aria-label="Refresh pull history">
+              <span class="btn-icon">↻</span>
+              <span class="btn-text">Refresh History</span>
+            </button>
+            <div class="refresh-status-box" id="game-refresh-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Error banner -->
+        <div class="error-banner" id="game-error" style="display:none;" role="alert">
+          <div class="error-msg" id="game-error-msg"></div>
+          <div class="hint-text" id="game-error-hint"></div>
+          <div class="error-actions" id="game-error-actions" style="display: none; margin-top: 10px;">
+            <button class="btn btn-sm btn-alert" onclick="openGameRunningModal('endfield')">⚠️ View Running Processes &amp; Instructions →</button>
+          </div>
+        </div>
+
+        <!-- ── Top Analytics: Overview & Luck Rating ── -->
+        <div class="analytics-grid" id="analytics-grid">
+          <!-- Overview Card -->
+          <div class="analytics-card" id="card-overview">
+            <div class="card-heading-row">
+              <h2>Headhunting Overview</h2>
+              <span class="card-brand-tag">endfield</span>
+            </div>
+            <div class="overview-list">
+              <div class="overview-row">
+                <span class="ov-label">Total Pulls</span>
+                <span class="ov-val" id="ov-total-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label">Total Currency Equiv.</span>
+                <span class="ov-val" id="ov-total-currency">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label gold">6★ Pulls</span>
+                <span class="ov-val gold" id="ov-top-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label purple">5★ Pulls</span>
+                <span class="ov-val purple" id="ov-second-pulls">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Luck Rating Card -->
+          <div class="analytics-card" id="card-luck">
+            <div class="card-heading-row">
+              <h2>6★ Luck Rating</h2>
+              <span class="card-badge-rating" id="luck-overall-badge">Lucky 🔥</span>
+            </div>
+            <div class="luck-list">
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">Average 6★ Pity</span>
+                  <span class="luck-val" id="luck-avg-pity">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="luck-bar-pity" style="width: 70%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">6★ Pull Ratio</span>
+                  <span class="luck-val" id="luck-ratio">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="luck-bar-ratio" style="width: 80%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">50/50 Win Rate</span>
+                  <span class="luck-val" id="luck-5050">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill green" id="luck-bar-5050" style="width: 66%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Recent Drops Gallery Card (Matching wuwatracker.com style) ── -->
+        <div class="recent-drops-card" id="recent-drops-card">
+          <div class="recent-drops-header">
+            <div class="recent-title-group">
+              <h2>Recent Drops</h2>
+              <span class="recent-subtitle">Top rarity operators &amp; weapons with exact pull pity</span>
+            </div>
+            <div class="recent-controls">
+              <div class="rarity-filter-pills" id="drop-rarity-filter">
+                <button class="pill-btn" id="btn-filter-5" onclick="setDropRarityFilter(5)">5★</button>
+                <button class="pill-btn active" id="btn-filter-6" onclick="setDropRarityFilter(6)">6★</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drops-gallery-wrap" id="drops-gallery">
+            <!-- Injected by JavaScript -->
+          </div>
+
+          <div class="drops-footer">
+            <span class="drops-count-label" id="drops-count-label">1–15 of 15</span>
+            <div class="drops-pagination">
+              <button class="btn btn-secondary btn-sm" id="drops-prev-btn" onclick="prevDropPage()">‹</button>
+              <button class="btn btn-secondary btn-sm" id="drops-next-btn" onclick="nextDropPage()">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pity Group Tabs -->
+        <div class="tabs-container">
+          <div class="tabs" id="group-tabs" role="tablist" aria-label="Pity groups">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Group Content Container -->
+        <div id="tab-content" class="tab-content-area">
+          <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading Endfield headhunting data…</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-nte" style="display: none;" aria-label="Neverness to Everness Tracker">
+        <div class="game-header-card" style="border-color: rgba(255, 255, 255, 0.1); background: var(--bg-card);">
+          <div class="game-header-main">
+            <div class="game-avatar-wrap" style="background: transparent; border: 1px solid rgba(168, 85, 247, 0.5); padding: 0; overflow: hidden;">
+              <img src="assets/icons/nte.webp" class="game-header-avatar-img" alt="Neverness to Everness" onerror="this.outerHTML='<span class=\'game-avatar-icon\' style=\'color: #c084fc;\'>🎲</span>'" />
+            </div>
+            <div class="game-header-info">
+              <div class="game-header-title-row">
+                <h1 id="nte-title">Neverness to Everness</h1>
+                <span class="badge badge-verified" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.35);">✓ 100% S-Rank Guarantee (No 50/50)</span>
+                <span class="badge badge-vision" style="background: rgba(6, 182, 212, 0.15); color: #22d3ee; border-color: rgba(6, 182, 212, 0.35); cursor: pointer;" onclick="openScreenshotModal('nte')" title="Upload screenshot for AI parsing">📸 AI Vision Parser</span>
+                <span class="badge badge-running" id="nte-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('nte')" title="Game or launcher is currently running. Click for details.">🛑 Game/Launcher Running</span>
+              </div>
+              <p class="game-header-sub" id="nte-subtitle">Hotta Studio • Urban Supernatural Gacha History &amp; Screenshot AI OCR</p>
+            </div>
+          </div>
+
+          <div class="game-header-controls">
+            <button class="btn btn-primary" id="nte-upload-screenshot-btn" onclick="openScreenshotModal('nte')" style="background: linear-gradient(135deg, #7c3aed, #06b6d4); box-shadow: 0 0 16px rgba(124, 58, 237, 0.4);">
+              <span class="btn-icon">📸</span>
+              <span class="btn-text">Upload Screenshot (AI Scan)</span>
+            </button>
+            <button class="btn btn-secondary" id="nte-ai-settings-btn" onclick="openAiSettingsModal()">
+              <span class="btn-icon">⚙️</span>
+              <span class="btn-text">AI Settings</span>
+            </button>
+            <button class="btn btn-secondary" id="nte-export-btn" onclick="openExportModal('nte')">
+              <span class="btn-icon">📤</span>
+              <span class="btn-text">Export / Backup</span>
+            </button>
+            <button class="btn btn-secondary" id="nte-import-btn" onclick="openImportModal('nte')">
+              <span class="btn-icon">📥</span>
+              <span class="btn-text">Import History</span>
+            </button>
+            <button class="btn btn-secondary" id="nte-clear-btn" onclick="confirmClearGameData('nte')" title="Clear all recorded pulls for Neverness to Everness">
+              <span class="btn-icon">🗑️</span>
+              <span class="btn-text">Clear History</span>
+            </button>
+            <div class="refresh-status-box" id="nte-refresh-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- ── Top Analytics: Overview & Luck Rating ── -->
+        <div class="analytics-grid" id="nte-analytics-grid">
+          <!-- Overview Card -->
+          <div class="analytics-card" id="nte-card-overview">
+            <div class="card-heading-row">
+              <h2>Convene Overview</h2>
+              <span class="card-brand-tag" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border-color: rgba(168, 85, 247, 0.3);">Neverness to Everness</span>
+            </div>
+            <div class="overview-list">
+              <div class="overview-row">
+                <span class="ov-label">Total Rolls (Convenes)</span>
+                <span class="ov-val" id="nte-ov-total-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label">Anulith Equiv.</span>
+                <span class="ov-val" id="nte-ov-total-currency">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label gold">S-Rank (5★) Pulls</span>
+                <span class="ov-val gold" id="nte-ov-top-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label purple">A-Rank (4★) Pulls</span>
+                <span class="ov-val purple" id="nte-ov-second-pulls">—</span>
+              </div>
+              <div class="overview-row" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-subtle)">
+                <span class="ov-label" style="color:var(--text-secondary)">👤 Characters</span>
+                <span class="ov-val cyan" id="nte-ov-chars">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label" style="color:var(--text-secondary)">🔮 Arcs</span>
+                <span class="ov-val purple" id="nte-ov-arcs">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label" style="color:var(--text-secondary)">🪂 Gliders</span>
+                <span class="ov-val cyan" id="nte-ov-gliders">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label" style="color:var(--text-secondary)">📦 Items</span>
+                <span class="ov-val purple" id="nte-ov-items">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label" style="color:var(--text-secondary)">🎁 Point Gifts</span>
+                <span class="ov-val gold" id="nte-ov-gifts">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Luck Rating Card -->
+          <div class="analytics-card" id="nte-card-luck">
+            <div class="card-heading-row">
+              <h2>S-Rank Luck Rating</h2>
+              <span class="card-badge-rating" id="nte-luck-overall-badge">Lucky 🔥</span>
+            </div>
+            <div class="luck-list">
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">Average S-Rank Pity</span>
+                  <span class="luck-val" id="nte-luck-avg-pity">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="nte-luck-bar-pity" style="width: 50%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">S-Rank Pull Ratio</span>
+                  <span class="luck-val" id="nte-luck-ratio">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="nte-luck-bar-ratio" style="width: 80%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">S-Rank Guarantee</span>
+                  <span class="luck-val" id="nte-luck-5050">100% (No 50/50)</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill green" id="nte-luck-bar-5050" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Recent Drops Gallery Card (S-Rank & A-Rank Characters & Arcs) ── -->
+        <div class="recent-drops-card" id="nte-recent-drops-card">
+          <div class="recent-drops-header">
+            <div class="recent-title-group">
+              <h2>Recent Drops</h2>
+              <span class="recent-subtitle">Top rarity Characters &amp; Arcs with exact roll pity</span>
+            </div>
+            <div class="recent-controls">
+              <div class="rarity-filter-pills" id="nte-drop-rarity-filter">
+                <button class="pill-btn" id="nte-btn-filter-4" onclick="setNteDropRarityFilter(4)">A-Rank (4★)</button>
+                <button class="pill-btn active" id="nte-btn-filter-5" onclick="setNteDropRarityFilter(5)">S-Rank (5★)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drops-gallery-wrap" id="nte-drops-gallery">
+            <!-- Injected by JavaScript -->
+          </div>
+
+          <div class="drops-footer">
+            <span class="drops-count-label" id="nte-drops-count-label">—</span>
+            <div class="drops-pagination">
+              <button class="btn btn-secondary btn-sm" id="nte-drops-prev-btn" onclick="prevNteDropPage()">‹</button>
+              <button class="btn btn-secondary btn-sm" id="nte-drops-next-btn" onclick="nextNteDropPage()">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pity Group Tabs -->
+        <div class="tabs-container">
+          <div class="tabs" id="nte-group-tabs" role="tablist" aria-label="Neverness to Everness pity groups">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Group Content Container -->
+        <div id="nte-tab-content" class="tab-content-area">
+          <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading Neverness to Everness history…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── View 5: Silver Palace ── -->
+      <section class="view-panel" id="view-silver_palace" style="display: none;" aria-label="Silver Palace Tracker">
+        <div class="game-header-card">
+          <div class="game-header-main">
+            <div class="game-avatar-wrap" style="background: transparent; border: 1px solid rgba(244, 63, 94, 0.45); padding: 0; overflow: hidden;">
+              <img src="assets/icons/silver_palace.webp" class="game-header-avatar-img" alt="Silver Palace" onerror="this.outerHTML='<span class=\'game-avatar-icon\' style=\'color: #fb7185;\'>🕵️</span>'" />
+            </div>
+            <div class="game-header-info">
+              <div class="game-header-title-row">
+                <h1 id="silver_palace-title">Silver Palace</h1>
+                <span class="badge badge-verified" id="silver_palace-verified-badge">✓ Verified Rules</span>
+                <span class="badge badge-running" id="silver_palace-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('silver_palace')" title="Game or launcher is currently running. Click for details.">🛑 Game/Launcher Running</span>
+              </div>
+              <p class="game-header-sub" id="silver_palace-subtitle">Elementa Games • Revelation Records &amp; 50/50 + 100 Pity Engine</p>
+            </div>
+          </div>
+
+          <div class="game-header-controls">
+            <button class="btn btn-primary" id="silver_palace-live-capture-btn" onclick="openSpLiveCaptureModal()" style="background: linear-gradient(135deg, #e11d48, #9333ea); box-shadow: 0 0 14px rgba(225, 29, 72, 0.35);">
+              <span class="btn-icon">📡</span>
+              <span class="btn-text">Live Capture (In-Game)</span>
+            </button>
+            <button class="btn btn-secondary" id="silver_palace-export-btn" onclick="openExportModal('silver_palace')">
+              <span class="btn-icon">📤</span>
+              <span class="btn-text">Export / Backup</span>
+            </button>
+            <button class="btn btn-secondary" id="silver_palace-import-btn" onclick="openImportModal('silver_palace')">
+              <span class="btn-icon">📥</span>
+              <span class="btn-text">Import History</span>
+            </button>
+            <button class="btn btn-secondary" id="silver_palace-clear-btn" onclick="confirmClearGameData('silver_palace')" title="Clear all recorded pulls for Silver Palace">
+              <span class="btn-icon">🗑️</span>
+              <span class="btn-text">Clear History</span>
+            </button>
+            <button class="btn btn-secondary" id="silver_palace-refresh-btn" aria-label="Refresh pull history" title="Try reading webcache History directly">
+              <span class="btn-icon">↻</span>
+              <span class="btn-text">Auto-Detect &amp; Refresh</span>
+            </button>
+            <div class="refresh-status-box" id="silver_palace-refresh-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Error banner -->
+        <div class="error-banner" id="silver_palace-error" style="display:none;" role="alert">
+          <div class="error-msg" id="silver_palace-error-msg"></div>
+          <div class="hint-text" id="silver_palace-error-hint"></div>
+          <div class="error-actions" id="silver_palace-error-actions" style="display: none; margin-top: 10px;">
+            <button class="btn btn-sm btn-alert" onclick="openGameRunningModal('silver_palace')">⚠️ View Running Processes &amp; Instructions →</button>
+          </div>
+          <div style="margin-top: 10px;">
+            <button class="btn btn-sm btn-primary" onclick="openSpLiveCaptureModal()">📡 Use Live Capture (In-Game) Instead →</button>
+          </div>
+        </div>
+
+        <!-- ── Top Analytics: Overview & Luck Rating ── -->
+        <div class="analytics-grid" id="silver_palace-analytics-grid">
+          <div class="analytics-card" id="silver_palace-card-overview">
+            <div class="card-heading-row">
+              <h2>Revelation Overview</h2>
+              <span class="card-brand-tag" style="background: rgba(244, 63, 94, 0.15); color: #fb7185; border-color: rgba(244, 63, 94, 0.3);">Silver Palace</span>
+            </div>
+            <div class="overview-list">
+              <div class="overview-row">
+                <span class="ov-label">Total Revelations</span>
+                <span class="ov-val" id="silver_palace-ov-total-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label">Reactor Crystal Equiv.</span>
+                <span class="ov-val" id="silver_palace-ov-total-currency">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label gold">5★ Revelations</span>
+                <span class="ov-val gold" id="silver_palace-ov-top-pulls">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label purple">4★ Revelations</span>
+                <span class="ov-val purple" id="silver_palace-ov-second-pulls">—</span>
+              </div>
+              <div class="overview-row" style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-subtle)">
+                <span class="ov-label" style="color:var(--text-secondary)">👤 Characters</span>
+                <span class="ov-val cyan" id="silver_palace-ov-chars">—</span>
+              </div>
+              <div class="overview-row">
+                <span class="ov-label" style="color:var(--text-secondary)">🎴 Motives</span>
+                <span class="ov-val purple" id="silver_palace-ov-motives">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-card" id="silver_palace-card-luck">
+            <div class="card-heading-row">
+              <h2>5★ Luck Rating</h2>
+              <span class="card-badge-rating" id="silver_palace-luck-overall-badge">Lucky 🔥</span>
+            </div>
+            <div class="luck-list">
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">Average 5★ Pity</span>
+                  <span class="luck-val" id="silver_palace-luck-avg-pity">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="silver_palace-luck-bar-pity" style="width: 50%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">5★ Pull Ratio</span>
+                  <span class="luck-val" id="silver_palace-luck-ratio">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill gold" id="silver_palace-luck-bar-ratio" style="width: 80%;"></div>
+                </div>
+              </div>
+
+              <div class="luck-item">
+                <div class="luck-metric-row">
+                  <span class="luck-label">50/50 Win Rate</span>
+                  <span class="luck-val" id="silver_palace-luck-5050">—</span>
+                </div>
+                <div class="luck-bar-wrap">
+                  <div class="luck-bar-fill green" id="silver_palace-luck-bar-5050" style="width: 50%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Recent Drops Gallery Card (5★ & 4★ Characters & Motives) ── -->
+        <div class="recent-drops-card" id="silver_palace-recent-drops-card">
+          <div class="recent-drops-header">
+            <div class="recent-title-group">
+              <h2>Recent Drops</h2>
+              <span class="recent-subtitle">5★ &amp; 4★ Characters (with Element) &amp; Motives with exact pull pity</span>
+            </div>
+            <div class="recent-controls">
+              <div class="rarity-filter-pills" id="silver_palace-drop-rarity-filter">
+                <button class="pill-btn" id="silver_palace-btn-filter-4" onclick="setSilverPalaceDropRarityFilter(4)">4★</button>
+                <button class="pill-btn active" id="silver_palace-btn-filter-5" onclick="setSilverPalaceDropRarityFilter(5)">5★</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drops-gallery-wrap" id="silver_palace-drops-gallery">
+            <!-- Injected by JavaScript -->
+          </div>
+
+          <div class="drops-footer">
+            <span class="drops-count-label" id="silver_palace-drops-count-label">—</span>
+            <div class="drops-pagination">
+              <button class="btn btn-secondary btn-sm" id="silver_palace-drops-prev-btn" onclick="prevSilverPalaceDropPage()">‹</button>
+              <button class="btn btn-secondary btn-sm" id="silver_palace-drops-next-btn" onclick="nextSilverPalaceDropPage()">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pity Group Tabs -->
+        <div class="tabs-container">
+          <div class="tabs" id="silver_palace-group-tabs" role="tablist" aria-label="Silver Palace pity groups">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Group Content Container -->
+        <div id="silver_palace-tab-content" class="tab-content-area">
+          <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p>Loading Silver Palace Revelation data…</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<!-- ── Export & Backup Modal ── -->
+<div class="modal-backdrop" id="export-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+  <div class="modal-card modal-card-lg">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span class="modal-icon">📤</span>
+        <h2 id="export-modal-title">Export &amp; Backup Pull History</h2>
+      </div>
+      <button class="modal-close-btn" onclick="closeExportModal()" aria-label="Close modal">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <!-- Target Scope Selection -->
+      <div class="export-scope-section">
+        <label class="form-section-label">Select Scope / Target:</label>
+        <div class="export-scope-pills" id="export-scope-pills">
+          <button class="scope-pill-btn active" id="export-scope-current" onclick="setExportScope('current')">
+            <span class="scope-icon" id="export-scope-current-icon">🌊</span>
+            <span id="export-scope-current-name">Wuthering Waves</span>
+          </button>
+          <button class="scope-pill-btn" id="export-scope-all" onclick="setExportScope('all')">
+            <span class="scope-icon">🌐</span>
+            <span>All Games (Master Backup)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Format Selection Cards -->
+      <div class="export-format-section">
+        <label class="form-section-label">Choose Export Format:</label>
+        <div class="format-cards-grid">
+          
+          <!-- Format 1: Aether JSON Backup (Universal) -->
+          <div class="format-card active" id="format-card-aether" onclick="selectExportFormat('aether_json')">
+            <div class="format-card-header">
+              <div class="format-card-icon-wrap gold">
+                <span class="format-card-icon">⚡</span>
+              </div>
+              <div class="format-card-title-group">
+                <div class="format-title-row">
+                  <span class="format-title">Aether JSON Backup</span>
+                  <span class="format-badge gold">Recommended</span>
+                </div>
+                <span class="format-ext">.json (lossless backup)</span>
+              </div>
+            </div>
+            <p class="format-desc">
+              Complete, lossless backup with exact pity counters, 50/50 win/loss records, banners, and timestamps. Best to save and restore anytime.
+            </p>
+          </div>
+
+          <!-- Format 2: WuWa Tracker JSON (Compatible) -->
+          <div class="format-card" id="format-card-wuwa" onclick="selectExportFormat('wuwa_tracker')">
+            <div class="format-card-header">
+              <div class="format-card-icon-wrap cyan">
+                <span class="format-card-icon">🌊</span>
+              </div>
+              <div class="format-card-title-group">
+                <div class="format-title-row">
+                  <span class="format-title">WuWa Tracker Format</span>
+                  <span class="format-badge cyan">wuwatracker.com</span>
+                </div>
+                <span class="format-ext">wuwatracker-pulls_*.json</span>
+              </div>
+            </div>
+            <p class="format-desc">
+              Standard format compatible with WuWa Tracker website and community tools. Contains convene records and pool mappings.
+            </p>
+          </div>
+
+          <!-- Format 3: Excel / Spreadsheet CSV -->
+          <div class="format-card" id="format-card-csv" onclick="selectExportFormat('csv')">
+            <div class="format-card-header">
+              <div class="format-card-icon-wrap green">
+                <span class="format-card-icon">📊</span>
+              </div>
+              <div class="format-card-title-group">
+                <div class="format-title-row">
+                  <span class="format-title">Excel Spreadsheet CSV</span>
+                  <span class="format-badge green">Excel &amp; Sheets</span>
+                </div>
+                <span class="format-ext">.csv (UTF-8 table)</span>
+              </div>
+            </div>
+            <p class="format-desc">
+              Organized table with timestamps, item names, star ratings, pull order, exact pity, and 50/50 outcomes. Formatted for Microsoft Excel &amp; Google Sheets.
+            </p>
+          </div>
+
+          <!-- Format 4: Cloudflare D1 SQL -->
+          <div class="format-card" id="format-card-d1" onclick="selectExportFormat('d1_sql')">
+            <div class="format-card-header">
+              <div class="format-card-icon-wrap orange">
+                <span class="format-card-icon">☁️</span>
+              </div>
+              <div class="format-card-title-group">
+                <div class="format-title-row">
+                  <span class="format-title">Cloudflare D1 SQL Migration</span>
+                  <span class="format-badge orange">aether_tracker_db</span>
+                </div>
+                <span class="format-ext">.sql (wrangler d1 execute)</span>
+              </div>
+            </div>
+            <p class="format-desc">
+              Standard SQL script ready to execute into your Cloudflare D1 database (<code>npx wrangler d1 execute aether_tracker_db --remote</code>).
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Live Summary Info Banner -->
+      <div class="export-preview-banner" id="export-preview-banner">
+        <div class="export-stat-item">
+          <span class="export-stat-label">Pulls to Export:</span>
+          <span class="export-stat-val" id="export-stat-count">—</span>
+        </div>
+        <div class="export-stat-item">
+          <span class="export-stat-label">Top Rarity:</span>
+          <span class="export-stat-val gold" id="export-stat-top">—</span>
+        </div>
+        <div class="export-stat-item">
+          <span class="export-stat-label">Date Span:</span>
+          <span class="export-stat-val" id="export-stat-dates">—</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeExportModal()">Cancel</button>
+        <button class="btn btn-primary" id="btn-download-export" onclick="executeExportDownload()">
+          <span class="btn-icon">💾</span>
+          <span class="btn-text">Download Backup File</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Universal Import & Restore Modal ── -->
+<div class="modal-backdrop" id="import-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card modal-card-lg">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span class="modal-icon">📥</span>
+        <h2 id="modal-title">Import &amp; Restore Pulls</h2>
+      </div>
+      <button class="modal-close-btn" onclick="closeImportModal()" aria-label="Close modal">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" id="tab-btn-file" onclick="switchImportTab('file')">Upload File / Backup</button>
+        <button class="modal-tab-btn" id="tab-btn-url" onclick="switchImportTab('url')">Paste Convene / Record URL</button>
+      </div>
+
+      <!-- Tab 1: File Upload (Supports WuWa Tracker, Aether Backup, CSV, Endfield) -->
+      <div class="modal-tab-panel" id="panel-import-file">
+        <p class="modal-help-text">
+          Upload any pull history backup file. Auto-detects <strong>WuWa Tracker JSON</strong> (<code>wuwatracker-pulls_*.json</code>), <strong>Aether Backup</strong>, <strong>Endfield Gacha Exporter</strong>, or <strong>CSV</strong>.
+        </p>
+
+        <!-- Drop Zone -->
+        <div class="file-drop-zone" id="file-drop-zone" onclick="document.getElementById('input-file-any').click()">
+          <span class="drop-icon">📁</span>
+          <p class="drop-text" id="drop-text">Click to choose a file or drag &amp; drop it here</p>
+          <div class="drop-subtext">Supports <code>.json</code> and <code>.csv</code> files</div>
+          <input type="file" id="input-file-any" accept=".json,.csv" style="display: none;" onchange="handleFileSelected(event)">
+        </div>
+
+        <!-- Live File Analysis & Pre-Import Preview Card -->
+        <div class="import-preview-box" id="import-preview-box" style="display: none;">
+          <div class="import-preview-header">
+            <div class="preview-file-info">
+              <span class="preview-file-icon">📄</span>
+              <div>
+                <div class="preview-filename" id="preview-filename">wuwatracker-pulls.json</div>
+                <div class="preview-filesize" id="preview-filesize">240 KB</div>
+              </div>
+            </div>
+            <span class="badge badge-verified" id="preview-game-badge">🌊 Wuthering Waves</span>
+          </div>
+
+          <div class="import-stats-grid">
+            <div class="import-stat-card">
+              <span class="import-stat-label">Total in File</span>
+              <span class="import-stat-num" id="prev-stat-total">0</span>
+            </div>
+            <div class="import-stat-card green">
+              <span class="import-stat-label">New Pulls to Add</span>
+              <span class="import-stat-num green" id="prev-stat-new">0</span>
+            </div>
+            <div class="import-stat-card muted">
+              <span class="import-stat-label">Existing (Duplicates)</span>
+              <span class="import-stat-num" id="prev-stat-dup">0</span>
+            </div>
+            <div class="import-stat-card gold">
+              <span class="import-stat-label">Top Rarity Items</span>
+              <span class="import-stat-num gold" id="prev-stat-top">0</span>
+            </div>
+          </div>
+
+          <div class="import-meta-row">
+            <span class="import-meta-item">
+              <span class="meta-label">Date Range:</span>
+              <span class="meta-val" id="prev-meta-dates">—</span>
+            </span>
+            <span class="import-meta-item" id="prev-meta-samples-wrap">
+              <span class="meta-label">Sample Drops:</span>
+              <span class="meta-val" id="prev-meta-samples">—</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeImportModal()">Cancel</button>
+          <button class="btn btn-primary" id="btn-submit-file" onclick="submitImportFile()" disabled>
+            <span class="btn-icon">📥</span>
+            <span class="btn-text" id="btn-submit-file-text">Select a File to Import</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Convene URL -->
+      <div class="modal-tab-panel" id="panel-import-url" style="display: none;">
+        <p class="modal-help-text" id="url-help-text">
+          Paste the Convene Record URL copied from in-game history or the helper script.
+        </p>
+        <div class="form-group">
+          <label for="input-import-url">Record URL:</label>
+          <textarea id="input-import-url" rows="3" placeholder="https://..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="closeImportModal()">Cancel</button>
+          <button class="btn btn-primary" id="btn-submit-url" onclick="submitImportUrl()">Import from URL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Game & Launcher Running Conflict Alert Modal (Highest Priority Safety Guard) ── -->
+<div class="modal-backdrop" id="game-running-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="running-modal-title">
+  <div class="modal-card modal-card-alert">
+    <div class="modal-header modal-header-alert">
+      <div class="modal-title-wrap">
+        <span class="modal-alert-icon">🛑</span>
+        <div>
+          <h2 id="running-modal-title">Close Game &amp; Launcher to Update</h2>
+          <span class="modal-alert-subtitle">Highest-Priority Safety Enforcement</span>
+        </div>
+      </div>
+      <button class="modal-close-btn" onclick="closeGameRunningModal()" aria-label="Close modal">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <div class="running-alert-banner">
+        <div class="running-alert-headline">
+          <span class="running-alert-symbol">⚠️</span>
+          <span><strong id="running-alert-game-name">Game</strong> is currently running!</span>
+        </div>
+        <p class="running-alert-desc" id="running-alert-desc">
+          Aether Tracker cannot read any files inside the game folder or update history while the game is running.
+          <strong>You must completely close the game and launcher before updating.</strong>
+        </p>
+      </div>
+
+      <div class="running-processes-section">
+        <div class="running-section-title">Detected Running Processes:</div>
+        <div class="running-procs-list" id="running-procs-list">
+          <!-- Dynamically populated process chips -->
+        </div>
+        <div class="running-tray-hint">
+          💡 <strong>Tip:</strong> Even after closing the game window, make sure to exit the launcher from the Windows system tray (bottom-right taskbar) or Task Manager.
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeGameRunningModal()">Close</button>
+        <button class="btn btn-primary btn-alert-retry" id="btn-recheck-running" onclick="recheckGameRunningAndRetry()">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-text" id="btn-recheck-running-text">Check Again &amp; Update</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Neverness to Everness Screenshot Upload & AI Scanner Modal ── -->
+<div class="modal-backdrop" id="screenshot-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="screenshot-modal-title">
+  <div class="modal-card modal-card-xl" style="max-width: 1080px; width: 96%;">
+    <div class="modal-header" style="border-bottom-color: rgba(168, 85, 247, 0.25);">
+      <div class="modal-title-wrap">
+        <span class="modal-icon" style="background: rgba(168, 85, 247, 0.2); color: #c084fc;">📸</span>
+        <div>
+          <h2 id="screenshot-modal-title">Neverness to Everness — AI Screenshot Scanner</h2>
+          <span class="modal-help-text" id="screenshot-modal-subtitle" style="margin: 0; font-size: 0.8rem; color: #94a3b8;">
+            AI Vision analyzes your in-game gacha screenshot and extracts every pull into an editable table.
+          </span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button class="btn btn-sm btn-secondary" onclick="openAiSettingsModal()" title="Configure AI Provider &amp; API Key">
+          <span class="btn-icon">⚙️</span>
+          <span id="scanner-provider-chip">AI Settings</span>
+        </button>
+        <button class="modal-close-btn" onclick="closeScreenshotModal()" aria-label="Close modal">✕</button>
+      </div>
+    </div>
+    
+    <div class="modal-body">
+      <!-- Upload Drop Zone (Visible when no review table active) -->
+      <div id="screenshot-upload-zone-wrapper">
+        <div class="screenshot-dropzone" id="screenshot-drop-zone" onclick="document.getElementById('input-screenshot-file').click()">
+          <input type="file" id="input-screenshot-file" accept="image/png, image/jpeg, image/webp" style="display: none;" onchange="handleScreenshotFileSelected(event)">
+          <div class="drop-icon" style="font-size: 2.8rem; margin-bottom: 8px;">📷</div>
+          <div class="drop-text" id="screenshot-drop-text" style="font-weight: 600; font-size: 1rem; color: #f8fafc;">
+            Click to upload screenshot, drag &amp; drop, or paste with <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">Ctrl+V</kbd>
+          </div>
+          <div class="drop-sub" style="font-size: 0.82rem; color: #94a3b8; margin-top: 4px;">
+            Supports in-game pull history screens or roll results (PNG, JPG, WebP)
+          </div>
+        </div>
+
+        <!-- Quick Demo / Sample Trigger -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 12px 16px; background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.2); border-radius: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 1.2rem;">💡</span>
+            <span style="font-size: 0.86rem; color: #cbd5e1;">Don't have a screenshot right now? Test the interactive review workflow immediately.</span>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="triggerNteDemoScan()" style="border-color: rgba(168, 85, 247, 0.4); color: #c084fc;">
+            🧪 Test with Demo Sample →
+          </button>
+        </div>
+      </div>
+
+      <!-- Image Preview & Scanning Indicator -->
+      <div id="screenshot-preview-wrapper" style="display: none; margin-top: 16px;">
+        <div style="display: flex; gap: 16px; align-items: flex-start; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: 12px; padding: 14px;">
+          <div style="position: relative; width: 140px; height: 90px; border-radius: 8px; overflow: hidden; background: #000; flex-shrink: 0; border: 1px solid var(--border-subtle);">
+            <img id="screenshot-preview-thumb" src="" alt="Screenshot Thumbnail" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span id="screenshot-file-name" style="font-weight: 600; color: #f8fafc; font-size: 0.95rem;">screenshot.png</span>
+              <span id="screenshot-file-size" style="font-size: 0.8rem; color: #94a3b8;">—</span>
+            </div>
+            
+            <!-- Scanning Progress / Spinner -->
+            <div id="screenshot-scanning-state" style="margin-top: 8px; display: flex; align-items: center; gap: 10px;">
+              <div class="loading-spinner" style="width: 18px; height: 18px; border-width: 2px;"></div>
+              <span id="screenshot-scan-status-text" style="font-size: 0.88rem; color: #22d3ee; font-weight: 500;">
+                AI Vision is extracting pull items, rarities, dates, and banners...
+              </span>
+            </div>
+
+            <!-- Ready to Scan action button -->
+            <div id="screenshot-actions-bar" style="margin-top: 10px; display: none;">
+              <button class="btn btn-primary btn-sm" id="btn-start-ai-scan" onclick="analyzeScreenshotWithAi()">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-text">Extract Pulls with AI</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="resetScreenshotModal()">
+                Change Image
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Interactive Review Table (Verify & Edit Before Saving) ── -->
+      <div id="screenshot-review-wrapper" style="display: none; margin-top: 18px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <h3 style="font-size: 1rem; font-weight: 600; color: #f8fafc;">Extracted Pulls Review</h3>
+            <span class="badge badge-verified" id="review-batch-badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">
+              6 Pulls Extracted
+            </span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="btn btn-sm btn-secondary" onclick="addReviewRow()">
+              + Add Pull Row
+            </button>
+            <button class="btn btn-sm btn-secondary" onclick="resetScreenshotModal()">
+              Scan Another Screenshot
+            </button>
+          </div>
+        </div>
+
+        <div class="review-table-scroll-wrap" style="max-height: 380px; overflow-y: auto; border: 1px solid var(--border-card); border-radius: 10px; background: var(--bg-surface);">
+          <table class="review-table" id="screenshot-review-table" style="width: 100%; border-collapse: collapse; font-size: 0.88rem;">
+            <thead>
+              <tr style="background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border-card); text-align: left; color: #94a3b8; font-weight: 600;">
+                <th style="padding: 10px 12px; width: 36px;">#</th>
+                <th style="padding: 10px 12px; width: 160px;">Date &amp; Time (UTC)</th>
+                <th style="padding: 10px 12px; width: 145px;">Board / Pool</th>
+                <th style="padding: 10px 12px; min-width: 180px;">Item Name</th>
+                <th style="padding: 10px 12px; width: 110px;">Rarity</th>
+                <th style="padding: 10px 12px; width: 180px;">Type</th>
+                <th style="padding: 10px 12px; width: 145px;">Roll / Gift</th>
+                <th style="padding: 10px 12px; width: 40px; text-align: center;">✕</th>
+              </tr>
+            </thead>
+            <tbody id="screenshot-review-tbody">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Summary & Commit Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+          <div id="review-summary-chips" style="display: flex; gap: 8px; font-size: 0.84rem; color: #94a3b8;">
+            <!-- Populated by JS -->
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn-secondary" onclick="closeScreenshotModal()">Cancel</button>
+            <button class="btn btn-primary" id="btn-save-reviewed-pulls" onclick="saveReviewedPullsToDb()" style="background: linear-gradient(135deg, #059669, #10b981);">
+              <span class="btn-icon">💾</span>
+              <span class="btn-text" id="btn-save-reviewed-text">Save Pulls to History</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── Vision AI Settings Modal ── -->
+<div class="modal-backdrop" id="ai-settings-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="ai-settings-title">
+  <div class="modal-card" style="max-width: 580px;">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span class="modal-icon" style="background: rgba(255, 255, 255, 0.08); color: #ffffff;">⚙️</span>
+        <div>
+          <h2 id="ai-settings-title">Vision AI Configuration</h2>
+          <span class="modal-help-text" style="margin: 0; font-size: 0.8rem; color: #94a3b8;">
+            Select your provider and API key for parsing Neverness to Everness screenshots.
+          </span>
+        </div>
+      </div>
+      <button class="modal-close-btn" onclick="closeAiSettingsModal()" aria-label="Close modal">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <!-- Provider Selection -->
+      <div class="form-group">
+        <label class="form-section-label" style="font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; display: block;">Select AI Provider:</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="format-card active" id="ai-card-gemini" onclick="selectAiProvider('gemini')" style="cursor: pointer; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-weight: 600; color: #f8fafc;">Google Gemini</span>
+              <span class="badge badge-verified" style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 0.72rem;">100% Free Tier</span>
+            </div>
+            <p style="font-size: 0.78rem; color: #94a3b8; line-height: 1.4; margin: 0;">
+              Fast multimodal OCR via Google AI Studio with free daily limits.
+            </p>
+          </div>
+
+          <div class="format-card" id="ai-card-openai" onclick="selectAiProvider('openai')" style="cursor: pointer; padding: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-weight: 600; color: #f8fafc;">OpenAI</span>
+              <span class="badge" style="background: rgba(255, 255, 255, 0.1); color: #cbd5e1; font-size: 0.72rem;">GPT-4o</span>
+            </div>
+            <p style="font-size: 0.78rem; color: #94a3b8; line-height: 1.4; margin: 0;">
+              Requires standard OpenAI API key for GPT-4o / GPT-4o-mini.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Key Field -->
+      <div class="form-group" style="margin-top: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <label for="ai-input-key" id="ai-key-label" style="font-size: 0.88rem; font-weight: 600; color: #f8fafc;">
+            Google Gemini API Key:
+          </label>
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" id="ai-key-help-link" style="font-size: 0.8rem; color: #38bdf8; text-decoration: underline;">
+            Get Free Key at Google AI Studio ↗
+          </a>
+        </div>
+        <div style="position: relative;">
+          <input type="password" id="ai-input-key" placeholder="AIzaSy..." style="width: 100%; padding: 10px 42px 10px 12px; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: 8px; color: #f8fafc; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem;">
+          <button type="button" onclick="toggleAiKeyVisibility()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #94a3b8; cursor: pointer; padding: 4px;">
+            👁️
+          </button>
+        </div>
+        <p style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">
+          🔒 Saved locally in your project <code style="color: #94a3b8;">.env</code> file. Never committed or sent elsewhere.
+        </p>
+      </div>
+
+      <!-- Model Selector -->
+      <div class="form-group" style="margin-top: 14px;">
+        <label for="ai-select-model" style="font-size: 0.88rem; font-weight: 600; color: #f8fafc; margin-bottom: 6px; display: block;">
+          Vision Model:
+        </label>
+        <select id="ai-select-model" style="width: 100%; padding: 9px 12px; background: var(--bg-surface); border: 1px solid var(--border-card); border-radius: 8px; color: #f8fafc; font-size: 0.88rem;">
+          <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview (Recommended — Fast &amp; High Accuracy)</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Lightweight)</option>
+        </select>
+      </div>
+
+      <!-- Connection Test Box -->
+      <div id="ai-test-feedback" style="display: none; margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem;">
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-actions" style="margin-top: 20px;">
+        <button class="btn btn-secondary" onclick="closeAiSettingsModal()">Cancel</button>
+        <button class="btn btn-secondary" id="btn-test-ai" onclick="testAiConnection()">
+          <span class="btn-icon">⚡</span>
+          <span class="btn-text">Test Connection</span>
+        </button>
+        <button class="btn btn-primary" id="btn-save-ai" onclick="saveAiSettings()">
+          <span class="btn-icon">✓</span>
+          <span class="btn-text">Save Settings</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Cloudflare D1 Version History & Rollback Modal ── -->
+<div class="modal-backdrop" id="d1-history-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="d1-history-title">
+  <div class="modal-card modal-card-lg" style="max-width: 780px;">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span class="modal-icon" style="background: rgba(249, 115, 22, 0.15); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.3);">☁️</span>
+        <div>
+          <h2 id="d1-history-title" style="display: flex; align-items: center; gap: 8px;">
+            Cloudflare D1 &amp; Version History
+            <span class="d1-db-badge" id="d1-modal-db-tag">aether_tracker_db</span>
+          </h2>
+          <span class="modal-help-text" style="margin: 0; font-size: 0.8rem; color: #94a3b8;">
+            Automatic deleted history snapshots preserved in Cloudflare D1 with instant rollback.
+          </span>
+        </div>
+      </div>
+      <button class="modal-close-btn" onclick="closeD1HistoryModal()" aria-label="Close modal">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Status Card -->
+      <div class="d1-status-banner connected" id="d1-modal-status-banner">
+        <div class="d1-status-main">
+          <span class="d1-status-indicator online" id="d1-modal-status-dot"></span>
+          <div>
+            <div class="d1-status-title" id="d1-modal-status-title">Cloudflare D1 Live &amp; Connected</div>
+            <div class="d1-status-desc" id="d1-modal-status-desc">Remote database: aether_tracker_db via Worker</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-secondary btn-sm" onclick="createManualD1Snapshot()" title="Save current live history as a new snapshot">
+            <span class="btn-icon">💾</span>
+            <span class="btn-text">Snapshot Now</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="loadD1HistorySnapshots()" title="Refresh snapshots from Cloudflare D1">
+            <span class="btn-icon">↻</span>
+            <span class="btn-text">Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scope Filter Pills -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <label class="form-section-label" style="margin: 0; font-size: 0.85rem; font-weight: 600;">Deleted History Versions:</label>
+        <div class="export-scope-pills" style="margin: 0;">
+          <button class="scope-pill-btn active" id="snap-filter-all" onclick="filterD1Snapshots('all')">All Games</button>
+          <button class="scope-pill-btn" id="snap-filter-wuwa" onclick="filterD1Snapshots('wuwa')">🌊 WuWa</button>
+          <button class="scope-pill-btn" id="snap-filter-endfield" onclick="filterD1Snapshots('endfield')">⚔ Endfield</button>
+          <button class="scope-pill-btn" id="snap-filter-nte" onclick="filterD1Snapshots('nte')">🎲 NTE</button>
+          <button class="scope-pill-btn" id="snap-filter-silver_palace" onclick="filterD1Snapshots('silver_palace')">🕵️ Silver Palace</button>
+        </div>
+      </div>
+
+      <!-- Snapshots List Container -->
+      <div id="d1-snapshots-container" style="max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px;">
+        <div style="color: var(--text-muted); font-size: 0.84rem; padding: 24px; text-align: center;">Loading snapshots from Cloudflare D1…</div>
+      </div>
+
+      <!-- Modal Actions -->
+      <div class="modal-actions" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.76rem; color: #64748b;">🔒 Snapshots are safely preserved in Cloudflare D1 even if you clear your pulls.</span>
+        <button class="btn btn-secondary" onclick="closeD1HistoryModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Silver Palace Live Capture Proxy Modal ── -->
+<div class="modal-backdrop" id="sp-live-capture-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="sp-capture-title">
+  <div class="modal-card modal-card-lg">
+    <div class="modal-header" style="border-bottom-color: rgba(244, 63, 94, 0.25);">
+      <div class="modal-title-wrap">
+        <span class="modal-icon" style="background: rgba(244, 63, 94, 0.2); color: #fb7185;">📡</span>
+        <div>
+          <h2 id="sp-capture-title">Silver Palace — Live In-Game Capture</h2>
+          <span class="modal-help-text" style="margin: 0; font-size: 0.8rem; color: #94a3b8;">
+            Captures your Revelation token &amp; records directly as you browse Revelation Records in-game.
+          </span>
+        </div>
+      </div>
+      <button class="modal-close-btn" onclick="closeSpLiveCaptureModal()" aria-label="Close modal">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div style="padding: 12px 14px; border-radius: 10px; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.22); margin-bottom: 14px; font-size: 0.84rem; color: #e2e8f0; line-height: 1.55;">
+        <strong>How it works:</strong> Silver Palace's <code>ticket</code> in browser History is single-use, so it expires immediately after loading.
+        Live Capture sets a scoped Windows PAC rule that routes <strong>only</strong> <code>*gacha*.silverpalacegame.com</code> through <code>127.0.0.1</code> (all other traffic goes direct, TLS responses pass through unmodified) and automatically restores your settings when finished.
+      </div>
+
+      <!-- CA Certificate & Proxy Status -->
+      <div id="sp-capture-ca-box" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-card); margin-bottom: 14px;">
+        <div>
+          <div style="font-weight: 600; font-size: 0.86rem;" id="sp-capture-ca-status">Checking local capture certificate…</div>
+          <div style="font-size: 0.76rem; color: #94a3b8;" id="sp-capture-proxy-status">Proxy: Idle</div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-secondary btn-sm" id="sp-btn-trust-ca" onclick="trustSpCaptureCa()" style="display: none;">🔐 Trust Capture CA (One-Time)</button>
+          <button class="btn btn-secondary btn-sm" id="sp-btn-remove-ca" onclick="uninstallSpCaptureCa()" style="display: none;" title="Remove Aether Tracker Local Capture CA from Windows Root store">🗑 Remove CA</button>
+        </div>
+      </div>
+
+      <!-- Instructions while capturing -->
+      <div id="sp-capture-steps-box" style="padding: 12px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); margin-bottom: 14px; font-size: 0.83rem; color: #cbd5e1;">
+        <div style="font-weight: 600; margin-bottom: 6px; color: #f8fafc;">Steps:</div>
+        <ol style="margin: 0; padding-left: 18px; line-height: 1.65;">
+          <li>Click <strong>Start Live Capture</strong> below (accept the one-time Windows certificate prompt if asked).</li>
+          <li>In <strong>Silver Palace</strong>, open <strong>Revelation Records</strong> and select each banner type you want to sync (<em>Limited-Time Repertoire</em>, <em>Limited-Time Monologue</em>, <em>Debut Performance</em>, <em>Standard Repertoire</em>, <em>Standard Monologue</em>).</li>
+          <li>Watch the captured banner list below turn green, then click <strong>Finish &amp; Import All Pages</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Captured Pools Live Feed -->
+      <div id="sp-capture-pools-wrap" style="padding: 12px 14px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border-card); min-height: 90px; margin-bottom: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-weight: 600; font-size: 0.84rem; color: #f8fafc;">Captured Banners</span>
+          <span id="sp-capture-event-label" style="font-size: 0.76rem; color: #94a3b8;">Waiting to start…</span>
+        </div>
+        <div id="sp-capture-pools-list" style="display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: #94a3b8;">
+          No banners captured yet.
+        </div>
+      </div>
+
+      <div class="modal-actions" style="display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn btn-secondary" id="sp-btn-cancel-capture" onclick="cancelSpLiveCapture()">Cancel &amp; Restore Proxy</button>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary" id="sp-btn-start-capture" onclick="startSpLiveCapture()">📡 Start Live Capture</button>
+          <button class="btn btn-primary" id="sp-btn-finish-capture" onclick="finishSpLiveCapture()" style="display: none; background: linear-gradient(135deg, #059669, #10b981);">✓ Finish &amp; Import All Pages</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast notifications -->
+<div id="toast-container" aria-live="assertive"></div>
+
+<script src="app.js?v=silver_palace_live_capture_v1"></script>
+</body>
+</html>

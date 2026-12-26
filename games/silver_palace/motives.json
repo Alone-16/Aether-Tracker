@@ -1,0 +1,434 @@
+[
+  {
+    "name": "The Adolescence Mystery",
+    "slug": "the-adolescence-mystery",
+    "rarity": 4,
+    "identity": "Victim",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12044002_icon.webp",
+    "icon_file": "The Adolescence Mystery.webp"
+  },
+  {
+    "name": "The Bloodbath Mystery",
+    "slug": "the-bloodbath-mystery",
+    "rarity": 5,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12055001_icon.webp",
+    "icon_file": "The Bloodbath Mystery.webp"
+  },
+  {
+    "name": "The Buried Coffin Mystery",
+    "slug": "the-buried-coffin-mystery",
+    "rarity": 4,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12043007_icon.webp",
+    "icon_file": "The Buried Coffin Mystery.webp"
+  },
+  {
+    "name": "The Burned to Cinders Mystery",
+    "slug": "the-burned-to-cinders-mystery",
+    "rarity": 4,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12044008_icon.webp",
+    "icon_file": "The Burned to Cinders Mystery.webp"
+  },
+  {
+    "name": "The Burning Stone Mystery",
+    "slug": "the-burning-stone-mystery",
+    "rarity": 5,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12053001_icon.webp",
+    "icon_file": "The Burning Stone Mystery.webp"
+  },
+  {
+    "name": "The Bygone Saint Mystery",
+    "slug": "the-bygone-saint-mystery",
+    "rarity": 4,
+    "identity": "Victim",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12044003_icon.webp",
+    "icon_file": "The Bygone Saint Mystery.webp"
+  },
+  {
+    "name": "The Chivalry Mystery",
+    "slug": "the-chivalry-mystery",
+    "rarity": 5,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12052001_icon.webp",
+    "icon_file": "The Chivalry Mystery.webp"
+  },
+  {
+    "name": "The Cinderella Mystery",
+    "slug": "the-cinderella-mystery",
+    "rarity": 5,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12052002_icon.webp",
+    "icon_file": "The Cinderella Mystery.webp"
+  },
+  {
+    "name": "The Clever Tricks Mystery",
+    "slug": "the-clever-tricks-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12046004_icon.webp",
+    "icon_file": "The Clever Tricks Mystery.webp"
+  },
+  {
+    "name": "The Conjuring Mystery",
+    "slug": "the-conjuring-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042009_icon.webp",
+    "icon_file": "The Conjuring Mystery.webp"
+  },
+  {
+    "name": "The Curiosity Mystery",
+    "slug": "the-curiosity-mystery",
+    "rarity": 4,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12041001_icon.webp",
+    "icon_file": "The Curiosity Mystery.webp"
+  },
+  {
+    "name": "The Daydream Mystery",
+    "slug": "the-daydream-mystery",
+    "rarity": 5,
+    "identity": "Witness",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12056001_icon.webp",
+    "icon_file": "The Daydream Mystery.webp"
+  },
+  {
+    "name": "The Doppelganger Mystery",
+    "slug": "the-doppelganger-mystery",
+    "rarity": 5,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12051001_icon.webp",
+    "icon_file": "The Doppelganger Mystery.webp"
+  },
+  {
+    "name": "The Duplicity Mystery",
+    "slug": "the-duplicity-mystery",
+    "rarity": 4,
+    "identity": "Witness",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12046001_icon.webp",
+    "icon_file": "The Duplicity Mystery.webp"
+  },
+  {
+    "name": "The Empty Armour Mystery",
+    "slug": "the-empty-armour-mystery",
+    "rarity": 4,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12045004_icon.webp",
+    "icon_file": "The Empty Armour Mystery.webp"
+  },
+  {
+    "name": "The Entwined Fates Mystery",
+    "slug": "the-entwined-fates-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042006_icon.webp",
+    "icon_file": "The Entwined Fates Mystery.webp"
+  },
+  {
+    "name": "The Evermore Mystery",
+    "slug": "the-evermore-mystery",
+    "rarity": 4,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12045007_icon.webp",
+    "icon_file": "The Evermore Mystery.webp"
+  },
+  {
+    "name": "The Festival Drinks Mystery",
+    "slug": "the-festival-drinks-mystery",
+    "rarity": 4,
+    "identity": "Witness",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12046003_icon.webp",
+    "icon_file": "The Festival Drinks Mystery.webp"
+  },
+  {
+    "name": "The Fine Stitches Mystery",
+    "slug": "the-fine-stitches-mystery",
+    "rarity": 4,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12045003_icon.webp",
+    "icon_file": "The Fine Stitches Mystery.webp"
+  },
+  {
+    "name": "The Flashbulb Mystery",
+    "slug": "the-flashbulb-mystery",
+    "rarity": 4,
+    "identity": "Witness",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12046002_icon.webp",
+    "icon_file": "The Flashbulb Mystery.webp"
+  },
+  {
+    "name": "The Formalism Mystery",
+    "slug": "the-formalism-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042002_icon.webp",
+    "icon_file": "The Formalism Mystery.webp"
+  },
+  {
+    "name": "The Hatching Fledgling Mystery",
+    "slug": "the-hatching-fledgling-mystery",
+    "rarity": 4,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12041009_icon.webp",
+    "icon_file": "The Hatching Fledgling Mystery.webp"
+  },
+  {
+    "name": "The Heart Rate Mystery",
+    "slug": "the-heart-rate-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042001_icon.webp",
+    "icon_file": "The Heart Rate Mystery.webp"
+  },
+  {
+    "name": "The Hunted Hunter Mystery",
+    "slug": "the-hunted-hunter-mystery",
+    "rarity": 4,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12041007_icon.webp",
+    "icon_file": "The Hunted Hunter Mystery.webp"
+  },
+  {
+    "name": "The Hunting Eye Mystery",
+    "slug": "the-hunting-eye-mystery",
+    "rarity": 4,
+    "identity": "Witness",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12046008_icon.webp",
+    "icon_file": "The Hunting Eye Mystery.webp"
+  },
+  {
+    "name": "The Ivory Tower Mystery",
+    "slug": "the-ivory-tower-mystery",
+    "rarity": 4,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12045001_icon.webp",
+    "icon_file": "The Ivory Tower Mystery.webp"
+  },
+  {
+    "name": "The Little Mermaid Mystery",
+    "slug": "the-little-mermaid-mystery",
+    "rarity": 5,
+    "identity": "Victim",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12054001_icon.webp",
+    "icon_file": "The Little Mermaid Mystery.webp"
+  },
+  {
+    "name": "The Little Red Riding Hood Mystery",
+    "slug": "the-little-red-riding-hood-mystery",
+    "rarity": 5,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12053002_icon.webp",
+    "icon_file": "The Little Red Riding Hood Mystery.webp"
+  },
+  {
+    "name": "The Love and Death Mystery",
+    "slug": "the-love-and-death-mystery",
+    "rarity": 5,
+    "identity": "Victim",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12055002_icon.webp",
+    "icon_file": "The Love and Death Mystery.webp"
+  },
+  {
+    "name": "The Lucidity Mystery",
+    "slug": "the-lucidity-mystery",
+    "rarity": 4,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12041002_icon.webp",
+    "icon_file": "The Lucidity Mystery.webp"
+  },
+  {
+    "name": "The Lucidity Mystery",
+    "slug": "the-lucidity-mystery-alt",
+    "rarity": 4,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12041003_icon.webp",
+    "icon_file": "The Lucidity Mystery.webp"
+  },
+  {
+    "name": "The Mechanical Creations Mystery",
+    "slug": "the-mechanical-creations-mystery",
+    "rarity": 4,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12043002_icon.webp",
+    "icon_file": "The Mechanical Creations Mystery.webp"
+  },
+  {
+    "name": "The Mind Palace Mystery",
+    "slug": "the-mind-palace-mystery",
+    "rarity": 4,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12045005_icon.webp",
+    "icon_file": "The Mind Palace Mystery.webp"
+  },
+  {
+    "name": "The Office Mystery",
+    "slug": "the-office-mystery",
+    "rarity": 4,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12043001_icon.webp",
+    "icon_file": "The Office Mystery.webp"
+  },
+  {
+    "name": "The Ordinance Mystery",
+    "slug": "the-ordinance-mystery",
+    "rarity": 5,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12051002_icon.webp",
+    "icon_file": "The Ordinance Mystery.webp"
+  },
+  {
+    "name": "The Peter Pan Mystery",
+    "slug": "the-peter-pan-mystery",
+    "rarity": 5,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12051003_icon.webp",
+    "icon_file": "The Peter Pan Mystery.webp"
+  },
+  {
+    "name": "The Primordial Mother Mystery",
+    "slug": "the-primordial-mother-mystery",
+    "rarity": 4,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12045006_icon.webp",
+    "icon_file": "The Primordial Mother Mystery.webp"
+  },
+  {
+    "name": "The Prosperity Mystery",
+    "slug": "the-prosperity-mystery",
+    "rarity": 4,
+    "identity": "Victim",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12044001_icon.webp",
+    "icon_file": "The Prosperity Mystery.webp"
+  },
+  {
+    "name": "The Remembered Figure Mystery",
+    "slug": "the-remembered-figure-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042008_icon.webp",
+    "icon_file": "The Remembered Figure Mystery.webp"
+  },
+  {
+    "name": "The Resurrection Mystery",
+    "slug": "the-resurrection-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042004_icon.webp",
+    "icon_file": "The Resurrection Mystery.webp"
+  },
+  {
+    "name": "The Rite of Awakening Mystery",
+    "slug": "the-rite-of-awakening-mystery",
+    "rarity": 4,
+    "identity": "Victim",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12044006_icon.webp",
+    "icon_file": "The Rite of Awakening Mystery.webp"
+  },
+  {
+    "name": "The Scaled Sojourner Mystery",
+    "slug": "the-scaled-sojourner-mystery",
+    "rarity": 4,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12043005_icon.webp",
+    "icon_file": "The Scaled Sojourner Mystery.webp"
+  },
+  {
+    "name": "The Silent Rain Mystery",
+    "slug": "the-silent-rain-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042005_icon.webp",
+    "icon_file": "The Silent Rain Mystery.webp"
+  },
+  {
+    "name": "The Sleeping Beauty Mystery",
+    "slug": "the-sleeping-beauty-mystery",
+    "rarity": 5,
+    "identity": "Witness",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12056002_icon.webp",
+    "icon_file": "The Sleeping Beauty Mystery.webp"
+  },
+  {
+    "name": "The Snow White Mystery",
+    "slug": "the-snow-white-mystery",
+    "rarity": 5,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12055003_icon.webp",
+    "icon_file": "The Snow White Mystery.webp"
+  },
+  {
+    "name": "The Soulless Mystery",
+    "slug": "the-soulless-mystery",
+    "rarity": 4,
+    "identity": "Witness",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12046005_icon.webp",
+    "icon_file": "The Soulless Mystery.webp"
+  },
+  {
+    "name": "The Stolen Silver Mystery",
+    "slug": "the-stolen-silver-mystery",
+    "rarity": 4,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12041005_icon.webp",
+    "icon_file": "The Stolen Silver Mystery.webp"
+  },
+  {
+    "name": "The Toiling Bees Mystery",
+    "slug": "the-toiling-bees-mystery",
+    "rarity": 4,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12043004_icon.webp",
+    "icon_file": "The Toiling Bees Mystery.webp"
+  },
+  {
+    "name": "The Undying Flesh Mystery",
+    "slug": "the-undying-flesh-mystery",
+    "rarity": 4,
+    "identity": "Outlaw",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12043003_icon.webp",
+    "icon_file": "The Undying Flesh Mystery.webp"
+  },
+  {
+    "name": "The Unrecognised Gear Mystery",
+    "slug": "the-unrecognised-gear-mystery",
+    "rarity": 5,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12053003_icon.webp",
+    "icon_file": "The Unrecognised Gear Mystery.webp"
+  },
+  {
+    "name": "The Wild Ones Mystery",
+    "slug": "the-wild-ones-mystery",
+    "rarity": 4,
+    "identity": "Guardian",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12042003_icon.webp",
+    "icon_file": "The Wild Ones Mystery.webp"
+  },
+  {
+    "name": "The Wingbeats Among Towers Mystery",
+    "slug": "the-wingbeats-among-towers-mystery",
+    "rarity": 4,
+    "identity": "Victim",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12044005_icon.webp",
+    "icon_file": "The Wingbeats Among Towers Mystery.webp"
+  },
+  {
+    "name": "The Withering Violets Mystery",
+    "slug": "the-withering-violets-mystery",
+    "rarity": 4,
+    "identity": "Hero",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12041008_icon.webp",
+    "icon_file": "The Withering Violets Mystery.webp"
+  },
+  {
+    "name": "The Would-Be Adult Mystery",
+    "slug": "the-would-be-adults-mystery",
+    "rarity": 4,
+    "identity": "Saviour",
+    "icon_url": "https://cdn.prydwen.gg/images/silver-palace/motives/12045002_icon.webp",
+    "icon_file": "The Would-Be Adult Mystery.webp"
+  }
+]

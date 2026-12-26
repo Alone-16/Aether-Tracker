@@ -1,0 +1,288 @@
+{
+  "elements": [
+    {
+      "id": "ignis",
+      "name": "Ignis",
+      "url": "https://cdn.prydwen.gg/images/silver-palace/icons/reactor_ignis.webp",
+      "icon_file": "ignis.webp"
+    },
+    {
+      "id": "glacies",
+      "name": "Glacies",
+      "url": "https://cdn.prydwen.gg/images/silver-palace/icons/reactor_glacies.webp",
+      "icon_file": "glacies.webp"
+    },
+    {
+      "id": "fulmen",
+      "name": "Fulmen",
+      "url": "https://cdn.prydwen.gg/images/silver-palace/icons/reactor_fulmen.webp",
+      "icon_file": "fulmen.webp"
+    },
+    {
+      "id": "gravitas",
+      "name": "Gravitas",
+      "url": "https://cdn.prydwen.gg/images/silver-palace/icons/reactor_gravitas.webp",
+      "icon_file": "gravitas.webp"
+    },
+    {
+      "id": "radiatio",
+      "name": "Radiatio",
+      "url": "https://cdn.prydwen.gg/images/silver-palace/icons/reactor_radiatio.webp",
+      "icon_file": "radiatio.webp"
+    },
+    {
+      "id": "alba",
+      "name": "Alba",
+      "url": "https://cdn.prydwen.gg/images/silver-palace/icons/reactor_alba.webp",
+      "icon_file": "alba.webp"
+    },
+    {
+      "id": "ferrugo",
+      "name": "Ferrugo",
+      "url": "https://cdn.prydwen.gg/images/silver-palace/icons/reactor_ferrugo.webp",
+      "icon_file": "ferrugo.webp"
+    }
+  ],
+  "characters": [
+    {
+      "name": "Alf",
+      "slug": "alf",
+      "rarity": 4,
+      "element": "ignis",
+      "element_name": "Ignis",
+      "element_icon": "assets/elements/silver_palace/ignis.webp",
+      "identity": "Hero",
+      "combat_style": "Resonance Striker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/alf_icon.webp",
+      "icon_file": "Alf.webp"
+    },
+    {
+      "name": "Argos",
+      "slug": "argos",
+      "rarity": 4,
+      "element": "glacies",
+      "element_name": "Glacies",
+      "element_icon": "assets/elements/silver_palace/glacies.webp",
+      "identity": "Witness",
+      "combat_style": "Universal Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/argos_icon.webp",
+      "icon_file": "Argos.webp"
+    },
+    {
+      "name": "Bentham",
+      "slug": "bentham",
+      "rarity": 4,
+      "element": "glacies",
+      "element_name": "Glacies",
+      "element_icon": "assets/elements/silver_palace/glacies.webp",
+      "identity": "Outlaw",
+      "combat_style": "Resonance Striker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/bentham_icon.webp",
+      "icon_file": "Bentham.webp"
+    },
+    {
+      "name": "Captain Kaboom",
+      "slug": "captain-kaboom",
+      "rarity": 4,
+      "element": "radiatio",
+      "element_name": "Radiatio",
+      "element_icon": "assets/elements/silver_palace/radiatio.webp",
+      "identity": "Saviour",
+      "combat_style": "Skill Breaker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/captain-kaboom_icon.webp",
+      "icon_file": "Captain Kaboom.webp"
+    },
+    {
+      "name": "Cinderella",
+      "slug": "ashley",
+      "rarity": 5,
+      "element": "ignis",
+      "element_name": "Ignis",
+      "element_icon": "assets/elements/silver_palace/ignis.webp",
+      "identity": "Outlaw",
+      "combat_style": "Skill Striker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/ashley_icon.webp",
+      "icon_file": "Cinderella.webp"
+    },
+    {
+      "name": "Cordelia",
+      "slug": "cordelia",
+      "rarity": 4,
+      "element": "ignis",
+      "element_name": "Ignis",
+      "element_icon": "assets/elements/silver_palace/ignis.webp",
+      "identity": "Victim",
+      "combat_style": "Skill Breaker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/cordelia_icon.webp",
+      "icon_file": "Cordelia.webp"
+    },
+    {
+      "name": "Cynthia II",
+      "slug": "cynthia-ii",
+      "rarity": 5,
+      "element": "alba",
+      "element_name": "Alba",
+      "element_icon": "assets/elements/silver_palace/alba.webp",
+      "identity": "Witness",
+      "combat_style": "Universal Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/cynthia-ii_icon.webp",
+      "icon_file": "Cynthia II.webp"
+    },
+    {
+      "name": "Detective",
+      "slug": "detective",
+      "rarity": 5,
+      "element": "gravitas",
+      "element_name": "Gravitas",
+      "element_icon": "assets/elements/silver_palace/gravitas.webp",
+      "identity": "Hero",
+      "combat_style": "Skill Striker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/detective_icon.webp",
+      "icon_file": "Detective.webp"
+    },
+    {
+      "name": "Feys",
+      "slug": "feys",
+      "rarity": 4,
+      "element": "gravitas",
+      "element_name": "Gravitas",
+      "element_icon": "assets/elements/silver_palace/gravitas.webp",
+      "identity": "Guardian",
+      "combat_style": "Sustain Healer",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/feys_icon.webp",
+      "icon_file": "Feys.webp"
+    },
+    {
+      "name": "Firtho",
+      "slug": "firtho",
+      "rarity": 4,
+      "element": "radiatio",
+      "element_name": "Radiatio",
+      "element_icon": "assets/elements/silver_palace/radiatio.webp",
+      "identity": "Guardian",
+      "combat_style": "Sustain Healer",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/firtho_icon.webp",
+      "icon_file": "Firtho.webp"
+    },
+    {
+      "name": "Gratia",
+      "slug": "gratia",
+      "rarity": 5,
+      "element": "glacies",
+      "element_name": "Glacies",
+      "element_icon": "assets/elements/silver_palace/glacies.webp",
+      "identity": "Guardian",
+      "combat_style": "Sustain Healer",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/gratia_icon.webp",
+      "icon_file": "Gratia.webp"
+    },
+    {
+      "name": "Grimm",
+      "slug": "grimm",
+      "rarity": 4,
+      "element": "fulmen",
+      "element_name": "Fulmen",
+      "element_icon": "assets/elements/silver_palace/fulmen.webp",
+      "identity": "Witness",
+      "combat_style": "Universal Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/grimm_icon.webp",
+      "icon_file": "Grimm.webp"
+    },
+    {
+      "name": "Gucia",
+      "slug": "gucia",
+      "rarity": 4,
+      "element": "alba",
+      "element_name": "Alba",
+      "element_icon": "assets/elements/silver_palace/alba.webp",
+      "identity": "Saviour",
+      "combat_style": "Resonance Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/gucia_icon.webp",
+      "icon_file": "Gucia.webp"
+    },
+    {
+      "name": "Lorin",
+      "slug": "lorin",
+      "rarity": 4,
+      "element": "fulmen",
+      "element_name": "Fulmen",
+      "element_icon": "assets/elements/silver_palace/fulmen.webp",
+      "identity": "Guardian",
+      "combat_style": "Resonance Breaker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/lorin_icon.webp",
+      "icon_file": "Lorin.webp"
+    },
+    {
+      "name": "Morgane",
+      "slug": "morgane",
+      "rarity": 5,
+      "element": "ferrugo",
+      "element_name": "Ferrugo",
+      "element_icon": "assets/elements/silver_palace/ferrugo.webp",
+      "identity": "Victim",
+      "combat_style": "Resonance Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/morgane_icon.webp",
+      "icon_file": "Morgane.webp"
+    },
+    {
+      "name": "Red Rose",
+      "slug": "red-rose",
+      "rarity": 5,
+      "element": "ignis",
+      "element_name": "Ignis",
+      "element_icon": "assets/elements/silver_palace/ignis.webp",
+      "identity": "Saviour",
+      "combat_style": "Skill Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/red-rose_icon.webp",
+      "icon_file": "Red Rose.webp"
+    },
+    {
+      "name": "Rex",
+      "slug": "rex",
+      "rarity": 5,
+      "element": "fulmen",
+      "element_name": "Fulmen",
+      "element_icon": "assets/elements/silver_palace/fulmen.webp",
+      "identity": "Hero",
+      "combat_style": "Resonance Striker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/rex_icon.webp",
+      "icon_file": "Rex.webp"
+    },
+    {
+      "name": "Skink",
+      "slug": "skink",
+      "rarity": 4,
+      "element": "radiatio",
+      "element_name": "Radiatio",
+      "element_icon": "assets/elements/silver_palace/radiatio.webp",
+      "identity": "Outlaw",
+      "combat_style": "Universal Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/skink_icon.webp",
+      "icon_file": "Skink.webp"
+    },
+    {
+      "name": "Susan",
+      "slug": "susan",
+      "rarity": 4,
+      "element": "gravitas",
+      "element_name": "Gravitas",
+      "element_icon": "assets/elements/silver_palace/gravitas.webp",
+      "identity": "Guardian",
+      "combat_style": "Universal Support",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/susan_icon.webp",
+      "icon_file": "Susan.webp"
+    },
+    {
+      "name": "Tinsley",
+      "slug": "tinsley",
+      "rarity": 5,
+      "element": "alba",
+      "element_name": "Alba",
+      "element_icon": "assets/elements/silver_palace/alba.webp",
+      "identity": "Guardian",
+      "combat_style": "Resonance Breaker",
+      "icon_url": "https://cdn.prydwen.gg/images/silver-palace/characters/tinsley_icon.webp",
+      "icon_file": "Tinsley.webp"
+    }
+  ]
+}

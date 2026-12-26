@@ -1,0 +1,134 @@
+{
+  "id": "silver_palace",
+  "name": "Silver Palace",
+  "enabled": true,
+  "top_rarity": 5,
+  "reads_local_files_for_update": true,
+  "process_rules": {
+    "game_processes": [
+      "SilverPalaceClient-Win64-Shipping.exe",
+      "SilverPalaceClient.exe",
+      "SilverPalace.exe"
+    ],
+    "launcher_processes": [
+      "SilverPalaceLauncherGlobal.exe",
+      "SilverPalaceLauncher.exe"
+    ],
+    "path_keywords": [
+      "silver palace",
+      "silverpalace",
+      "silverpalacelauncher"
+    ]
+  },
+  "currency_name": "Reactor Crystal",
+  "currency_per_pull": 160,
+  "rarity_labels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+  },
+  "standard_5_star_characters": [
+    "Rex",
+    "Gratia",
+    "Tinsley",
+    "Cynthia II",
+    "Morgane"
+  ],
+  "pity_groups": [
+    {
+      "id": "limited_char",
+      "label": "Limited-Time Repertoire",
+      "match": {
+        "pool_type": ["limited_char", "Limited-Time Repertoire", "2001"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "featured_guarantee": 100,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "fifty_fifty",
+        "counter": "shared",
+        "carries_over": true
+      },
+      "standard_items": [
+        "Rex",
+        "Gratia",
+        "Tinsley",
+        "Cynthia II",
+        "Morgane"
+      ],
+      "verified": true,
+      "_notes": "Limited-Time Repertoire (Judgement Shots): 5★ guaranteed at 80 pulls (50/50), featured 5★ guaranteed at 100 pulls. Both counters carry over."
+    },
+    {
+      "id": "limited_motive",
+      "label": "Limited-Time Monologue",
+      "match": {
+        "pool_type": ["limited_motive", "Limited-Time Monologue", "3001"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Limited-Time Monologue (Deduction Shots): 80 hard pity guarantees the featured 5★ Motive. Pity carries over between Limited-Time Monologue banners."
+    },
+    {
+      "id": "debut",
+      "label": "Debut Performance",
+      "match": {
+        "pool_type": ["debut", "Debut Performance", "4001"]
+      },
+      "scope": "shared",
+      "hard_pity": 50,
+      "soft_pity_start": null,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": false,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Debut Performance (A New Curtain Rises): Launch beginner banner guaranteeing a standard 5★ character within 50 Revelations."
+    },
+    {
+      "id": "standard_char",
+      "label": "Standard Repertoire",
+      "match": {
+        "pool_type": ["standard_char", "Standard Repertoire", "1001"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Standard Repertoire (Simulation Shots): Permanent character banner with 80 hard pity."
+    },
+    {
+      "id": "standard_motive",
+      "label": "Standard Monologue",
+      "match": {
+        "pool_type": ["standard_motive", "Standard Monologue", "5001"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Standard Monologue (Simulation Shots): Permanent Motive banner with 80 hard pity."
+    }
+  ]
+}

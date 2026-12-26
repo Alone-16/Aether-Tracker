@@ -1,0 +1,49 @@
+[
+  {
+    "id": "1",
+    "name": "Featured Resonator Convene",
+    "featured_items": [
+      "Jiyan", "Yinlin", "Jinhsi", "Changli", "Xiangli Yao", "Shorekeeper",
+      "Camellya", "Carlotta", "Roccia", "Phoebe", "Brant", "Cantarella",
+      "Zani", "Ciaccona", "Chisa", "Mornye", "Denia", "Qingxiao",
+      "Suisui", "Hsin", "Hiyuki", "Yangyang: Xuanling", "Lucilla"
+    ]
+  },
+  {
+    "id": "2",
+    "name": "Featured Weapon Convene",
+    "featured_items": [
+      "Verdant Summit", "Stringmaster", "Ages of Harvest", "Blazing Brilliance",
+      "Stellar Symphony", "Red Spring", "Blooming Jadehaven", "Frostburn",
+      "Freeze Frame"
+    ]
+  },
+  {
+    "id": "8",
+    "name": "New Voyage Resonator Convene",
+    "featured_items": [
+      "Shorekeeper", "Changli", "Jinhsi", "Yinlin", "Jiyan", "Xiangli Yao"
+    ]
+  },
+  {
+    "id": "10",
+    "name": "Collab Resonator Convene",
+    "featured_items": [
+      "Lucy", "Rebecca"
+    ]
+  },
+  {
+    "id": "11",
+    "name": "Collab Weapon Convene",
+    "featured_items": [
+      "Spectral Trigger", "Skull Thresher"
+    ]
+  },
+  {
+    "id": "12",
+    "name": "Collab Weapon Convene - 2",
+    "featured_items": [
+      "Spectral Trigger", "Skull Thresher"
+    ]
+  }
+]

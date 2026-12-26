@@ -1,0 +1,220 @@
+{
+  "id": "wuwa",
+  "name": "Wuthering Waves",
+  "enabled": true,
+  "top_rarity": 5,
+  "reads_local_files_for_update": true,
+  "process_rules": {
+    "game_processes": [
+      "Client-Win64-Shipping.exe",
+      "Wuthering Waves.exe",
+      "WutheringWaves.exe",
+      "Client.exe",
+      "Aki-Win64-Shipping.exe"
+    ],
+    "launcher_processes": [
+      "launcher_main.exe",
+      "launcher.exe",
+      "KR_Launcher.exe",
+      "Wuthering Waves Launcher.exe",
+      "kuro_launcher.exe",
+      "KuroGamesLauncher.exe"
+    ],
+    "path_keywords": [
+      "wuthering waves",
+      "kuro"
+    ]
+  },
+  "currency_name": "Astrite",
+  "currency_per_pull": 160,
+  "rarity_labels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+  },
+  "standard_5_star_resonators": [
+    "Calcharo",
+    "Encore",
+    "Jianxin",
+    "Lingyang",
+    "Verina"
+  ],
+  "pity_groups": [
+    {
+      "id": "char_event",
+      "label": "Featured Resonator (Character Event)",
+      "match": {
+        "pool_type": ["1", "13", "Resonators Accurate Modulation"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "fifty_fifty",
+        "counter": "shared",
+        "carries_over": true
+      },
+      "standard_items": [
+        "Calcharo",
+        "Encore",
+        "Jianxin",
+        "Lingyang",
+        "Verina"
+      ],
+      "verified": true,
+      "_notes": "Character Event Convene: 80 hard pity, soft pity starts ~65. 50% chance for featured resonator. Lost 50/50 guarantees the next 5★."
+    },
+    {
+      "id": "weapon_event",
+      "label": "Featured Weapon (Weapon Event)",
+      "match": {
+        "pool_type": ["2", "14", "Resonators Accurate Modulation - 2", "Weapons Accurate Modulation"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Weapon Event Convene: 80 hard pity, 100% guaranteed to be the featured 5★ weapon (NO 50/50 in Wuthering Waves)."
+    },
+    {
+      "id": "new_voyage",
+      "label": "New Voyage Resonator",
+      "match": {
+        "pool_type": ["8", "New Voyage Resonator"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "fifty_fifty",
+        "counter": "shared",
+        "carries_over": true
+      },
+      "standard_items": [
+        "Calcharo",
+        "Encore",
+        "Jianxin",
+        "Lingyang",
+        "Verina"
+      ],
+      "verified": true,
+      "_notes": "New Voyage Resonator Convene: Special voyage banner featuring selected resonators (Shorekeeper, Verina). 80 hard pity with 50/50 mechanic."
+    },
+    {
+      "id": "collab_char",
+      "label": "Collab Resonator Convene",
+      "match": {
+        "pool_type": ["10", "Collab Resonator Convene", "Collaboration Resonator Convene"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "fifty_fifty",
+        "counter": "shared",
+        "carries_over": true
+      },
+      "standard_items": [
+        "Calcharo",
+        "Encore",
+        "Jianxin",
+        "Lingyang",
+        "Verina"
+      ],
+      "verified": true,
+      "_notes": "Collab Resonator Convene: Dedicated collaboration convene featuring Lucy and Rebecca. 80 hard pity with 50/50 mechanic."
+    },
+    {
+      "id": "collab_weapon",
+      "label": "Collab Weapon Convene",
+      "match": {
+        "pool_type": ["11", "12", "Collab Weapon Convene", "Collaboration Weapon Convene"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Collab Weapon Convene: Dedicated collaboration weapon convene for signature weapons (Spectral Trigger, Skull Thresher). 80 hard pity with 100% guarantee."
+    },
+    {
+      "id": "weapon_standard",
+      "label": "Standard Weapon Convene",
+      "match": {
+        "pool_type": ["4", "Full-Range Modualtion", "Full-Range Modulation"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Standard Weapon Convene: 80 hard pity. Selected weapon has 100% guarantee."
+    },
+    {
+      "id": "char_standard",
+      "label": "Standard Character Convene",
+      "match": {
+        "pool_type": ["3", "Standard Resonator Convene"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Standard Character Convene: 80 hard pity."
+    },
+    {
+      "id": "beginner",
+      "label": "Starter Convene (Utterance of Marvels)",
+      "match": {
+        "pool_type": ["5", "Starter Modualtion", "Starter Modulation"]
+      },
+      "scope": "shared",
+      "hard_pity": 50,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": false,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Starter Convene: Guarantees one standard 5★ Resonator within 50 pulls at 20% Astrite discount. Closes after 5★ obtained."
+    },
+    {
+      "id": "beginner_choice",
+      "label": "Beginner's Choice Convene",
+      "match": {
+        "pool_type": ["6", "7", "Beginner's Choice Convene", "Beginners Choice Convene"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": false,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Beginner's Choice Convene: Guarantees targeted 5★ Resonator of choice within 80 pulls. Closes after 5★ obtained."
+    }
+  ]
+}

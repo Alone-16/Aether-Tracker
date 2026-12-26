@@ -1,0 +1,42 @@
+{
+  "char/E_CharacterGachaPoolType_Rerun": {
+    "count": 12,
+    "breakdown": {
+      "4": 11,
+      "5": 1
+    }
+  },
+  "char/E_CharacterGachaPoolType_Standard": {
+    "count": 147,
+    "breakdown": {
+      "4": 122,
+      "5": 23,
+      "6": 2
+    }
+  },
+  "char/E_CharacterGachaPoolType_Special": {
+    "count": 273,
+    "breakdown": {
+      "4": 232,
+      "5": 35,
+      "6": 4,
+      "None": 2
+    }
+  },
+  "char/E_CharacterGachaPoolType_Beginner": {
+    "count": 40,
+    "breakdown": {
+      "6": 1,
+      "4": 32,
+      "5": 7
+    }
+  },
+  "weapon/all": {
+    "count": 140,
+    "breakdown": {
+      "4": 107,
+      "6": 8,
+      "5": 25
+    }
+  }
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "limited_char",
+    "name": "Limited-Time Repertoire",
+    "featured_items": [
+      "Cinderella",
+      "Red Rose",
+      "Bunsen"
+    ]
+  },
+  {
+    "id": "limited_motive",
+    "name": "Limited-Time Monologue",
+    "featured_items": [
+      "The Burning Stone Mystery",
+      "The Bloodbath Mystery",
+      "The Final Journey Mystery"
+    ]
+  },
+  {
+    "id": "debut",
+    "name": "Debut Performance",
+    "featured_items": []
+  },
+  {
+    "id": "standard_char",
+    "name": "Standard Repertoire",
+    "featured_items": []
+  },
+  {
+    "id": "standard_motive",
+    "name": "Standard Monologue",
+    "featured_items": []
+  }
+]

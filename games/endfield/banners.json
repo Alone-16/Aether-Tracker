@@ -1,0 +1,100 @@
+[
+  {
+    "id": "special_1_4_1",
+    "name": "First Chord",
+    "featured_operator": "Arcane",
+    "rate_up_pool": [
+      "Arcane"
+    ],
+    "featured_items": [
+      "Arcane",
+      "chr_0006_arcane"
+    ]
+  },
+  {
+    "id": "special_1_4_2",
+    "name": "Good Morning from Your Dawnstar",
+    "featured_operator": "Liino",
+    "rate_up_pool": [
+      "Liino",
+      "Arcane"
+    ],
+    "featured_items": [
+      "Liino",
+      "chr_0035_liino"
+    ]
+  },
+  {
+    "id": "special_1_5_1",
+    "name": "Winter Hunt",
+    "featured_operator": "Typhoeus",
+    "rate_up_pool": [
+      "Typhoeus",
+      "Liino",
+      "Arcane"
+    ],
+    "featured_items": [
+      "Typhoeus",
+      "chr_0034_typhoea"
+    ]
+  },
+  {
+    "id": "rerun_chr_yvonne",
+    "name": "Resplendent Spectrum",
+    "featured_operator": "Yvonne",
+    "rate_up_pool": [
+      "Yvonne"
+    ],
+    "featured_items": [
+      "Yvonne",
+      "chr_0007_yvonne"
+    ]
+  },
+  {
+    "id": "weponbox_1_4_2",
+    "name": "Bedazzled Issue",
+    "featured_items": [
+      "Bedazzling Night Debut",
+      "wpn_lance_0014"
+    ]
+  },
+  {
+    "id": "weponbox_1_5_1",
+    "name": "Deep Cold Issue",
+    "featured_items": [
+      "Umbra of Frigid Eventide",
+      "wpn_funnel_0019"
+    ]
+  },
+  {
+    "id": "weaponbox_constant_2",
+    "name": "Cosmic Voice Issue",
+    "featured_items": [
+      "Cosmic Voice"
+    ]
+  },
+  {
+    "id": "weponbox_1_6_1",
+    "name": "Jade Vessel Issue",
+    "featured_items": [
+      "Jade Vessel",
+      "wpn_claym_0019",
+      "wpn_greatsword_0009"
+    ]
+  },
+  {
+    "id": "special_1_6_1",
+    "name": "Rejuvenation",
+    "featured_operator": "Si",
+    "rate_up_pool": [
+      "Si",
+      "Typhoeus",
+      "Liino"
+    ],
+    "featured_items": [
+      "Si",
+      "chr_0039_si",
+      "chr_si"
+    ]
+  }
+]

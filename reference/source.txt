@@ -1,0 +1,5 @@
+endfield.ps1
+-> https://raw.githubusercontent.com/an2nin/trackmypulls-extras/master/scripts/endfield.ps1
+
+wuwatracker-import.ps1
+-> https://raw.githubusercontent.com/wuwatracker/wuwatracker/747a48b1b994baa9c372a4fb933ea7588428bd4b/import.ps1

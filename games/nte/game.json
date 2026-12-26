@@ -1,0 +1,91 @@
+{
+  "id": "nte",
+  "name": "Neverness to Everness",
+  "enabled": true,
+  "top_rarity": 5,
+  "reads_local_files_for_update": false,
+  "screenshot_upload_supported": true,
+  "process_rules": {
+    "game_processes": [
+      "NTE.exe",
+      "NevernessToEverness.exe",
+      "Hotta.exe",
+      "Client-Win64-Shipping.exe",
+      "NTE-Win64-Shipping.exe"
+    ],
+    "launcher_processes": [
+      "NTELauncher.exe",
+      "HottaLauncher.exe"
+    ],
+    "path_keywords": [
+      "nevernesstoeverness",
+      "nte",
+      "hotta"
+    ]
+  },
+  "currency_name": "Anulith",
+  "currency_per_pull": 160,
+  "rarity_labels": {
+    "5": "S-Rank",
+    "4": "A-Rank",
+    "3": "B-Rank"
+  },
+  "standard_s_rank_characters": [
+    "Sakishima",
+    "Lacrimosa",
+    "Mint"
+  ],
+  "pity_groups": [
+    {
+      "id": "limited_char",
+      "label": "Limited Character (Solid Dice)",
+      "match": {
+        "pool_type": ["limited_char", "solid_dice", "Limited Character", "Solid Dice", "Scarborough Fair"]
+      },
+      "scope": "shared",
+      "hard_pity": 90,
+      "soft_pity_start": 70,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Limited Character Convene (Scarborough Fair): 90 hard pity, soft pity starts ~70. 100% guaranteed featured S-Rank with NO 50/50 coin flip."
+    },
+    {
+      "id": "standard",
+      "label": "Standard Board (Fabricated Dice)",
+      "match": {
+        "pool_type": ["standard", "fabricated_dice", "Standard Board", "Fabricated Dice"]
+      },
+      "scope": "shared",
+      "hard_pity": 90,
+      "soft_pity_start": 70,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Permanent character & equipment pool using Fabricated Dice. 90 hard pity."
+    },
+    {
+      "id": "arc_weapon",
+      "label": "Arc Research Program (Weapons)",
+      "match": {
+        "pool_type": ["arc_weapon", "tri_keys", "Arc Research Program", "Arcs"]
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": true,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Arc Research Program: weapon / Arc summon using Tri-Keys. 80 hard pity."
+    }
+  ]
+}

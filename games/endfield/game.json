@@ -1,0 +1,138 @@
+{
+  "id": "endfield",
+  "name": "Arknights: Endfield",
+  "enabled": true,
+  "top_rarity": 6,
+  "reads_local_files_for_update": true,
+  "process_rules": {
+    "game_processes": [
+      "Endfield.exe",
+      "Gryphline.exe"
+    ],
+    "launcher_processes": [
+      "PlatformProcess.exe",
+      "EndfieldLauncher.exe",
+      "Platform.exe"
+    ],
+    "path_keywords": [
+      "platformprocess",
+      "endfield",
+      "gryphline"
+    ]
+  },
+  "rarity_labels": {
+    "6": "6\u00e2\u02dc\u2026",
+    "5": "5\u00e2\u02dc\u2026",
+    "4": "4\u00e2\u02dc\u2026"
+  },
+  "pity_groups": [
+    {
+      "id": "special",
+      "label": "Special (New Operator)",
+      "match": {
+        "endpoint": "char",
+        "pool_type": "E_CharacterGachaPoolType_Special"
+      },
+      "scope": "per_banner",
+      "banner_key": "banner_id",
+      "hard_pity": 80,
+      "soft_pity_start": 65,
+      "count_free_pulls": false,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "fifty_fifty",
+        "counter": "per_banner",
+        "counts_until_first_top": true,
+        "carries_over": true
+      },
+      "featured_source": "banners.json",
+      "verified": true,
+      "_notes": "New operator banners. 50/50 guarantee carries between banners until 50/50 is lost. Separate pity from Re-Factor."
+    },
+    {
+      "id": "rerun",
+      "label": "Re-Factor Headhunting",
+      "match": {
+        "endpoint": "char",
+        "pool_type": "E_CharacterGachaPoolType_Rerun"
+      },
+      "scope": "per_banner",
+      "banner_key": "banner_id",
+      "hard_pity": 80,
+      "operator_guarantee": 120,
+      "soft_pity_start": 65,
+      "count_free_pulls": false,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "fifty_fifty",
+        "counter": "per_banner",
+        "counts_until_first_top": true,
+        "carries_over": true
+      },
+      "featured_source": "banners.json",
+      "verified": true,
+      "_notes": "Re-Factor headhunting has separate pity from new operator banners. 120 pulls guarantee for featured operator. Free pulls at 30/60/90 don't count to pity."
+    },
+    {
+      "id": "standard",
+      "label": "Basic Headhunting",
+      "match": {
+        "endpoint": "char",
+        "pool_type": "E_CharacterGachaPoolType_Standard"
+      },
+      "scope": "shared",
+      "hard_pity": 80,
+      "soft_pity_start": null,
+      "count_free_pulls": false,
+      "counter_carries_across_banners": true,
+      "guarantee": {
+        "type": "none"
+      },
+      "focused_selection": [
+        150,
+        300
+      ],
+      "verified": true,
+      "_notes": "Permanent character pool. Hard pity 80 pulls. No 50/50. Rate-up/Focused Selection at 150/300 pulls."
+    },
+    {
+      "id": "beginner",
+      "label": "New Horizons (Beginner)",
+      "match": {
+        "endpoint": "char",
+        "pool_type": "E_CharacterGachaPoolType_Beginner"
+      },
+      "scope": "shared",
+      "hard_pity": 40,
+      "soft_pity_start": null,
+      "count_free_pulls": false,
+      "counter_carries_across_banners": false,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "New Horizons beginner banner. Guarantees one 6\u00e2\u02dc\u2026 within 40 attempts (four 10-pulls). Guarantee does not repeat if 6\u00e2\u02dc\u2026 obtained early."
+    },
+    {
+      "id": "weapon",
+      "label": "Arsenal Issue (Weapons)",
+      "match": {
+        "endpoint": "weapon"
+      },
+      "scope": "per_banner",
+      "banner_key": "banner_id",
+      "hard_pity": 40,
+      "featured_guarantee": 80,
+      "arms_offering": 100,
+      "featured_chance": 0.25,
+      "soft_pity_start": null,
+      "count_free_pulls": false,
+      "counter_carries_across_banners": false,
+      "guarantee": {
+        "type": "none"
+      },
+      "verified": true,
+      "_notes": "Arsenal weapon gacha. 1,980 tickets per 10-pull Issue. 6\u00e2\u02dc\u2026 hard pity at 40 pulls (4 Issues). 25% featured on 6\u00e2\u02dc\u2026. 8-Issue (80 pulls) featured weapon guarantee. 100 pulls Arms Offering selector. Progress does not carry between Arsenal banners."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "nte_solid_dice_akekuri",
+    "name": "Scarborough Fair — Akekuri",
+    "featured_items": ["Akekuri"]
+  },
+  {
+    "id": "nte_solid_dice_nanally",
+    "name": "Scarborough Fair — Nanally",
+    "featured_items": ["Nanally"]
+  },
+  {
+    "id": "nte_standard_board",
+    "name": "Fabricated Dice Standard Board",
+    "featured_items": []
+  },
+  {
+    "id": "nte_arc_weapon",
+    "name": "Arc Research Program",
+    "featured_items": []
+  }
+]
