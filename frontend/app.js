@@ -308,34 +308,46 @@ let _aiConfigCache = null;
 // ─── Dynamic Tab Favicon & Title ─────────────────────────────────
 function updateDynamicFavicon(viewId) {
   let faviconHref = 'favicon.svg';
+  let faviconType = 'image/svg+xml';
   let title = 'Aether Tracker';
 
   if (viewId === 'wuwa') {
     faviconHref = 'assets/icons/wuwa.webp';
+    faviconType = 'image/webp';
     title = 'Wuthering Waves — Aether Tracker';
   } else if (viewId === 'endfield') {
     faviconHref = 'assets/icons/endfield.webp';
+    faviconType = 'image/webp';
     title = 'Arknights: Endfield — Aether Tracker';
   } else if (viewId === 'nte') {
     faviconHref = 'assets/icons/nte.webp';
+    faviconType = 'image/webp';
     title = 'Neverness to Everness — Aether Tracker';
   } else if (viewId === 'silver_palace') {
-    faviconHref = 'assets/icons/silver_palace.webp';
+    faviconHref = 'assets/icons/silver_palace.webp?v=fandom';
+    faviconType = 'image/webp';
     title = 'Silver Palace — Aether Tracker';
   } else {
     faviconHref = 'favicon.svg';
+    faviconType = 'image/svg+xml';
     title = 'Aether Tracker';
   }
 
   document.title = title;
-  let link = document.getElementById('dynamic-favicon') || document.querySelector("link[rel~='icon']");
-  if (!link) {
-    link = document.createElement('link');
-    link.id = 'dynamic-favicon';
-    link.rel = 'icon';
+  const existing = document.getElementById('dynamic-favicon') || document.querySelector("link[rel~='icon']");
+  if (existing && existing.getAttribute('href') === faviconHref && existing.getAttribute('type') === faviconType) {
+    return;
+  }
+  const link = document.createElement('link');
+  link.id = 'dynamic-favicon';
+  link.rel = 'icon';
+  link.type = faviconType;
+  link.href = faviconHref;
+  if (existing) {
+    existing.replaceWith(link);
+  } else {
     document.head.appendChild(link);
   }
-  link.href = faviconHref;
 }
 
 // ─── Logo Click Handler (Expand if collapsed, navigate if expanded) ──
