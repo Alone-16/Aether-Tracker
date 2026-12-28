@@ -1,0 +1,16 @@
+name = "aether-tracker-d1"
+main = "d1/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Dedicated Aether Tracker D1 database (matches Aether Archive / Aether Chronicle pattern)
+[[d1_databases]]
+binding = "DB"
+database_name = "aether_tracker_db"
+database_id = "0e36c1cd-e915-4efb-988a-cc8092605466"
+migrations_dir = "d1/migrations"
