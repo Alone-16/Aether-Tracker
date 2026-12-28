@@ -54,3 +54,5 @@ ALLOWED_HOSTS = [
 ]
 
 LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
+DEPLOYED_WEB_URL = os.environ.get("DEPLOYED_WEB_URL", "")
+

@@ -1,0 +1,130 @@
+name: Deploy Aether Tracker to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Verify zero hardcoded hex leaks in style.css
+        run: |
+          python -c "
+          import re, pathlib, sys
+          css = pathlib.Path('frontend/style.css').read_text(encoding='utf-8')
+          hexes = re.findall(r'#[0-9a-fA-F]{3,8}\b', css)
+          if hexes:
+              print('Hardcoded hex found in frontend/style.css:', hexes, file=sys.stderr)
+              sys.exit(1)
+          print('Token check passed: 0 hardcoded hex values in style.css')
+          "
+
+      - name: Stage Cloudflare static assets & game catalogs
+        run: python scripts/build_cf_assets.py
+
+      - name: Upload built dist/ artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-dist
+          path: dist/
+
+  deploy-preview:
+    if: github.event_name == 'pull_request'
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-dist
+          path: dist/
+
+      - name: Upload Worker preview version
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: d1
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}
+
+  deploy-production:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-dist
+          path: dist/
+
+      - name: Apply D1 database migrations
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: d1
+          command: d1 migrations apply aether_tracker_db --remote
+
+      - name: Deploy Worker & Static Assets
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: d1
+          command: deploy
+
+      - name: Sync Worker SYNC_API_TOKEN secret (if set in GitHub Secrets)
+        env:
+          SYNC_API_TOKEN: ${{ secrets.SYNC_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: d1
+        run: |
+          if [ -z "$SYNC_API_TOKEN" ]; then
+            echo "SYNC_API_TOKEN not set in GitHub Secrets; skipping secret sync."
+            exit 0
+          fi
+          printf '%s' "$SYNC_API_TOKEN" | npx --yes wrangler secret put SYNC_API_TOKEN
+
+      - name: Post-deploy security & health smoke test
+        env:
+          DEPLOY_URL: ${{ vars.DEPLOYED_WEB_URL }}
+        run: |
+          if [ -z "$DEPLOY_URL" ]; then
+            echo "DEPLOYED_WEB_URL repo variable not set; skipping remote smoke test."
+            exit 0
+          fi
+          curl -sf "$DEPLOY_URL/api/health" | grep -q '"status":"ok"'
+          curl -sf "$DEPLOY_URL/api/capabilities" | grep -q '"read_only":true'
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$DEPLOY_URL/api/sync/pulls" -H "Content-Type: application/json" -d '{"pulls":[]}')
+          echo "Unauthenticated POST /api/sync/pulls status: $STATUS"
+          if [ "$STATUS" != "401" ] && [ "$STATUS" != "403" ] && [ "$STATUS" != "503" ]; then
+            echo "SECURITY FAILURE: unauthenticated sync write returned $STATUS" >&2
+            exit 1
+          fi

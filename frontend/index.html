@@ -14,8 +14,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="themes.css?v=minimal_ui_12">
-  <link rel="stylesheet" href="style.css?v=minimal_ui_12">
+  <link rel="stylesheet" href="themes.css?v=sync_v2">
+  <link rel="stylesheet" href="tokens.css?v=sync_v2">
+  <link rel="stylesheet" href="style.css?v=sync_v2">
 </head>
 <body>
 <div class="app-layout">
@@ -75,13 +76,13 @@
     <div class="sidebar-footer">
       <div class="connection-status">
         <span class="status-dot online" id="status-dot"></span>
-        <span class="status-text" id="status-text">127.0.0.1:8000</span>
+        <span class="status-text" id="status-text">Connecting…</span>
       </div>
-      <div class="cloud-sync-status" id="cloud-sync-status" style="display: none; cursor: pointer;" onclick="openD1HistoryModal()" title="Cloudflare D1 Auto-Sync & Version History (Click to view rollback snapshots)">
+      <div class="cloud-sync-status" id="cloud-sync-status" style="display: none; cursor: pointer;" onclick="openD1HistoryModal()" title="Cloudflare D1 Auto-Sync &amp; Version History (Click to preview, sync, or rollback)">
         <span class="cloud-sync-dot"></span>
-        <span class="cloud-sync-label">☁ D1 History &amp; Sync</span>
+        <span class="cloud-sync-label">☁ D1 Sync</span>
       </div>
-      <div class="privacy-note">Local &amp; Private</div>
+      <div class="privacy-note" id="privacy-note">Local Collector</div>
     </div>
   </aside>
 
@@ -95,6 +96,14 @@
         <span class="breadcrumb-current" id="breadcrumb-current">Dashboard</span>
       </div>
       <div class="top-bar-actions">
+        <span class="mode-badge local" id="runtime-mode-badge" title="Runtime mode">
+          <span class="mode-badge-dot" aria-hidden="true"></span>
+          <span id="runtime-mode-label">Local</span>
+        </span>
+        <button class="sync-status-pill local-only-control" id="top-sync-pill" type="button" data-state="offline" onclick="openD1HistoryModal()" title="Cloudflare D1 sync status — click to preview &amp; push">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="top-sync-pill-label">Cloud Sync</span>
+        </button>
         <button class="top-bar-btn" id="top-export-btn" onclick="openExportModal()" title="Export & Backup Pull History">
           <span class="btn-text">Export</span>
         </button>
@@ -123,6 +132,10 @@
     </header>
 
     <main class="content-container" id="main-content" role="main">
+      <div class="cloud-readonly-strip" id="cloud-readonly-strip" role="status">
+        <span><strong>Read-Only Cloud View</strong> — Data is captured on your local Aether Tracker PC and synced to Cloudflare D1.</span>
+        <span class="tabular" id="cloud-readonly-last-sync">Last synced: —</span>
+      </div>
       
       <!-- ── View 1: Dashboard (Cross-Game Command Center) ── -->
       <section class="view-panel active" id="view-dashboard" style="display: block;" aria-label="Command Center Dashboard">
@@ -1437,7 +1450,7 @@
   <div class="modal-card modal-card-lg" style="max-width: 780px;">
     <div class="modal-header">
       <div class="modal-title-wrap">
-        <span class="modal-icon" style="background: rgba(249, 115, 22, 0.15); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.3);">☁️</span>
+        <span class="modal-icon d1-modal-icon-semantic">☁️</span>
         <div>
           <h2 id="d1-history-title" style="display: flex; align-items: center; gap: 8px;">
             Cloudflare D1 &amp; Version History
@@ -1470,6 +1483,41 @@
             <span class="btn-icon">↻</span>
             <span class="btn-text">Refresh</span>
           </button>
+        </div>
+      </div>
+
+      <!-- Manual Sync Preview & Push Panel (Local Collector Only) -->
+      <div class="sync-control-panel local-only-control" id="d1-sync-control-panel">
+        <div class="sync-control-row">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--text);">Sync Local Data → Cloudflare Web Viewer</div>
+            <div style="font-size: 11px; color: var(--muted);" id="d1-last-synced-meta">Last synced: Never</div>
+          </div>
+          <div class="sync-control-actions">
+            <button class="btn btn-secondary btn-sm" id="d1-preview-btn" type="button" onclick="previewD1Sync()">
+              <span class="btn-text">Preview Sync</span>
+            </button>
+            <button class="btn btn-primary btn-sm" id="d1-push-btn" type="button" onclick="pushD1SyncNow(false)">
+              <span class="btn-text">Push to Cloud</span>
+            </button>
+            <a class="btn btn-secondary btn-sm" id="d1-open-web-link" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">
+              Open Web ↗
+            </a>
+          </div>
+        </div>
+        <div class="sync-diff-grid" id="d1-sync-diff-grid" style="display: none;">
+          <div class="sync-diff-card insert">
+            <span class="sync-diff-label">To Upsert</span>
+            <span class="sync-diff-value" id="d1-diff-upsert">0</span>
+          </div>
+          <div class="sync-diff-card delete">
+            <span class="sync-diff-label">Tombstones (Deletes)</span>
+            <span class="sync-diff-value" id="d1-diff-delete">0</span>
+          </div>
+          <div class="sync-diff-card update">
+            <span class="sync-diff-label">Est. Payload</span>
+            <span class="sync-diff-value" id="d1-diff-size">0 KB</span>
+          </div>
         </div>
       </div>
 

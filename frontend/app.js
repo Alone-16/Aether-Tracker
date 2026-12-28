@@ -5037,18 +5037,77 @@ async function updateTopBarStats() {
   }
 }
 
+let _runtimeCapabilities = {
+  mode: 'local',
+  read_only: false,
+  can_refresh: true,
+  can_import: true,
+  can_delete: true,
+  can_sync_push: true,
+  last_synced_at: null,
+  deployed_web_url: '',
+};
+
+async function initRuntimeCapabilities() {
+  try {
+    const caps = await API.get('/api/capabilities');
+    if (caps && caps.mode) _runtimeCapabilities = caps;
+  } catch {
+    // Fallback to local defaults if endpoint unavailable
+  }
+  applyRuntimeCapabilitiesUI();
+}
+
+function applyRuntimeCapabilitiesUI() {
+  const isCloud = Boolean(_runtimeCapabilities.read_only || _runtimeCapabilities.mode === 'cloud');
+  document.body.classList.toggle('cloud-read-only', isCloud);
+
+  const badge = document.getElementById('runtime-mode-badge');
+  const badgeLabel = document.getElementById('runtime-mode-label');
+  const privacy = document.getElementById('privacy-note');
+  const statusText = document.getElementById('status-text');
+  const readonlySync = document.getElementById('cloud-readonly-last-sync');
+
+  if (badge && badgeLabel) {
+    badge.className = `mode-badge ${isCloud ? 'cloud' : 'local'}`;
+    badgeLabel.textContent = isCloud ? 'Cloud View' : 'Local';
+    badge.title = isCloud
+      ? 'Read-only Cloudflare Edge Viewer backed by D1'
+      : 'Local Windows collector (write authority)';
+  }
+  if (privacy) privacy.textContent = isCloud ? 'Read-Only Viewer' : 'Local & Private';
+  if (statusText && isCloud) statusText.textContent = window.location.host || 'Cloudflare Edge';
+  if (readonlySync) {
+    const ts = _runtimeCapabilities.last_synced_at;
+    readonlySync.textContent = ts ? `Last synced: ${new Date(ts).toLocaleString()}` : 'Last synced: Pending first push';
+  }
+}
+
+function updateSyncPill(state, label, title = '') {
+  const pill = document.getElementById('top-sync-pill');
+  const labelEl = document.getElementById('top-sync-pill-label');
+  if (!pill || !labelEl) return;
+  pill.setAttribute('data-state', state);
+  labelEl.textContent = label;
+  if (title) pill.title = title;
+}
+
 async function pingHealth() {
   const dot = document.getElementById('status-dot');
   const text = document.getElementById('status-text');
   try {
     await API.get('/api/health');
     if (dot) dot.className = 'status-dot online';
-    if (text) text.textContent = '127.0.0.1:8000';
-    checkD1AutoSyncStatus();
+    if (text) {
+      text.textContent = _runtimeCapabilities.mode === 'cloud'
+        ? (window.location.host || 'Cloudflare Edge')
+        : (window.location.host || '127.0.0.1:8000');
+    }
+    if (_runtimeCapabilities.mode !== 'cloud') checkD1AutoSyncStatus();
   } catch {
     if (dot) dot.className = 'status-dot offline';
     if (text) text.textContent = 'Offline';
-    checkD1AutoSyncStatus();
+    updateSyncPill('offline', 'Offline', 'Backend unreachable');
   }
 }
 
@@ -5058,17 +5117,34 @@ async function pingHealth() {
 
 async function checkD1AutoSyncStatus() {
   const el = document.getElementById('cloud-sync-status');
-  if (!el) return;
   try {
     const data = await API.get('/api/d1/status');
-    if (data && data.connected) {
-      el.style.display = 'inline-flex';
-      el.title = `Auto-synced to Cloudflare D1 (${data.database_name || 'aether_tracker_db'}) via ${data.mode === 'worker' ? 'Worker' : 'REST API'}`;
+    const pending = Number(data?.pending_total || 0);
+    const syncState = data?.last_sync_status || 'idle';
+
+    if (el) {
+      el.style.display = data && (data.connected || data.configured) ? 'inline-flex' : 'none';
+      el.title = data?.connected
+        ? `Connected to Cloudflare D1 (${data.database_name || 'aether_tracker_db'}) via ${data.mode || 'worker'}`
+        : (data?.error || 'Cloudflare D1 configured (click to inspect)');
+    }
+
+    if (!data || (!data.connected && !data.configured)) {
+      updateSyncPill('offline', 'Cloud Standby', 'Configure Cloudflare D1 in .env to enable sync');
+    } else if (syncState === 'auth_required') {
+      updateSyncPill('auth_required', 'Auth Needed', data.last_sync_error || 'Sync token rejected — check CF_SYNC_TOKEN');
+    } else if (syncState === 'error' || !data.connected) {
+      updateSyncPill('error', 'Sync Error', data.last_sync_error || data.error || 'Could not reach Cloudflare Worker');
+    } else if (pending > 0) {
+      updateSyncPill('stale', `${pending.toLocaleString()} pending`, 'Local changes ready to push to Cloudflare');
+    } else if (data.last_synced_at) {
+      updateSyncPill('synced', 'Synced', `Last synced: ${new Date(data.last_synced_at).toLocaleString()}`);
     } else {
-      el.style.display = 'none';
+      updateSyncPill('stale', 'Ready to Sync', 'Click to preview and push pulls to Cloudflare');
     }
   } catch {
-    el.style.display = 'none';
+    if (el) el.style.display = 'none';
+    updateSyncPill('offline', 'Cloud Standby', 'Status unavailable');
   }
 }
 
@@ -5106,6 +5182,24 @@ async function checkD1StatusInModal() {
   try {
     const data = await API.get('/api/d1/status');
     if (dbTag) dbTag.textContent = data.database_name || 'aether_tracker_db';
+    const lastMeta = document.getElementById('d1-last-synced-meta');
+    const openLink = document.getElementById('d1-open-web-link');
+    if (lastMeta) {
+      const pending = Number(data.pending_total || 0);
+      const lastText = data.last_synced_at ? new Date(data.last_synced_at).toLocaleString() : 'Never';
+      lastMeta.textContent = pending > 0
+        ? `Last synced: ${lastText} • ${pending.toLocaleString()} local change(s) pending`
+        : `Last synced: ${lastText}`;
+    }
+    if (openLink) {
+      const targetUrl = data.deployed_web_url || data.worker_url || '';
+      if (targetUrl && /^https?:\/\//i.test(targetUrl)) {
+        openLink.href = targetUrl;
+        openLink.style.display = 'inline-flex';
+      } else {
+        openLink.style.display = 'none';
+      }
+    }
     if (data.connected) {
       if (banner) banner.className = 'd1-status-banner connected';
       if (dot) dot.className = 'd1-status-indicator online';
@@ -5127,6 +5221,47 @@ async function checkD1StatusInModal() {
     if (desc) desc.textContent = 'Snapshots preserved locally.';
   }
 }
+
+async function previewD1Sync(full = false) {
+  const grid = document.getElementById('d1-sync-diff-grid');
+  const btn = document.getElementById('d1-preview-btn');
+  if (btn) btn.disabled = true;
+  try {
+    const diff = await API.post('/api/d1/preview', { full });
+    if (grid) grid.style.display = 'grid';
+    const upEl = document.getElementById('d1-diff-upsert');
+    const delEl = document.getElementById('d1-diff-delete');
+    const sizeEl = document.getElementById('d1-diff-size');
+    if (upEl) upEl.textContent = Number(diff.to_upsert || 0).toLocaleString();
+    if (delEl) delEl.textContent = Number(diff.to_delete || 0).toLocaleString();
+    if (sizeEl) sizeEl.textContent = `${((diff.bytes_estimate || 0) / 1024).toFixed(1)} KB`;
+    toast(`Preview ready: ${diff.to_upsert || 0} upsert(s), ${diff.to_delete || 0} delete(s).`, 'info', 2800);
+  } catch (err) {
+    toast(`Preview failed: ${err.message}`, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+window.previewD1Sync = previewD1Sync;
+
+async function pushD1SyncNow(full = false) {
+  const btn = document.getElementById('d1-push-btn');
+  if (btn) btn.disabled = true;
+  updateSyncPill('syncing', 'Syncing…', 'Pushing pulls & read models to Cloudflare D1');
+  try {
+    const res = await API.post('/api/d1/sync', { full });
+    toast(res.message || 'Synced to Cloudflare D1!', 'success', 4500);
+    await checkD1StatusInModal();
+    await checkD1AutoSyncStatus();
+  } catch (err) {
+    const isAuth = /401|403|token/i.test(err.message || '');
+    updateSyncPill(isAuth ? 'auth_required' : 'error', isAuth ? 'Auth Needed' : 'Sync Error', err.message);
+    toast(`Sync failed: ${err.message}`, 'error', 5000);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+window.pushD1SyncNow = pushD1SyncNow;
 
 function filterD1Snapshots(scope) {
   _d1ActiveFilter = scope;
@@ -5476,12 +5611,12 @@ function setupDrawerAndPaletteDismiss() {
 }
 
 // ─── Initialization ───────────────────────────────────────────────
-function initApp() {
+async function initApp() {
   initPalette();
   initSidebarState();
   setupDrawerAndPaletteDismiss();
+  await initRuntimeCapabilities();
   pingHealth();
-  checkD1AutoSyncStatus();
   updateTopBarStats();
   setupDropZone();
   setupScreenshotDropZone();

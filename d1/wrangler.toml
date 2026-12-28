@@ -1,10 +1,17 @@
 name = "aether-tracker-d1"
 main = "worker.js"
-compatibility_date = "2024-09-23"
+compatibility_date = "2026-12-01"
+
+# Serve staged frontend + catalog JSON from ../dist (built by scripts/build_cf_assets.py)
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
 
 # Cloudflare D1 Database Binding for aether_tracker_db
-# Replace <your-database-id> with the ID returned by `npx wrangler d1 create aether_tracker_db`
 [[d1_databases]]
 binding = "DB"
 database_name = "aether_tracker_db"
 database_id = "0e36c1cd-e915-4efb-988a-cc8092605466"
+migrations_dir = "migrations"

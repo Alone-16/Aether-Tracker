@@ -31,12 +31,15 @@ from backend.config import (
     LOGS_DIR,
     PORT,
 )
-from backend.db import get_conn, get_last_refresh, upsert_pulls
+from backend.db import get_conn, get_last_refresh, record_tombstones, upsert_pulls
 from backend.d1_sync import (
+    auto_sync_d1_in_background,
     delete_history_snapshot,
     generate_d1_sql_export,
     get_d1_config,
+    get_local_sync_summary,
     list_history_snapshots,
+    preview_d1_sync,
     pull_from_d1,
     push_to_d1,
     rollback_history_snapshot,
@@ -161,6 +164,29 @@ async def disable_cache_for_frontend(request: Request, call_next: Callable) -> R
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/api/capabilities")
+def capabilities() -> dict:
+    """Single runtime contract used by frontend to switch between Local Collector and Cloud Viewer."""
+    conn = get_conn()
+    sync_summary = get_local_sync_summary(conn)
+    return {
+        "mode": "local",
+        "read_only": False,
+        "can_refresh": True,
+        "can_import": True,
+        "can_delete": True,
+        "can_live_capture": True,
+        "can_vision_ai": True,
+        "can_sync_push": True,
+        "can_view_snapshots": True,
+        "last_synced_at": sync_summary.get("last_synced_at"),
+        "last_sync_status": sync_summary.get("last_sync_status"),
+        "pending_changes": sync_summary.get("pending_total", 0),
+        "deployed_web_url": sync_summary.get("deployed_web_url", ""),
+        "schema_version": 2,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -687,8 +713,11 @@ def clear_game_pulls(game_id: str) -> dict:
         snapshot_info = None
         if deleted > 0:
             snapshot_info = save_history_snapshot(conn, "all", rows, reason="clear_history")
+            record_tombstones(conn, rows)
         cur.execute("DELETE FROM pulls")
         conn.commit()
+        if deleted > 0:
+            auto_sync_d1_in_background()
         return {
             "success": True,
             "game_id": "all",
@@ -705,9 +734,12 @@ def clear_game_pulls(game_id: str) -> dict:
     snapshot_info = None
     if deleted > 0:
         snapshot_info = save_history_snapshot(conn, game_id, rows, reason="clear_history")
+        record_tombstones(conn, rows)
 
     cur.execute("DELETE FROM pulls WHERE game = ?", (game_id,))
     conn.commit()
+    if deleted > 0:
+        auto_sync_d1_in_background(game_id=game_id)
     return {
         "success": True,
         "game_id": game_id,
@@ -790,8 +822,10 @@ def d1_delete_snapshot(snapshot_id: str) -> dict:
 
 @app.get("/api/d1/status")
 def d1_status() -> dict:
+    conn = get_conn()
     config = get_d1_config()
     conn_result = test_d1_connection()
+    sync_summary = get_local_sync_summary(conn)
     masked_token = f"***{config['api_token'][-4:]}" if len(config.get("api_token", "")) >= 4 else ("***" if config.get("api_token") else "")
     return {
         "connected": conn_result.get("connected", False),
@@ -800,10 +834,18 @@ def d1_status() -> dict:
         "account_id": config.get("account_id", ""),
         "database_id": config.get("database_id", ""),
         "worker_url": config.get("worker_url", ""),
+        "deployed_web_url": sync_summary.get("deployed_web_url", ""),
         "has_token": bool(config.get("api_token")),
+        "has_sync_token": sync_summary.get("has_sync_token", False),
         "masked_token": masked_token,
         "mode": conn_result.get("mode"),
         "error": conn_result.get("error"),
+        "last_synced_at": sync_summary.get("last_synced_at"),
+        "last_sync_status": sync_summary.get("last_sync_status"),
+        "last_sync_error": sync_summary.get("last_sync_error"),
+        "pending_pulls": sync_summary.get("pending_pulls", 0),
+        "pending_deletes": sync_summary.get("pending_deletes", 0),
+        "pending_total": sync_summary.get("pending_total", 0),
     }
 
 
@@ -815,12 +857,16 @@ async def d1_save_config(request: Request) -> dict:
     api_token = str(body.get("api_token", "")).strip()
     worker_url = str(body.get("worker_url", "")).strip()
     database_name = str(body.get("database_name", "aether_tracker_db")).strip() or "aether_tracker_db"
+    sync_token = str(body.get("sync_token", "")).strip()
+    deployed_web_url = str(body.get("deployed_web_url", "")).strip()
 
     current = get_d1_config()
     if not api_token or api_token.startswith("***"):
         api_token = current.get("api_token", "")
+    if not sync_token or sync_token.startswith("***"):
+        sync_token = current.get("sync_token", "")
 
-    save_d1_config(account_id, database_id, api_token, worker_url, database_name)
+    save_d1_config(account_id, database_id, api_token, worker_url, database_name, sync_token, deployed_web_url)
     test_result = test_d1_connection()
     return {
         "success": True,
@@ -829,19 +875,37 @@ async def d1_save_config(request: Request) -> dict:
     }
 
 
-@app.post("/api/d1/sync")
-async def d1_sync_push(request: Request) -> dict:
-    """Push local pulls to Cloudflare D1 (aether_tracker_db)."""
+@app.post("/api/d1/preview")
+async def d1_sync_preview(request: Request) -> dict:
+    """Dry-run sync diff preview showing rows to upsert, deletes to propagate, and payload size."""
     game_id = None
+    full = False
     try:
         body = await request.json()
-        if isinstance(body, dict) and "game" in body:
-            game_id = body["game"]
+        if isinstance(body, dict):
+            game_id = body.get("game") or None
+            full = bool(body.get("full", False))
+    except Exception:
+        pass
+    conn = get_conn()
+    return preview_d1_sync(conn, game_id=game_id, full=full)
+
+
+@app.post("/api/d1/sync")
+async def d1_sync_push(request: Request) -> dict:
+    """Push local pulls, tombstones, and read models to Cloudflare D1 (aether_tracker_db)."""
+    game_id = None
+    full = False
+    try:
+        body = await request.json()
+        if isinstance(body, dict):
+            game_id = body.get("game") or None
+            full = bool(body.get("full", False))
     except Exception:
         pass
 
     conn = get_conn()
-    result = await asyncio.to_thread(push_to_d1, conn, game_id=game_id)
+    result = await asyncio.to_thread(push_to_d1, conn, game_id=game_id, full=full)
     if not result.get("success"):
         raise HTTPException(status_code=400, detail=result.get("error", "Failed to sync to D1"))
     return result

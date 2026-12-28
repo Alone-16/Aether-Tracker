@@ -1,0 +1,92 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/draft.json",
+  "meta": {
+    "name": "Aether Tracker Design Tokens",
+    "version": "2.0.0",
+    "architecture": "primitive -> semantic -> component",
+    "note": "Palette hues live in themes.css (16 palettes); this file defines scale primitives, cloud/sync semantic aliases, and component tokens."
+  },
+  "primitive": {
+    "space": {
+      "1": { "$value": "4px", "$type": "dimension" },
+      "2": { "$value": "8px", "$type": "dimension" },
+      "3": { "$value": "12px", "$type": "dimension" },
+      "4": { "$value": "16px", "$type": "dimension" },
+      "5": { "$value": "20px", "$type": "dimension" },
+      "6": { "$value": "24px", "$type": "dimension" },
+      "8": { "$value": "32px", "$type": "dimension" }
+    },
+    "radius": {
+      "xs": { "$value": "4px", "$type": "dimension" },
+      "sm": { "$value": "6px", "$type": "dimension" },
+      "md": { "$value": "8px", "$type": "dimension" },
+      "lg": { "$value": "12px", "$type": "dimension" },
+      "xl": { "$value": "14px", "$type": "dimension" },
+      "pill": { "$value": "999px", "$type": "dimension" }
+    },
+    "fontSize": {
+      "2xs": { "$value": "11px", "$type": "dimension" },
+      "xs": { "$value": "12px", "$type": "dimension" },
+      "sm": { "$value": "13px", "$type": "dimension" },
+      "base": { "$value": "14px", "$type": "dimension" },
+      "lg": { "$value": "16px", "$type": "dimension" },
+      "xl": { "$value": "20px", "$type": "dimension" }
+    },
+    "motion": {
+      "fast": { "$value": "120ms", "$type": "duration" },
+      "base": { "$value": "150ms", "$type": "duration" },
+      "slow": { "$value": "240ms", "$type": "duration" }
+    }
+  },
+  "semantic": {
+    "status": {
+      "synced": { "$value": "var(--success)", "$type": "color" },
+      "syncedSoft": { "$value": "var(--success-soft)", "$type": "color" },
+      "syncing": { "$value": "var(--primary)", "$type": "color" },
+      "syncingSoft": { "$value": "var(--primary-soft)", "$type": "color" },
+      "stale": { "$value": "var(--gold)", "$type": "color" },
+      "staleSoft": { "$value": "var(--gold-soft)", "$type": "color" },
+      "error": { "$value": "var(--danger)", "$type": "color" },
+      "errorSoft": { "$value": "var(--danger-soft)", "$type": "color" },
+      "offline": { "$value": "var(--muted)", "$type": "color" },
+      "offlineSoft": { "$value": "var(--well)", "$type": "color" }
+    },
+    "mode": {
+      "localAccent": { "$value": "var(--success)", "$type": "color" },
+      "localSoft": { "$value": "var(--success-soft)", "$type": "color" },
+      "cloudAccent": { "$value": "var(--cyan)", "$type": "color" },
+      "cloudSoft": { "$value": "var(--primary-soft)", "$type": "color" }
+    },
+    "surface": {
+      "scrollbarThumb": { "$value": "color-mix(in srgb, var(--muted) 35%, transparent)", "$type": "color" }
+    }
+  },
+  "component": {
+    "modeBadge": {
+      "radius": { "$value": "var(--radius-pill)", "$type": "dimension" },
+      "paddingX": { "$value": "var(--space-2)", "$type": "dimension" },
+      "paddingY": { "$value": "3px", "$type": "dimension" },
+      "border": { "$value": "var(--border)", "$type": "color" }
+    },
+    "syncPill": {
+      "radius": { "$value": "var(--radius-pill)", "$type": "dimension" },
+      "height": { "$value": "26px", "$type": "dimension" },
+      "paddingX": { "$value": "10px", "$type": "dimension" },
+      "fontSize": { "$value": "var(--font-size-2xs)", "$type": "dimension" }
+    },
+    "syncBanner": {
+      "bg": { "$value": "var(--well)", "$type": "color" },
+      "border": { "$value": "var(--border-strong)", "$type": "color" },
+      "fg": { "$value": "var(--text)", "$type": "color" },
+      "radius": { "$value": "var(--radius-md)", "$type": "dimension" }
+    },
+    "diff": {
+      "insertBg": { "$value": "var(--success-soft)", "$type": "color" },
+      "insertFg": { "$value": "var(--success)", "$type": "color" },
+      "updateBg": { "$value": "var(--primary-soft)", "$type": "color" },
+      "updateFg": { "$value": "var(--primary)", "$type": "color" },
+      "deleteBg": { "$value": "var(--danger-soft)", "$type": "color" },
+      "deleteFg": { "$value": "var(--danger)", "$type": "color" }
+    }
+  }
+}

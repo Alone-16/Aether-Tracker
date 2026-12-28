@@ -16,7 +16,8 @@ from typing import Optional
 # Patterns that must never appear in logs
 # ---------------------------------------------------------------------------
 _SECRET_PATTERNS = [
-    re.compile(r'(?i)(token|authkey|authorization)\s*[=:]\s*\S+'),
+    re.compile(r'(?i)(bearer)\s+\S+'),
+    re.compile(r'(?i)(token|authkey|authorization|cf_sync_token|cf_api_token|sync_api_token|api_key)\s*[=:]\s*\S+'),
     re.compile(r'\?[^\s]*'),          # strip full query strings
     re.compile(r'#[^\s]*'),           # strip URL fragments (WuWa embeds creds in fragment)
 ]
@@ -24,7 +25,16 @@ _SECRET_PATTERNS = [
 
 def _sanitize(text: str) -> str:
     for pat in _SECRET_PATTERNS:
-        text = pat.sub(lambda m: m.group(0).split('=')[0] + '=<REDACTED>' if '=' in m.group(0) else '<REDACTED>', text)
+        def _repl(m: re.Match) -> str:
+            s = m.group(0)
+            if '=' in s:
+                return s.split('=', 1)[0] + '=<REDACTED>'
+            if s.lower().startswith('bearer '):
+                return 'Bearer <REDACTED>'
+            if ':' in s:
+                return s.split(':', 1)[0] + ': <REDACTED>'
+            return '<REDACTED>'
+        text = pat.sub(_repl, text)
     return text
 
 
