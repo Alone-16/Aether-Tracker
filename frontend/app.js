@@ -58,7 +58,7 @@ function toast(msg, type = 'info', duration = 3500, action = null) {
   if (action && action.label && action.onClick) {
     const btn = document.createElement('button');
     btn.textContent = action.label;
-    btn.style.cssText = 'margin-left: 12px; background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 0.78rem; transition: background 0.15s;';
+    btn.className = 'toast-action-btn';
     btn.onmouseover = () => { btn.style.background = 'rgba(255, 255, 255, 0.35)'; };
     btn.onmouseout = () => { btn.style.background = 'rgba(255, 255, 255, 0.2)'; };
     btn.onclick = (e) => {
@@ -610,10 +610,10 @@ function renderDashboardMasterMetrics(data) {
     const spG = games.find(g => g.id === 'silver_palace');
 
     pullsBreakdownEl.innerHTML = `
-      <span class="dash-pill-chip chip-wuwa" title="Wuthering Waves"><img src="assets/icons/wuwa.webp" class="chip-game-img" alt="" onerror="this.remove()" /> ${(wuwaG?.total_pulls || 0).toLocaleString()}</span>
-      <span class="dash-pill-chip chip-endfield" title="Arknights: Endfield"><img src="assets/icons/endfield.webp" class="chip-game-img" alt="" onerror="this.remove()" /> ${(endfieldG?.total_pulls || 0).toLocaleString()}</span>
-      <span class="dash-pill-chip chip-nte" title="Neverness to Everness"><img src="assets/icons/nte.webp" class="chip-game-img" alt="" onerror="this.remove()" /> ${(nteG?.total_pulls || 0).toLocaleString()}</span>
-      <span class="dash-pill-chip chip-silver_palace" title="Silver Palace"><img src="assets/icons/silver_palace.webp" class="chip-game-img" alt="" onerror="this.remove()" /> ${(spG?.total_pulls || 0).toLocaleString()}</span>
+      <span class="dash-pill-chip" title="Wuthering Waves">WW ${(wuwaG?.total_pulls || 0).toLocaleString()}</span>
+      <span class="dash-pill-chip" title="Arknights: Endfield">AE ${(endfieldG?.total_pulls || 0).toLocaleString()}</span>
+      <span class="dash-pill-chip" title="Neverness to Everness">NTE ${(nteG?.total_pulls || 0).toLocaleString()}</span>
+      <span class="dash-pill-chip" title="Silver Palace">SP ${(spG?.total_pulls || 0).toLocaleString()}</span>
     `;
   }
 
@@ -625,10 +625,8 @@ function renderDashboardMasterMetrics(data) {
     curValEl.textContent = totalCurrencySum.toLocaleString();
   }
   if (curBreakdownEl) {
-    curBreakdownEl.innerHTML = (sum.currencies || []).map(c => {
-      const cls = c.game_id === 'wuwa' ? 'chip-cyan' : (c.game_id === 'endfield' ? 'chip-amber' : (c.game_id === 'silver_palace' ? 'chip-rose' : 'chip-purple'));
-      return `<span class="dash-pill-chip ${cls}" title="${escHtml(c.game_name)}">${escHtml(c.currency_name)}: ${(c.amount || 0).toLocaleString()}</span>`;
-    }).join('');
+    const names = (sum.currencies || []).map(c => escHtml(c.currency_name)).join(' · ');
+    curBreakdownEl.innerHTML = `<span class="dash-pill-chip">${names || 'Astrite · Oroberyl · Anulith · Crystal'}</span>`;
   }
 
   // Top-Tier Drops
@@ -636,17 +634,16 @@ function renderDashboardMasterMetrics(data) {
   const topRateEl = document.getElementById('dash-ov-top-rate');
   const topBreakdownEl = document.getElementById('dash-ov-top-breakdown');
   if (topPullsEl) topPullsEl.textContent = (sum.total_top_pulls || 0).toLocaleString();
-  if (topRateEl) topRateEl.textContent = `${sum.overall_top_rate_pct || 0}% overall rate`;
+  if (topRateEl) topRateEl.textContent = `${sum.overall_top_rate_pct || 0}%`;
   if (topBreakdownEl) {
     const wuwaG = games.find(g => g.id === 'wuwa');
     const endfieldG = games.find(g => g.id === 'endfield');
     const nteG = games.find(g => g.id === 'nte');
     const spG = games.find(g => g.id === 'silver_palace');
     topBreakdownEl.innerHTML = `
-      <span class="dash-pill-chip chip-gold">WuWa 5★: ${wuwaG?.top_rarity_count || 0}</span>
-      <span class="dash-pill-chip chip-gold">Endfield 6★: ${endfieldG?.top_rarity_count || 0}</span>
-      <span class="dash-pill-chip chip-gold">NTE S: ${nteG?.top_rarity_count || 0}</span>
-      <span class="dash-pill-chip chip-gold">SP 5★: ${spG?.top_rarity_count || 0}</span>
+      <span class="dash-pill-chip chip-gold">5★: ${(wuwaG?.top_rarity_count || 0) + (spG?.top_rarity_count || 0)}</span>
+      <span class="dash-pill-chip chip-gold">6★: ${endfieldG?.top_rarity_count || 0}</span>
+      <span class="dash-pill-chip chip-gold">S-Rank: ${nteG?.top_rarity_count || 0}</span>
     `;
   }
 
@@ -658,14 +655,14 @@ function renderDashboardMasterMetrics(data) {
   if (win5050El) win5050El.textContent = sum.overall_fifty_fifty_pct !== null && sum.overall_fifty_fifty_pct !== undefined ? `${sum.overall_fifty_fifty_pct}%` : '—';
   if (luckTextEl) {
     const avg = sum.overall_avg_pity || 0;
-    if (avg > 0 && avg <= 42) {
+    if (avg > 0 && avg <= 48) {
       luckTextEl.className = 'badge badge-luck-good';
-      luckTextEl.textContent = '★ High Pull Efficiency';
-    } else if (avg > 0 && avg <= 55) {
-      luckTextEl.className = 'badge badge-luck-avg';
-      luckTextEl.textContent = '✓ Balanced Pull Fortune';
+      luckTextEl.textContent = 'Fortune: Favorable';
+    } else if (avg > 0 && avg <= 60) {
+      luckTextEl.className = 'badge badge-luck-good';
+      luckTextEl.textContent = 'Fortune: Balanced';
     } else {
-      luckTextEl.className = 'badge badge-luck-avg';
+      luckTextEl.className = 'badge badge-luck-good';
       luckTextEl.textContent = 'Active Tracking';
     }
   }
@@ -676,7 +673,7 @@ function renderDashboardMasterMetrics(data) {
   if (runningBadge) {
     if (anyRunning) {
       runningBadge.style.display = 'inline-flex';
-      runningBadge.textContent = `🛑 ${anyRunning.name} Running`;
+      runningBadge.textContent = `${anyRunning.name} Running`;
       runningBadge.onclick = () => openGameRunningModal(anyRunning.id);
     } else {
       runningBadge.style.display = 'none';
@@ -688,57 +685,33 @@ function renderDashboardRadar(data) {
   const container = document.getElementById('dash-radar-grid');
   if (!container) return;
 
-  const groups = data.closest_pity_groups || [];
+  const groups = (data.closest_pity_groups || []).slice(0, 5);
   if (groups.length === 0) {
-    container.innerHTML = `<div class="dash-radar-loading" style="color:var(--text-muted);font-size:0.85rem;padding:16px;">No banner convene history recorded yet.</div>`;
+    container.innerHTML = `<div class="dash-radar-loading">No banner convene history recorded yet.</div>`;
     return;
   }
 
   container.innerHTML = groups.map(g => {
-    const tagClass = g.game_id === 'wuwa' ? 'tag-wuwa' : (g.game_id === 'endfield' ? 'tag-endfield' : (g.game_id === 'silver_palace' ? 'tag-silver_palace' : 'tag-nte'));
-    const gameEmoji = g.game_id === 'wuwa' ? '🌊' : (g.game_id === 'endfield' ? '⚔' : (g.game_id === 'silver_palace' ? '🕵️' : '🎲'));
-    const iconImg = `<img src="assets/icons/${g.game_id}.webp" class="radar-tag-img" alt="" onerror="this.outerHTML='${gameEmoji}'" />`;
+    const shortGame = g.game_id === 'wuwa' ? 'WuWa' : (g.game_id === 'endfield' ? 'Endfield' : (g.game_id === 'silver_palace' ? 'Silver Palace' : 'NTE'));
     const pct = g.pity_percentage || 0;
-    const tierClass = pct >= 70 ? 'near' : (pct >= 40 ? 'mid' : 'early');
-    const tierText = pct >= 70 ? '🔥 Imminent' : (pct >= 40 ? 'In Range' : 'Building');
-    const fillWidth = Math.min(100, Math.max(3, pct));
-
-    let guaranteeHtml = '<span style="color:var(--text-muted);">50/50 Coin Flip</span>';
-    if (g.guaranteed_next) {
-      guaranteeHtml = '<span style="color:#34d399;font-weight:600;">★ Guaranteed Featured Next</span>';
-    } else if (g.game_id === 'nte' && g.group_id === 'limited_char') {
-      guaranteeHtml = '<span style="color:#38bdf8;font-weight:600;">★ 100% Featured (No 50/50)</span>';
-    } else if (g.game_id === 'silver_palace' && g.group_id === 'limited_motive') {
-      guaranteeHtml = '<span style="color:#38bdf8;font-weight:600;">★ 100% Featured Motive at 80</span>';
-    } else if (g.game_id === 'silver_palace' && g.group_id === 'debut') {
-      guaranteeHtml = '<span style="color:#fbbf24;font-weight:600;">★ Standard 5★ within 50</span>';
-    }
+    const fillWidth = Math.min(100, Math.max(4, pct));
+    let note = `${g.pulls_left} to guarantee`;
+    if (g.guaranteed_next) note = 'Guaranteed Featured';
+    else if (g.game_id === 'nte' && g.group_id === 'limited_char') note = '100% Featured';
+    else if (g.soft_pity_start && g.current_pity < g.soft_pity_start) note = `${g.soft_pity_start - g.current_pity} to soft pity`;
 
     return `
-      <div class="dash-radar-card" onclick="navigateTo('${g.game_id}')" title="Click to open ${escHtml(g.game_name)} tracker">
-        <div class="dash-radar-card-top">
-          <span class="dash-radar-game-tag ${tagClass}">${iconImg} <span>${escHtml(g.game_name)}</span></span>
-          <span class="dash-radar-proximity-badge ${tierClass}">${tierText} (${pct}%)</span>
+      <button type="button" class="dash-radar-card" onclick="navigateTo('${g.game_id}')" title="Open ${escHtml(g.game_name)}">
+        <div class="dash-radar-top">
+          <span class="dash-radar-game">${shortGame}</span>
+          <span class="dash-radar-ratio">${g.current_pity}/${g.hard_pity}</span>
         </div>
-
-        <div class="dash-radar-banner-name" title="${escHtml(g.group_label)}">${escHtml(g.group_label)}</div>
-
-        <div class="dash-radar-bar-wrap">
-          <div class="dash-radar-bar-track">
-            <div class="dash-radar-bar-fill ${tierClass}" style="width: ${fillWidth}%;"></div>
-          </div>
+        <div class="dash-radar-banner-name">${escHtml(g.group_label)}</div>
+        <div class="dash-radar-bar-track">
+          <div class="dash-radar-bar-fill" style="width:${fillWidth}%;"></div>
         </div>
-
-        <div class="dash-radar-info-row">
-          <span class="dash-radar-pity-count">${g.current_pity} / ${g.hard_pity} pulls</span>
-          <span class="dash-radar-pulls-left"><b>${g.pulls_left}</b> left to guarantee</span>
-        </div>
-
-        <div class="dash-radar-guarantee-row">
-          ${guaranteeHtml}
-          <span style="color:var(--accent-secondary);font-size:0.75rem;font-weight:600;">Open →</span>
-        </div>
-      </div>
+        <div class="dash-radar-note">${escHtml(note)}</div>
+      </button>
     `;
   }).join('');
 }
@@ -749,124 +722,45 @@ function renderDashboardGameCards(data) {
 
   const games = data.games || [];
   if (games.length === 0) {
-    container.innerHTML = `<div style="color:var(--text-muted);font-size:0.85rem;padding:20px;">No games discovered.</div>`;
+    container.innerHTML = `<div class="dash-empty-feed">No games discovered.</div>`;
     return;
   }
 
   container.innerHTML = games.map(g => {
-    const isWuwa = g.id === 'wuwa';
-    const isEndfield = g.id === 'endfield';
-    const isNte = g.id === 'nte';
-    const isSp = g.id === 'silver_palace';
-
-    const iconEmoji = isWuwa ? '🌊' : (isEndfield ? '⚔' : (isSp ? '🕵️' : '🎲'));
-    const iconClass = isWuwa ? 'icon-wuwa' : (isEndfield ? 'icon-endfield' : (isSp ? 'icon-silver_palace' : 'icon-nte'));
-    const subTitle = isWuwa ? 'Kuro Games • Convene Engine' : (isEndfield ? 'Gryphline • Headhunt Engine' : (isSp ? 'Elementa • Revelation Engine' : 'Hotta Studio • Supernatural Gacha'));
-
-    const statusBadge = g.game_running
-      ? `<span class="badge badge-running" style="cursor:pointer;" onclick="event.stopPropagation();openGameRunningModal('${g.id}')">🛑 Running</span>`
-      : `<span class="badge badge-idle" style="background:rgba(16,185,129,0.1);color:#34d399;border:1px solid rgba(16,185,129,0.25);">✓ Idle</span>`;
-
-    // Active pity groups (top 3)
-    const activeGroups = (g.groups || []).filter(grp => grp.total_pulls > 0 || grp.current_pity > 0).slice(0, 3);
-    const pityGaugesHtml = activeGroups.length > 0 ? activeGroups.map(grp => {
-      const pct = grp.pity_percentage || 0;
-      const fillW = Math.min(100, Math.max(3, pct));
-      return `
-        <div class="dash-mini-pity-row" title="${escHtml(grp.label)}: ${grp.current_pity}/${grp.hard_pity}">
-          <span class="dash-mini-pity-label">${escHtml(grp.label)}</span>
-          <div class="dash-mini-pity-track">
-            <div class="dash-mini-pity-fill" style="width:${fillW}%;"></div>
-          </div>
-          <span class="dash-mini-pity-count">${grp.current_pity}/${grp.hard_pity}</span>
-        </div>
-      `;
-    }).join('') : '<div style="color:var(--text-muted);font-size:0.75rem;">No active banners yet.</div>';
-
-    // Recent top drops preview (avatars up to 4)
-    const topDrops = (g.recent_top_drops || []).slice(0, 4);
-    const dropsHtml = topDrops.length > 0 ? topDrops.map(d => {
-      const visual = getItemVisual(d.item_name);
-      const avatarSrc = getAvatarSrc(g.id, d.item_name);
-      const pity = d.pity || 1;
-      const pityClass = pity <= 30 ? 'early' : (pity <= 65 ? 'mid' : 'high');
-      return `
-        <div style="position:relative;width:38px;height:38px;border-radius:50%;overflow:hidden;background:${visual.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(251,191,36,0.3);" title="${escHtml(d.item_name)} (${pity} pulls)">
-          <span style="font-size:0.7rem;font-weight:700;color:${visual.color};">${visual.glyph}</span>
-          <img src="${avatarSrc}" alt="${escHtml(d.item_name)}" onerror="this.remove()" loading="lazy" style="position:absolute;top:0;left:0;width:38px;height:38px;object-fit:cover;border-radius:50%;z-index:2;" />
-          <div class="drop-pity-badge ${pityClass}" style="position:absolute;bottom:0;right:0;font-size:0.6rem;padding:1px 3px;">${pity}</div>
-        </div>
-      `;
-    }).join('') : '<span style="color:var(--text-muted);font-size:0.75rem;">No top drops yet.</span>';
-
-    // Special economy badge
-    let extraEconomyHtml = '';
-    if (isEndfield && g.arsenal_tickets) {
-      extraEconomyHtml = `
-        <div style="font-size:0.72rem;color:#facc15;background:rgba(245,158,11,0.08);padding:4px 8px;border-radius:4px;border:1px solid rgba(245,158,11,0.2);">
-          🎟️ Arsenal Tickets: <b>${(g.arsenal_tickets.net_available || 0).toLocaleString()}</b> available (${g.arsenal_tickets.issues_done || 0} issues crafted)
-        </div>
-      `;
-    }
-
-    const actionBtn = isNte
-      ? `<button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openScreenshotModal('nte')" title="Upload in-game screenshot for AI scan">📸 AI Scan</button>`
-      : `<button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();triggerRefresh('${g.id}')" title="Auto-Detect & Refresh Pulls">↻ Refresh</button>`;
+    const shortCode = g.id === 'wuwa' ? 'WW' : (g.id === 'endfield' ? 'AE' : (g.id === 'silver_palace' ? 'SP' : 'NTE'));
+    const runningPill = g.game_running
+      ? `<span class="badge badge-running" onclick="event.stopPropagation();openGameRunningModal('${g.id}')">Running</span>`
+      : '';
+    const win5050 = g.fifty_fifty_won_pct !== null && g.fifty_fifty_won_pct !== undefined
+      ? `${g.fifty_fifty_won_pct}%`
+      : (g.id === 'nte' ? '100%' : '—');
+    const topRate = g.total_pulls > 0 ? `${((g.top_rarity_count / g.total_pulls) * 100).toFixed(2)}%` : '0%';
 
     return `
-      <div class="dash-game-card">
+      <div class="dash-game-card" onclick="navigateTo('${g.id}')">
         <div class="dash-game-card-head">
           <div class="dash-game-card-brand">
-            <div class="dash-game-card-icon ${iconClass}" style="padding: 0; overflow: hidden;">
-              <img src="assets/icons/${g.id}.webp" class="dash-game-card-icon-img" alt="${escHtml(g.name)}" onerror="this.outerHTML='<span>${iconEmoji}</span>'" />
-            </div>
+            <span class="dash-game-card-icon"><span class="game-monogram-badge" style="font-size:11px;">${shortCode}</span></span>
             <div>
               <div class="dash-game-card-title">${escHtml(g.name)}</div>
-              <div class="dash-game-card-sub">${subTitle}</div>
+              <div class="dash-game-card-sub">${escHtml(g.currency_name || '')}</div>
             </div>
           </div>
-          ${statusBadge}
+          ${runningPill}
         </div>
-
         <div class="dash-game-stats-grid">
           <div class="dash-game-stat-box">
-            <span class="box-lbl">Total Pulls</span>
+            <span class="box-lbl">Pulls</span>
             <span class="box-val">${(g.total_pulls || 0).toLocaleString()}</span>
           </div>
           <div class="dash-game-stat-box">
-            <span class="box-lbl">${g.top_rarity}★ Drops</span>
-            <span class="box-val gold">${g.top_rarity_count || 0}</span>
+            <span class="box-lbl">Top Rate</span>
+            <span class="box-val" style="color:var(--gold);">${topRate}</span>
           </div>
           <div class="dash-game-stat-box">
-            <span class="box-lbl">Avg Pity</span>
-            <span class="box-val">${g.avg_pity || '—'}</span>
+            <span class="box-lbl">50/50</span>
+            <span class="box-val">${win5050}</span>
           </div>
-        </div>
-
-        <div style="font-size:0.76rem;color:var(--text-secondary);display:flex;justify-content:space-between;padding:0 2px;">
-          <span>Invested: <b>${(g.currency_equiv || 0).toLocaleString()} ${escHtml(g.currency_name)}</b></span>
-          <span>50/50: <b>${g.fifty_fifty_won_pct !== null && g.fifty_fifty_won_pct !== undefined ? g.fifty_fifty_won_pct + '%' : (isNte ? '100% Featured' : '—')}</b></span>
-        </div>
-
-        ${extraEconomyHtml}
-
-        <div class="dash-game-pity-list">
-          <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:2px;">Active Banner Pity</div>
-          ${pityGaugesHtml}
-        </div>
-
-        <div class="dash-trophy-shelf">
-          <span class="dash-trophy-title">Recent High-Tier Drops</span>
-          <div class="dash-trophy-row">
-            ${dropsHtml}
-          </div>
-        </div>
-
-        <div class="dash-game-actions">
-          <button class="btn btn-primary btn-sm btn-open-game" onclick="navigateTo('${g.id}')">Open ${escHtml(g.name)} →</button>
-          ${actionBtn}
-          <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openExportModal('${g.id}')" title="Export ${escHtml(g.name)} History">📤</button>
-          <button class="btn btn-secondary btn-sm btn-clear-history" onclick="event.stopPropagation();confirmClearGameData('${g.id}')" title="Clear ${escHtml(g.name)} History">🗑️</button>
         </div>
       </div>
     `;
@@ -889,43 +783,31 @@ function renderDashboardRecentFeed(data) {
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div class="dash-empty-feed" style="text-align:center;padding:28px;color:var(--text-muted);font-size:0.85rem;">No recent drops for this filter.</div>`;
+    container.innerHTML = `<div class="dash-empty-feed">No recent drops for this filter.</div>`;
     return;
   }
 
-  container.innerHTML = filtered.map(d => {
-    const visual = getItemVisual(d.item_name);
-    const avatarSrc = getAvatarSrc(d.game_id, d.item_name);
+  container.innerHTML = filtered.slice(0, 10).map(d => {
     const pity = d.pity || 1;
-    const pityClass = pity <= 30 ? 'early' : (pity <= 65 ? 'mid' : 'high');
-    const gameEmoji = d.game_id === 'wuwa' ? '🌊' : (d.game_id === 'endfield' ? '⚔' : (d.game_id === 'silver_palace' ? '🕵️' : '🎲'));
-    const iconImg = `<img src="assets/icons/${d.game_id}.webp" class="chip-game-img" alt="" onerror="this.outerHTML='${gameEmoji}'" />`;
     const gameName = d.game_name || d.game_id.toUpperCase();
-    const outcomeText = d.outcome && d.outcome !== 'n/a' ? outcomeHtml(d.outcome) : '';
+    let outcomeLabel = '';
+    if (d.outcome === 'won_5050') outcomeLabel = '<span class="min-outcome-ok">Won 50/50</span>';
+    else if (d.outcome === 'guaranteed') outcomeLabel = '<span class="min-outcome-ok">Guaranteed</span>';
+    else if (d.outcome === 'lost_5050') outcomeLabel = '<span style="color:var(--danger)">Lost 50/50</span>';
+    else if (d.is_featured) outcomeLabel = '<span class="min-outcome-ok">Featured</span>';
 
     return `
-      <div class="dash-feed-item">
-        <div class="dash-feed-item-left">
-          <div class="dash-feed-avatar" style="background:${visual.bg};">
-            <span class="avatar-glyph" style="color:${visual.color};">${visual.glyph}</span>
-            <img src="${avatarSrc}" alt="${escHtml(d.item_name)}" onerror="this.remove()" loading="lazy" />
-          </div>
-          <div class="dash-feed-details">
-            <div class="dash-feed-name-row">
-              <span class="dash-feed-name" style="color:#fbbf24;">${escHtml(d.item_name)}</span>
-              <span class="dash-pill-chip" style="font-size:0.68rem;padding:1px 6px;">${iconImg} ${escHtml(gameName)}</span>
-            </div>
-            <div class="dash-feed-meta-row">
-              <span>${escHtml(d.banner_name || 'Standard')}</span>
-              <span>•</span>
-              <span>${fmtRelative(d.ts_ms)}</span>
-            </div>
+      <div class="dash-feed-item" onclick="navigateTo('${d.game_id}')" style="cursor:pointer;">
+        <div class="dash-feed-item-left" style="min-width:0;">
+          <span class="min-rarity-pill">${d.rarity || 5}★</span>
+          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            <span class="dash-feed-name">${escHtml(d.item_name)}</span>
+            <span style="color:var(--muted);"> · ${escHtml(gameName)}</span>
           </div>
         </div>
-
         <div class="dash-feed-item-right">
-          ${outcomeText}
-          <span class="dash-feed-pity-badge ${pityClass}">${pity} pulls</span>
+          ${outcomeLabel}
+          <span class="dash-feed-pity-badge">Pity ${pity}</span>
         </div>
       </div>
     `;
@@ -945,7 +827,6 @@ function initDashboardQuickLookup(data) {
   if (input && input.value.trim()) {
     onDashSearchInput(input.value);
   } else {
-    // Pre-populate with recent noteworthy drops across games
     renderDashSearchSampleResults(data);
   }
 }
@@ -954,38 +835,28 @@ function renderDashSearchSampleResults(data) {
   const container = document.getElementById('dash-lookup-results');
   if (!container) return;
 
-  const drops = (data?.recent_drops_feed || []).slice(0, 6);
+  const drops = (data?.recent_drops_feed || []).slice(0, 5);
   if (drops.length === 0) {
     container.innerHTML = `<div class="dash-lookup-hint">Start typing above to quickly locate any pulled item across all games.</div>`;
     return;
   }
 
-  container.innerHTML = `
-    <div style="font-size:0.74rem;color:var(--text-muted);margin-bottom:6px;padding:0 4px;">Recently pulled high-rarity items:</div>
-    ${drops.map(d => renderSingleLookupRow(d)).join('')}
-  `;
+  container.innerHTML = drops.map(d => renderSingleLookupRow(d)).join('');
 }
 
 function renderSingleLookupRow(item) {
   const gid = item.game_id || item.game || 'wuwa';
-  const gameName = gid === 'wuwa' ? 'WuWa' : (gid === 'endfield' ? 'Endfield' : (gid === 'silver_palace' ? 'Silver Palace' : 'NTE'));
-  const gameEmoji = gid === 'wuwa' ? '🌊' : (gid === 'endfield' ? '⚔' : (gid === 'silver_palace' ? '🕵️' : '🎲'));
-  const pityText = item.pity ? `<span style="font-family:'JetBrains Mono',monospace;color:#38bdf8;font-weight:600;">${item.pity} pulls</span>` : '';
-  const dateText = item.ts_ms ? fmtTs(item.ts_ms) : '';
-  const rarityBadge = item.rarity ? `<span class="badge ${rarityClass(item.rarity)}">${item.rarity}★</span>` : '';
+  const r = item.rarity || 0;
+  const rColor = r >= 5 ? 'var(--gold)' : 'var(--purple)';
+  const metaRight = `${r ? r + '★' : ''}${r && item.pity ? ' · ' : ''}${item.pity ? 'Pity ' + item.pity : ''}`;
 
   return `
-    <div class="dash-lookup-item" onclick="navigateTo('${gid}')" style="cursor:pointer;" title="Click to open ${gid} history">
-      <div class="dash-lookup-item-left">
-        <span class="lookup-game-badge"><img src="assets/icons/${gid}.webp" class="lookup-game-img" alt="" onerror="this.outerHTML='${gameEmoji}'" /> ${gameName}</span>
+    <div class="dash-lookup-item" onclick="navigateTo('${gid}')" style="cursor:pointer;">
+      <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
         <span class="dash-lookup-name">${escHtml(item.item_name || 'Unknown')}</span>
-        ${rarityBadge}
+        <span style="color:var(--muted);"> · ${escHtml(item.banner_name || '')}</span>
       </div>
-      <div class="dash-lookup-item-right">
-        <span class="dash-lookup-banner">${escHtml(item.banner_name || '')}</span>
-        ${pityText}
-        <span style="color:var(--text-dim);font-size:0.72rem;">${dateText}</span>
-      </div>
+      <span style="font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;color:${rColor};flex-shrink:0;">${metaRight}</span>
     </div>
   `;
 }
@@ -1225,6 +1096,102 @@ function nextWuwaDropPage() {
   }
 }
 
+function isCharacterDrop(d) {
+  const t = String(d.item_type || d.type || '').toLowerCase();
+  if (t === 'character' || t === 'resonator' || t === 'operator') return true;
+  if (t === 'weapon' || t === 'motive' || t === 'arc') return false;
+  return d.endpoint === 'char';
+}
+
+function renderMinDropCard(gameId, d, topRank, elemText = '') {
+  const name = d.item_name || 'Unknown';
+  const initials = name.slice(0, 2);
+  const pity = d.pity || 1;
+  const isTop = d.rarity >= topRank;
+  const avatarSrc = getAvatarSrc(gameId, name);
+  const rawType = String(d.item_type || d.type || (d.kind && d.kind !== 'draw' ? d.kind : '')).toLowerCase();
+  const typeLabel = rawType === 'character'
+    ? (gameId === 'endfield' ? 'Operator' : (gameId === 'wuwa' ? 'Resonator' : 'Character'))
+    : rawType === 'weapon'
+    ? (gameId === 'nte' ? 'Arc' : 'Weapon')
+    : rawType === 'motive'
+    ? 'Motive'
+    : (rawType ? rawType.charAt(0).toUpperCase() + rawType.slice(1) : (isCharacterDrop(d) ? 'Character' : 'Weapon'));
+  // Only render a badge on the avatar for genuine elements (never "Cha"/"Wea"/"Ope"/"Mot")
+  const cleanElem = String(elemText || '').trim();
+  const isTypeWord = /^(char|character|weap|weapon|oper|operator|reso|resonator|motive|arc|drop|item|glider|gift)$/i.test(cleanElem);
+  const elemBadge = (cleanElem && !isTypeWord) ? `<span class="min-drop-elem">${escHtml(cleanElem.slice(0, 3))}</span>` : '';
+  return `
+    <div class="min-drop-card" title="${escHtml(name)} (${d.rarity}★) — Pity ${pity} · ${escHtml(d.banner_name || '')}">
+      <div class="min-drop-avatar${isTop ? ' is-top' : ''}">
+        <span>${escHtml(initials)}</span>
+        <img src="${avatarSrc}" alt="" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" loading="lazy" />
+        ${elemBadge}
+      </div>
+      <div class="min-drop-info">
+        <div class="min-drop-name">${escHtml(name)}</div>
+        <div class="min-drop-meta">Pity ${pity}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderMinDropsSplit(gameId, drops, topRank, getElemFn = null) {
+  const charLabel = gameId === 'wuwa' ? 'Resonators' : (gameId === 'endfield' ? 'Operators' : 'Characters');
+  const wepLabel = gameId === 'nte' ? 'Arcs' : (gameId === 'silver_palace' ? 'Motives' : 'Weapons');
+  const chars = drops.filter(isCharacterDrop);
+  const weps = drops.filter(d => !isCharacterDrop(d));
+
+  const renderGrid = (list, emptyText) => list.length
+    ? `<div class="drops-split-grid">${list.map(d => renderMinDropCard(gameId, d, topRank, getElemFn ? getElemFn(d) : '')).join('')}</div>`
+    : `<div class="drops-split-empty">${escHtml(emptyText)}</div>`;
+
+  return `
+    <div class="drops-split-layout">
+      <div class="drops-split-col">
+        <div class="drops-split-head">
+          <span class="drops-split-title">${charLabel}</span>
+          <span class="drops-split-count">${chars.length}</span>
+        </div>
+        ${renderGrid(chars, `No ${charLabel.toLowerCase()} on this page.`)}
+      </div>
+      <div class="drops-split-col">
+        <div class="drops-split-head">
+          <span class="drops-split-title">${wepLabel}</span>
+          <span class="drops-split-count">${weps.length}</span>
+        </div>
+        ${renderGrid(weps, `No ${wepLabel.toLowerCase()} on this page.`)}
+      </div>
+    </div>
+  `;
+}
+
+function renderMinGroupHeaderHtml(group, gStats, hardPity, ruleSummary) {
+  const curPity = gStats.current_pity ?? 0;
+  const pct = Math.min(100, Math.max(curPity > 0 ? 3 : 0, Math.round((curPity / hardPity) * 100)));
+  let guarantee = gStats.guaranteed_next ? 'Guaranteed Featured' : (ruleSummary || 'Standard Pool');
+  if (gStats.fifty_fifty_won > 0 || gStats.fifty_fifty_lost > 0) {
+    guarantee += ` · 50/50 ${gStats.fifty_fifty_won}W/${gStats.fifty_fifty_lost}L`;
+  }
+  return `
+    <div class="min-group-head">
+      <div>
+        <div class="min-group-title">${escHtml(group.label || group.id)}</div>
+        <div class="min-group-sub">${escHtml(guarantee)}</div>
+      </div>
+      <div class="min-group-pity">
+        <div class="min-group-pity-row">
+          <span style="color:var(--muted);">Current Pity</span>
+          <span style="font-weight:600;color:var(--text);">${curPity} / ${hardPity}</span>
+        </div>
+        <div class="min-group-pity-bar">
+          <div class="min-group-pity-fill" style="width:${pct}%;"></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderWuwaRecentDropsGallery() {
   const container = document.getElementById('wuwa-drops-gallery');
   const countLabel = document.getElementById('wuwa-drops-count-label');
@@ -1236,7 +1203,7 @@ function renderWuwaRecentDropsGallery() {
   const total = allFiltered.length;
 
   if (total === 0) {
-    container.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;padding:12px">No ${_wuwaDropFilterRarity}★ drops recorded yet.</div>`;
+    container.innerHTML = `<div style="color:var(--muted);font-size:12px;padding:8px 0;">No ${_wuwaDropFilterRarity}★ drops recorded yet.</div>`;
     if (countLabel) countLabel.textContent = '0 of 0';
     return;
   }
@@ -1245,34 +1212,12 @@ function renderWuwaRecentDropsGallery() {
   const endIdx = Math.min(startIdx + WUWA_DROP_PAGE_SIZE, total);
   const pageDrops = allFiltered.slice(startIdx, endIdx);
 
-  if (countLabel) countLabel.textContent = `${startIdx + 1}–${endIdx} of ${total}`;
+  if (countLabel) countLabel.textContent = `Showing ${startIdx + 1}–${endIdx} of ${total} item(s)`;
   if (prevBtn) prevBtn.disabled = _wuwaDropGalleryPage === 0;
   if (nextBtn) nextBtn.disabled = endIdx >= total;
 
-  container.innerHTML = pageDrops.map(d => {
-    const visual = getItemVisual(d.item_name);
-    const pity = d.pity || 1;
-    const badgeColorClass = pity <= 30 ? 'early' : (pity <= 65 ? 'mid' : 'high');
-    const starHtml = d.is_featured ? `<span class="drop-featured-star">★</span>` : '';
-    const avatarSrc = getAvatarSrc('wuwa', d.item_name);
-
-    const tooltip = `${escHtml(d.item_name)} (${d.rarity}★)\n` +
-      `Pity: ${pity} pulls\n` +
-      `Banner: ${escHtml(d.banner_name || 'Standard')}\n` +
-      (d.outcome && d.outcome !== 'n/a' ? `Outcome: ${d.outcome.replace('_', ' ')}\n` : '') +
-      `Date: ${fmtTs(d.ts_ms)}`;
-
-    return `
-      <div class="drop-avatar-item rarity-${d.rarity}" data-tooltip="${tooltip}" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;flex-shrink:0;">
-        <div class="drop-avatar-inner" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;border-radius:50%;overflow:hidden;background:${visual.bg};display:flex;align-items:center;justify-content:center;">
-          <span class="avatar-glyph" style="color:${visual.color};font-weight:700">${visual.glyph}</span>
-          <img class="avatar-img" src="${avatarSrc}" alt="${escHtml(d.item_name)}" onerror="this.remove()" loading="lazy" style="position:absolute;top:0;left:0;width:52px;height:52px;max-width:52px;max-height:52px;object-fit:cover;border-radius:50%;z-index:2;display:block;" />
-        </div>
-        ${starHtml}
-        <div class="drop-pity-badge ${badgeColorClass}">${pity}</div>
-      </div>
-    `;
-  }).join('');
+  container.classList.add('drops-split-wrap');
+  container.innerHTML = renderMinDropsSplit('wuwa', pageDrops, 5);
 }
 
 // ─── WuWa Pity Groups Tabs ────────────────────────────────────────
@@ -1514,14 +1459,14 @@ function renderWuwaGroupTabContent(group, gStats) {
     `;
   }
 
-  el.innerHTML = ruleChipsHtml + statsHtml + bannerTabsHtml + `
+  el.innerHTML = `${bannerTabsHtml}<div class="min-group-card">${renderMinGroupHeaderHtml(group, gStats, hardPity, `Soft pity at ~65 · Hard guarantee at ${hardPity} · ${(group.guarantee?.type === 'fifty_fifty') ? '50/50 Active' : '100% / Standard Pool'}`)}
     <div id="wuwa-pull-table-container">
       <div class="loading-state">
         <div class="loading-spinner"></div>
         <p>Loading convene records…</p>
       </div>
     </div>
-  `;
+  </div>`;
 
   loadWuwaHistoryTable(group.id, _wuwaCurrentBanner, 0, hardPity);
 }
@@ -1604,13 +1549,13 @@ function renderWuwaPullTable(container, data, groupId, bannerId, offset, limit, 
 
     const avatarSrc = getAvatarSrc('wuwa', p.item_name);
     return `
-      <tr class="${rc}">
+      <tr class="${rc}${p.rarity === 5 ? ' is-max-rarity' : ''}">
         <td class="pull-no-cell">#${p.pull_no || '—'}</td>
         <td>
           <div class="item-name-cell">
             <div class="table-mini-avatar rarity-${p.rarity}" style="background:${visual.bg}">
               <span class="mini-avatar-glyph" style="color:${visual.color}">${visual.glyph}</span>
-              <img class="mini-avatar-img" src="${avatarSrc}" alt="" onerror="this.remove()" loading="lazy" />
+              <img class="mini-avatar-img" src="${avatarSrc}" alt="" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" loading="lazy" />
             </div>
             <span style="font-weight:600">${escHtml(p.item_name || '—')}</span>
           </div>
@@ -1866,29 +1811,8 @@ function renderNteRecentDropsGallery() {
   if (prevBtn) prevBtn.disabled = _nteDropGalleryPage === 0;
   if (nextBtn) nextBtn.disabled = endIdx >= total;
 
-  container.innerHTML = pageDrops.map(d => {
-    const visual = getItemVisual(d.item_name);
-    const pity = d.pity || 1;
-    const badgeColorClass = pity <= 35 ? 'early' : (pity <= 70 ? 'mid' : 'high');
-    const starHtml = d.is_featured ? `<span class="drop-featured-star">★</span>` : '';
-    const avatarSrc = getAvatarSrc('nte', d.item_name);
-
-    const tooltip = `${escHtml(d.item_name)} (${d.rarity === 5 ? 'S-Rank' : 'A-Rank'})\n` +
-      `Pity: ${pity} pulls\n` +
-      `Board: ${escHtml(d.banner_name || 'Scarborough Fair')}\n` +
-      `Date: ${fmtTs(d.ts_ms)}`;
-
-    return `
-      <div class="drop-avatar-item rarity-${d.rarity}" data-tooltip="${tooltip}" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;flex-shrink:0;">
-        <div class="drop-avatar-inner" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;border-radius:50%;overflow:hidden;background:${visual.bg};display:flex;align-items:center;justify-content:center;">
-          <span class="avatar-glyph" style="color:${visual.color};font-weight:700">${visual.glyph}</span>
-          <img class="avatar-img" src="${avatarSrc}" alt="${escHtml(d.item_name)}" onerror="this.remove()" loading="lazy" style="position:absolute;top:0;left:0;width:52px;height:52px;max-width:52px;max-height:52px;object-fit:cover;border-radius:50%;z-index:2;display:block;" />
-        </div>
-        ${starHtml}
-        <div class="drop-pity-badge ${badgeColorClass}">${pity}</div>
-      </div>
-    `;
-  }).join('');
+  container.classList.add('drops-split-wrap');
+  container.innerHTML = renderMinDropsSplit('nte', pageDrops, 5);
 }
 
 // ─── NTE Pity Groups Tabs ─────────────────────────────────────────
@@ -2053,18 +1977,14 @@ function renderNteGroupTabContent(group, gStats) {
     </div>
   `;
 
-  container.innerHTML = `
-    ${ruleChipsHtml}
-    ${statsHtml}
-
-    <!-- History Table -->
-    <div id="nte-history-table-container" style="margin-top:20px">
+  container.innerHTML = `<div class="min-group-card">${renderMinGroupHeaderHtml(group, gStats, hardPity, `Soft pity at ~70 · Hard guarantee at ${hardPity} · 100% Featured (No 50/50)`)}
+    <div id="nte-history-table-container">
       <div class="loading-state">
         <div class="loading-spinner"></div>
         <p>Loading history records…</p>
       </div>
     </div>
-  `;
+  </div>`;
 
   loadNteHistory(group.id, _nteCurrentBanner, _nteCurrentPage.offset);
 }
@@ -2174,13 +2094,13 @@ function renderNteHistoryTable() {
     const rollNoDisplay = (p.pull_no != null && p.pull_no > 0) ? `#${p.pull_no}` : ((p.pull_number != null && p.pull_number > 0) ? `#${p.pull_number}` : '—');
 
     return `
-      <tr>
+      <tr class="${p.rarity === 5 ? 'is-max-rarity' : ''}">
         <td class="pull-num-cell">${rollNoDisplay}</td>
         <td>
           <div class="item-name-cell">
             <div class="mini-avatar" style="background:${visual.bg}">
               <span class="mini-glyph" style="color:${visual.color}">${visual.glyph}</span>
-              <img class="avatar-img" src="${avatarSrc}" alt="${escHtml(p.item_name)}" onerror="this.remove()" loading="lazy" />
+              <img class="avatar-img" src="${avatarSrc}" alt="${escHtml(p.item_name)}" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" loading="lazy" />
             </div>
             <span class="item-name-text ${p.rarity === 5 ? 'gold' : (p.rarity === 4 ? 'purple' : '')}">${escHtml(p.item_name)}</span>
             ${qtyBadge}
@@ -2234,7 +2154,7 @@ function renderNteHistoryTable() {
                    oninput="onNteHistorySearch(this.value)" />
           </div>
           <!-- NTE Category Filter Pills -->
-          <div class="nte-type-pills" style="display:inline-flex;gap:6px;background:rgba(255,255,255,0.04);padding:3px;border-radius:8px;border:1px solid var(--border-subtle);flex-wrap:wrap">
+          <div class="nte-type-pills">
             <button class="btn btn-sm ${_nteItemTypeFilter === 'all' ? 'btn-primary' : 'btn-secondary'}" style="font-size:0.75rem;padding:3px 10px;" onclick="setNteItemTypeFilter('all')">
               All (${totalInCache})
             </button>
@@ -2767,13 +2687,13 @@ function updateReviewSummaryChips() {
   if (badgeEl) badgeEl.textContent = `${total} Pulls Extracted`;
 
   chipsEl.innerHTML = `
-    <span>Total: <strong style="color:#f8fafc">${total}</strong></span>
+    <span>Total: <strong style="color:var(--text)">${total}</strong></span>
     <span>·</span>
-    <span style="color:#fbbf24">S-Rank: <strong>${sCount}</strong></span>
+    <span style="color:var(--gold)">S-Rank: <strong>${sCount}</strong></span>
     <span>·</span>
-    <span style="color:#c084fc">A-Rank: <strong>${aCount}</strong></span>
+    <span style="color:var(--purple)">A-Rank: <strong>${aCount}</strong></span>
     <span>·</span>
-    <span style="color:#94a3b8">B-Rank: <strong>${bCount}</strong></span>
+    <span style="color:var(--muted)">B-Rank: <strong>${bCount}</strong></span>
     ${giftCount > 0 ? `<span>·</span><span style="color:#facc15">🎁 Points Gift: <strong>${giftCount} (Free)</strong></span>` : ''}
   `;
 }
@@ -2993,36 +2913,11 @@ function renderSilverPalaceRecentDropsGallery() {
   if (prevBtn) prevBtn.disabled = _spDropGalleryPage === 0;
   if (nextBtn) nextBtn.disabled = endIdx >= total;
 
-  container.innerHTML = pageDrops.map(d => {
-    const visual = getItemVisual(d.item_name);
-    const pity = d.pity || 1;
-    const badgeColorClass = pity <= 30 ? 'early' : (pity <= 65 ? 'mid' : 'high');
-    const starHtml = d.is_featured ? `<span class="drop-featured-star">★</span>` : '';
-    const avatarSrc = getAvatarSrc('silver_palace', d.item_name);
+  container.classList.add('drops-split-wrap');
+  container.innerHTML = renderMinDropsSplit('silver_palace', pageDrops, 5, (d) => {
     const charMeta = getSilverPalaceCharMeta(d.item_name);
-    const elemHtml = charMeta?.element_icon
-      ? `<span class="drop-element-badge" title="${escHtml(charMeta.element_name || charMeta.element)}"><img src="${escHtml(charMeta.element_icon)}" alt="${escHtml(charMeta.element_name || '')}" onerror="this.parentElement.remove()" /></span>`
-      : '';
-
-    const tooltip = `${escHtml(d.item_name)} (${d.rarity}★)` +
-      (charMeta ? ` · ${escHtml(charMeta.element_name)}` : '') + `\n` +
-      `Pity: ${pity} pulls\n` +
-      `Banner: ${escHtml(d.banner_name || 'Standard')}\n` +
-      (d.outcome && d.outcome !== 'n/a' ? `Outcome: ${d.outcome.replace('_', ' ')}\n` : '') +
-      `Date: ${fmtTs(d.ts_ms)}`;
-
-    return `
-      <div class="drop-avatar-item rarity-${d.rarity}" data-tooltip="${tooltip}" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;flex-shrink:0;">
-        <div class="drop-avatar-inner" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;border-radius:50%;overflow:hidden;background:${visual.bg};display:flex;align-items:center;justify-content:center;">
-          <span class="avatar-glyph" style="color:${visual.color};font-weight:700">${visual.glyph}</span>
-          <img class="avatar-img" src="${avatarSrc}" alt="${escHtml(d.item_name)}" onerror="this.remove()" loading="lazy" style="position:absolute;top:0;left:0;width:52px;height:52px;max-width:52px;max-height:52px;object-fit:cover;border-radius:50%;z-index:2;display:block;" />
-        </div>
-        ${elemHtml}
-        ${starHtml}
-        <div class="drop-pity-badge ${badgeColorClass}">${pity}</div>
-      </div>
-    `;
-  }).join('');
+    return charMeta?.element_name || charMeta?.element || '';
+  });
 }
 
 function renderSilverPalaceGroups() {
@@ -3193,14 +3088,14 @@ function renderSilverPalaceGroupTabContent(group, gStats) {
     </div>
   `;
 
-  el.innerHTML = ruleChipsHtml + statsHtml + `
+  el.innerHTML = `<div class="min-group-card">${renderMinGroupHeaderHtml(group, gStats, hardPity, `Hard guarantee at ${hardPity} · ${(group.guarantee?.type === 'fifty_fifty') ? '50/50 Active' : 'Standard / Guaranteed'}`)}
     <div id="silver_palace-pull-table-container">
       <div class="loading-state">
         <div class="loading-spinner"></div>
         <p>Loading Revelation records…</p>
       </div>
     </div>
-  `;
+  </div>`;
 
   loadSilverPalaceHistoryTable(group.id, _spCurrentBanner, 0, hardPity);
 }
@@ -3311,13 +3206,13 @@ function renderSilverPalacePullTable(container, data, groupId, bannerId, offset,
       : '<span class="badge" style="background:rgba(168,85,247,0.12);color:#c084fc;border:1px solid rgba(168,85,247,0.25);margin-left:6px;font-size:0.68rem">🎴 Motive</span>';
 
     return `
-      <tr class="${rc}">
+      <tr class="${rc}${p.rarity === 5 ? ' is-max-rarity' : ''}">
         <td class="pull-no-cell">#${p.pull_no || '—'}</td>
         <td>
           <div class="item-name-cell">
             <div class="table-mini-avatar rarity-${p.rarity}" style="background:${visual.bg}">
               <span class="mini-avatar-glyph" style="color:${visual.color}">${visual.glyph}</span>
-              <img class="mini-avatar-img" src="${avatarSrc}" alt="" onerror="this.remove()" loading="lazy" />
+              <img class="mini-avatar-img" src="${avatarSrc}" alt="" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" loading="lazy" />
             </div>
             <span style="font-weight:600">${escHtml(p.item_name || '—')}</span>
             ${elemBadge}
@@ -3373,7 +3268,7 @@ function renderSilverPalacePullTable(container, data, groupId, bannerId, offset,
                    oninput="handleSilverPalaceHistorySearch(this.value)"
                    aria-label="Search revelations">
           </div>
-          <div class="nte-type-pills" style="display:inline-flex;gap:6px;background:rgba(255,255,255,0.04);padding:3px;border-radius:8px;border:1px solid var(--border-subtle);flex-wrap:wrap">
+          <div class="nte-type-pills">
             <button class="btn btn-sm ${_spItemTypeFilter === 'all' ? 'btn-primary' : 'btn-secondary'}" style="font-size:0.75rem;padding:3px 10px;" onclick="setSilverPalaceItemTypeFilter('all')">
               All (${totalInCache})
             </button>
@@ -3477,12 +3372,12 @@ function renderSpLiveCaptureStatus(st) {
   if (listEl) {
     const pools = st.pools || [];
     if (pools.length === 0) {
-      listEl.innerHTML = '<span style="color:#94a3b8;">No banners captured yet.</span>';
+      listEl.innerHTML = '<span style="color:var(--muted);">No banners captured yet.</span>';
     } else {
       listEl.innerHTML = pools.map(p => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);">
-          <span style="color:#f8fafc;font-weight:600;">✓ ${escHtml(p.pool_name || ('Pool ' + p.pool_id))}</span>
-          <span style="color:#34d399;font-size:0.76rem;font-family:'JetBrains Mono',monospace;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:8px;background:var(--success-soft);border:1px solid var(--success);">
+          <span style="color:var(--text);font-weight:600;">✓ ${escHtml(p.pool_name || ('Pool ' + p.pool_id))}</span>
+          <span style="color:var(--success);font-size:12px;font-family:ui-monospace,monospace;">
             ${p.has_token ? 'Token Ready' : 'Rows Captured'}${p.captured_rows ? ` · ${p.captured_rows} rows seen` : ''}
           </span>
         </div>
@@ -3980,30 +3875,8 @@ function renderRecentDropsGallery() {
   if (prevBtn) prevBtn.disabled = _dropGalleryPage === 0;
   if (nextBtn) nextBtn.disabled = endIdx >= total;
 
-  container.innerHTML = pageDrops.map(d => {
-    const visual = getItemVisual(d.item_name);
-    const pity = d.pity || 1;
-    const badgeColorClass = pity <= 30 ? 'early' : (pity <= 65 ? 'mid' : 'high');
-    const starHtml = d.is_featured ? `<span class="drop-featured-star">★</span>` : '';
-    const avatarSrc = getAvatarSrc('endfield', d.item_name);
-
-    const tooltip = `${escHtml(d.item_name)} (${d.rarity}★)\n` +
-      `Pity: ${pity} pulls\n` +
-      `Banner: ${escHtml(d.banner_name || 'Standard')}\n` +
-      (d.outcome && d.outcome !== 'n/a' ? `Outcome: ${d.outcome.replace('_', ' ')}\n` : '') +
-      `Date: ${fmtTs(d.ts_ms)}`;
-
-    return `
-      <div class="drop-avatar-item rarity-${d.rarity}" data-tooltip="${tooltip}" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;flex-shrink:0;">
-        <div class="drop-avatar-inner" style="position:relative;width:52px;height:52px;min-width:52px;max-width:52px;min-height:52px;max-height:52px;border-radius:50%;overflow:hidden;background:${visual.bg};display:flex;align-items:center;justify-content:center;">
-          <span class="avatar-glyph" style="color:${visual.color};font-weight:700">${visual.glyph}</span>
-          <img class="avatar-img" src="${avatarSrc}" alt="${escHtml(d.item_name)}" onerror="this.remove()" loading="lazy" style="position:absolute;top:0;left:0;width:52px;height:52px;max-width:52px;max-height:52px;object-fit:cover;border-radius:50%;z-index:2;display:block;" />
-        </div>
-        ${starHtml}
-        <div class="drop-pity-badge ${badgeColorClass}">${pity}</div>
-      </div>
-    `;
-  }).join('');
+  container.classList.add('drops-split-wrap');
+  container.innerHTML = renderMinDropsSplit('endfield', pageDrops, 6);
 }
 
 function renderEndfieldGroups() {
@@ -4251,14 +4124,14 @@ function renderGroupTabContent(group, gStats) {
     `;
   }
 
-  el.innerHTML = ruleChipsHtml + arsenalEconomyHtml + statsHtml + bannerTabsHtml + `
+  el.innerHTML = `${arsenalEconomyHtml}${bannerTabsHtml}<div class="min-group-card">${renderMinGroupHeaderHtml(group, gStats, hardPity, `Soft pity at ~65 · Hard guarantee at ${hardPity} · ${(group.guarantee?.type === 'fifty_fifty') ? '50/50 Active' : 'Standard / Guaranteed'}`)}
     <div id="pull-table-container">
       <div class="loading-state">
         <div class="loading-spinner"></div>
         <p>Loading pull records…</p>
       </div>
     </div>
-  `;
+  </div>`;
 
   loadHistoryTable('endfield', group.id, _currentBanner, 0, hardPity);
 }
@@ -4351,13 +4224,13 @@ function renderPullTable(container, data, gameId, groupId, bannerId, offset, lim
 
     const avatarSrc = getAvatarSrc('endfield', p.item_name);
     return `
-      <tr class="${rc}">
+      <tr class="${rc}${p.rarity === 6 ? ' is-max-rarity' : ''}">
         <td class="pull-no-cell">#${p.pull_no || '—'}</td>
         <td>
           <div class="item-name-cell">
             <div class="table-mini-avatar rarity-${p.rarity}" style="background:${visual.bg}">
               <span class="mini-avatar-glyph" style="color:${visual.color}">${visual.glyph}</span>
-              <img class="mini-avatar-img" src="${avatarSrc}" alt="" onerror="this.remove()" loading="lazy" />
+              <img class="mini-avatar-img" src="${avatarSrc}" alt="" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" loading="lazy" />
             </div>
             <span style="font-weight:600">${escHtml(p.item_name || '—')}</span>
             ${freeBadge}
@@ -5290,7 +5163,7 @@ function renderD1Snapshots(snapshots) {
     container.innerHTML = `
       <div style="text-align:center;padding:36px 20px;background:var(--bg-surface);border:1px dashed var(--border-subtle);border-radius:var(--radius-sm);">
         <div style="font-size:2rem;margin-bottom:8px;">☁️</div>
-        <div style="font-size:0.92rem;font-weight:600;color:#fff;margin-bottom:4px;">No History Snapshots Yet</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;">No History Snapshots Yet</div>
         <div style="font-size:0.78rem;color:var(--text-muted);max-width:380px;margin:0 auto;">
           Whenever you clear pull history, a safety rollback snapshot is automatically archived to Cloudflare D1 so you never lose your data.
         </div>
@@ -5318,7 +5191,7 @@ function renderD1Snapshots(snapshots) {
         <div class="d1-snapshot-meta">
           <div class="d1-snapshot-title-row">
             <span class="d1-pill-badge ${gInfo.cls}">${gInfo.icon} ${escHtml(gInfo.name)}</span>
-            <span style="color:#f8fafc;">${(s.pull_count || 0).toLocaleString()} pulls</span>
+            <span style="color:var(--text);">${(s.pull_count || 0).toLocaleString()} pulls</span>
             <span class="d1-storage-badge">${storageLabel}</span>
           </div>
           <div class="d1-snapshot-sub-row">
@@ -5326,7 +5199,7 @@ function renderD1Snapshots(snapshots) {
             <span>•</span>
             <span>${reasonLabel}</span>
             <span>•</span>
-            <code style="font-size:0.68rem;color:#94a3b8;">${escHtml(s.snapshot_id)}</code>
+            <code style="font-size:11px;color:var(--muted);">${escHtml(s.snapshot_id)}</code>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
@@ -5455,9 +5328,158 @@ function initSidebarState() {
   }
 }
 
+// ─── Palette Models & /theme-factory Switcher ────────────────────
+const PALETTES = [
+  // Reference Light (3)
+  { id: 'porcelain_cobalt', group: 'light', name: 'Porcelain & Cobalt', tag: 'Crisp White', sw: ['#F4F6F9','#FFFFFF','#18212C','#2E5A88','#9A6B22'] },
+  { id: 'slate_mist', group: 'light', name: 'Architectural Slate', tag: 'Cool Mist', sw: ['#EBEEF2','#F7F8FA','#1E242B','#3E6B89','#9E7434'] },
+  { id: 'studio_chalk', group: 'light', name: 'Studio Chalk & Pine', tag: 'Matte White', sw: ['#F4F4F1','#FFFFFF','#1B1C1E','#3A6655','#A06E26'] },
+  // Reference Mid-Tone (3)
+  { id: 'overcast_slate', group: 'mid', name: 'Overcast Slate & Sky', tag: 'Mid Dim', sw: ['#2B3038','#333942','#ECEEF2','#8AB2C9','#DEC07E'] },
+  { id: 'warm_concrete', group: 'mid', name: 'Concrete & Olive', tag: 'Mid Stone', sw: ['#383A36','#42443F','#F0EFEA','#A7BC8E','#E0BA74'] },
+  { id: 'coastal_fog', group: 'mid', name: 'Coastal Fog & Denim', tag: 'Mid Fog', sw: ['#C8D0D8','#D9E0E7','#17202A','#2F5D80','#8F6323'] },
+  // Reference Dark (4)
+  { id: 'graphite', group: 'dark', name: 'Graphite & Ash', tag: 'Matte Dark', sw: ['#16181C','#1C1F24','#E2E4E9','#7BA696','#D1A96B'] },
+  { id: 'umber', group: 'dark', name: 'Smoked Umber & Linen', tag: 'Warm Dark', sw: ['#171615','#1E1D1B','#EAE5DD','#8FB09C','#D6A969'] },
+  { id: 'fjord_dark', group: 'dark', name: 'Midnight Moss & Pewter', tag: 'Cool Dark', sw: ['#12181B','#182024','#DFE6E9','#6DA7B2','#CDAE72'] },
+  { id: 'basalt_plum', group: 'dark', name: 'Basalt & Mauve', tag: 'Dusk Dark', sw: ['#18151B','#201C24','#E6E1EB','#A98FC4','#D6AA6E'] },
+  // /theme-factory Curated Presets (6)
+  { id: 'ocean_depths', group: 'tf', name: 'Ocean Depths', tag: 'Theme Factory', sw: ['#1A2332','#212C3E','#F1FAEE','#2D8B8B','#A8DADC'] },
+  { id: 'forest_canopy', group: 'tf', name: 'Forest Canopy', tag: 'Theme Factory', sw: ['#FAF9F6','#FFFFFF','#243522','#2D4A2B','#7D8471'] },
+  { id: 'modern_minimalist', group: 'tf', name: 'Modern Minimalist', tag: 'Theme Factory', sw: ['#F2F4F6','#FFFFFF','#263138','#36454F','#708090'] },
+  { id: 'arctic_frost', group: 'tf', name: 'Arctic Frost', tag: 'Theme Factory', sw: ['#EDF3FA','#FAFAFA','#1C2B3D','#4A6FA5','#C0C0C0'] },
+  { id: 'midnight_galaxy', group: 'tf', name: 'Midnight Galaxy', tag: 'Theme Factory', sw: ['#221933','#2B1E3E','#E6E6FA','#A490C2','#4A4E8F'] },
+  { id: 'golden_hour', group: 'tf', name: 'Golden Hour', tag: 'Theme Factory', sw: ['#F6EFE5','#FFFBF5','#3B322C','#B87400','#C1666B'] },
+];
+
+let _activePaletteGroup = 'all';
+
+function initPalette() {
+  let saved = 'porcelain_cobalt';
+  try {
+    const s = localStorage.getItem('aether_palette');
+    if (s && PALETTES.some(p => p.id === s)) saved = s;
+  } catch (e) {}
+  setPalette(saved, false);
+}
+
+function setPalette(id, closeAfter = false) {
+  const found = PALETTES.find(p => p.id === id) || PALETTES[0];
+  document.documentElement.setAttribute('data-palette', found.id);
+  try { localStorage.setItem('aether_palette', found.id); } catch (e) {}
+  const lbl = document.getElementById('top-palette-label');
+  if (lbl) lbl.textContent = found.name;
+  renderPaletteMenu();
+  if (closeAfter) {
+    const pop = document.getElementById('palette-popover');
+    const btn = document.getElementById('top-palette-btn');
+    if (pop) pop.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+}
+window.setPalette = setPalette;
+
+function filterPaletteGroup(grp) {
+  _activePaletteGroup = grp;
+  renderPaletteMenu();
+}
+window.filterPaletteGroup = filterPaletteGroup;
+
+function togglePaletteMenu() {
+  const pop = document.getElementById('palette-popover');
+  const btn = document.getElementById('top-palette-btn');
+  if (!pop) return;
+  const open = pop.classList.toggle('open');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) renderPaletteMenu();
+}
+window.togglePaletteMenu = togglePaletteMenu;
+
+function renderPaletteMenu() {
+  const tabsEl = document.getElementById('palette-group-tabs');
+  const gridEl = document.getElementById('palette-grid');
+  if (!tabsEl || !gridEl) return;
+
+  const activeId = document.documentElement.getAttribute('data-palette') || 'porcelain_cobalt';
+  const groups = [
+    ['all', `All (${PALETTES.length})`],
+    ['light', 'Light (3)'],
+    ['mid', 'Mid (3)'],
+    ['dark', 'Dark (4)'],
+    ['tf', 'Theme Factory (6)'],
+  ];
+
+  tabsEl.innerHTML = groups.map(([k, label]) => `
+    <button type="button" class="palette-group-btn ${_activePaletteGroup === k ? 'active' : ''}" onclick="filterPaletteGroup('${k}')">${label}</button>
+  `).join('');
+
+  const list = _activePaletteGroup === 'all' ? PALETTES : PALETTES.filter(p => p.group === _activePaletteGroup);
+  gridEl.innerHTML = list.map(p => `
+    <button type="button" class="palette-card ${p.id === activeId ? 'active' : ''}" onclick="setPalette('${p.id}', false)">
+      <div class="palette-card-top">
+        <span class="palette-card-name">${escHtml(p.name)}</span>
+        <span class="palette-card-tag">${escHtml(p.tag)}</span>
+      </div>
+      <div class="palette-swatches">
+        ${p.sw.map(hex => `<span class="palette-swatch" style="background:${hex}" title="${hex}"></span>`).join('')}
+      </div>
+    </button>
+  `).join('');
+}
+
+function setupDrawerAndPaletteDismiss() {
+  const closers = [
+    ['export-modal', () => typeof closeExportModal === 'function' && closeExportModal()],
+    ['import-modal', () => typeof closeImportModal === 'function' && closeImportModal()],
+    ['game-running-modal', () => typeof closeGameRunningModal === 'function' && closeGameRunningModal()],
+    ['screenshot-modal', () => typeof closeScreenshotModal === 'function' && closeScreenshotModal()],
+    ['ai-settings-modal', () => typeof closeAiSettingsModal === 'function' && closeAiSettingsModal()],
+    ['d1-history-modal', () => typeof closeD1HistoryModal === 'function' && closeD1HistoryModal()],
+    ['sp-live-capture-modal', () => typeof closeSpLiveCaptureModal === 'function' && closeSpLiveCaptureModal()],
+  ];
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const pop = document.getElementById('palette-popover');
+    if (pop && pop.classList.contains('open')) {
+      pop.classList.remove('open');
+      const btn = document.getElementById('top-palette-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      return;
+    }
+    for (let i = closers.length - 1; i >= 0; i--) {
+      const [id, fn] = closers[i];
+      const modal = document.getElementById(id);
+      if (modal && getComputedStyle(modal).display !== 'none') {
+        fn();
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    const pop = document.getElementById('palette-popover');
+    const btn = document.getElementById('top-palette-btn');
+    if (pop && pop.classList.contains('open') && !pop.contains(e.target) && btn && !btn.contains(e.target)) {
+      pop.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  closers.forEach(([id, fn]) => {
+    const modal = document.getElementById(id);
+    if (!modal || id === 'game-running-modal') return;
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) fn();
+    });
+  });
+}
+
 // ─── Initialization ───────────────────────────────────────────────
 function initApp() {
+  initPalette();
   initSidebarState();
+  setupDrawerAndPaletteDismiss();
   pingHealth();
   checkD1AutoSyncStatus();
   updateTopBarStats();
