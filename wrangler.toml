@@ -1,4 +1,4 @@
-name = "aether-tracker-d1"
+name = "aether-tracker"
 main = "d1/worker.js"
 compatibility_date = "2026-12-01"
 
