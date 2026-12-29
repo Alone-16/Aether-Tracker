@@ -28,11 +28,12 @@
 
   --touch-target-min: 44px;
 
-  --z-topbar:     100;
-  --z-mobile-nav: 120;
-  --z-popover:    260;
-  --z-modal:      500;
-  --z-toast:      900;
+  --z-topbar:          100;
+  --z-drawer-backdrop: 140;
+  --z-drawer:          150;
+  --z-popover:         260;
+  --z-modal:           500;
+  --z-toast:           900;
 
   --safe-top:    env(safe-area-inset-top, 0px);
   --safe-right:  env(safe-area-inset-right, 0px);
@@ -44,8 +45,15 @@
   --nav-surface-muted:   var(--sidebar);
   --nav-surface-glass:   color-mix(in srgb, var(--card) 92%, transparent);
   --nav-border:          var(--border);
-  --nav-active-bg:       var(--primary-soft);
-  --nav-active-fg:       var(--primary);
+  --nav-active-bg:       var(--text);
+  --nav-active-fg:       var(--card);
+  --nav-monogram-bg:     var(--text);
+  --nav-monogram-fg:     var(--card);
+  --nav-hover-bg:        var(--hover);
+  --nav-guide-line:      var(--border);
+  --nav-count-bg:        var(--well);
+  --nav-count-fg:        var(--muted);
+
   --status-synced:       var(--success);
   --status-synced-soft:  var(--success-soft);
   --status-syncing:      var(--primary);
@@ -87,8 +95,17 @@
   --diff-delete-bg:       var(--danger-soft);
   --diff-delete-fg:       var(--danger);
 
-  --mobile-topbar-height:     52px;
-  --mobile-topbar-px:         var(--space-3);
-  --mobile-bottom-nav-height: 60px;
-  --mobile-bottom-nav-radius: var(--radius-pill);
+  --sidebar-width:           248px;
+  --sidebar-collapsed-width: 56px;
+  --sidebar-header-height:   60px;
+  --sidebar-item-radius:     10px;
+
+  --mobile-topbar-height:    52px;
+  --mobile-topbar-px:        var(--space-3);
+
+  --drawer-width:            min(300px, 84vw);
+  --drawer-z:                var(--z-drawer);
+  --drawer-backdrop-z:       var(--z-drawer-backdrop);
+  --drawer-backdrop-bg:      var(--scrim);
+  --drawer-transition:       var(--motion-slow);
 }

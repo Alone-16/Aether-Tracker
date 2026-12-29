@@ -2,9 +2,9 @@
   "$schema": "https://www.designtokens.org/schemas/draft.json",
   "meta": {
     "name": "Aether Tracker Design Tokens",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "architecture": "primitive -> semantic -> component",
-    "note": "Palette hues live in themes.css (16 palettes); this file defines scale primitives, cloud/sync semantic aliases, and component tokens."
+    "note": "Palette hues live in themes.css (16 palettes); this file defines scale primitives, cloud/sync semantic aliases, sidebar/drawer navigation tokens, and component tokens."
   },
   "primitive": {
     "space": {
@@ -42,7 +42,8 @@
     },
     "zIndex": {
       "topbar": { "$value": "100", "$type": "number" },
-      "mobileNav": { "$value": "120", "$type": "number" },
+      "drawerBackdrop": { "$value": "140", "$type": "number" },
+      "drawer": { "$value": "150", "$type": "number" },
       "popover": { "$value": "260", "$type": "number" },
       "modal": { "$value": "500", "$type": "number" },
       "toast": { "$value": "900", "$type": "number" }
@@ -53,8 +54,14 @@
       "surface": { "$value": "var(--card)", "$type": "color" },
       "surfaceMuted": { "$value": "var(--sidebar)", "$type": "color" },
       "border": { "$value": "var(--border)", "$type": "color" },
-      "activeBg": { "$value": "var(--primary-soft)", "$type": "color" },
-      "activeFg": { "$value": "var(--primary)", "$type": "color" }
+      "activeBg": { "$value": "var(--text)", "$type": "color" },
+      "activeFg": { "$value": "var(--card)", "$type": "color" },
+      "monogramBg": { "$value": "var(--text)", "$type": "color" },
+      "monogramFg": { "$value": "var(--card)", "$type": "color" },
+      "hoverBg": { "$value": "var(--hover)", "$type": "color" },
+      "guideLine": { "$value": "var(--border)", "$type": "color" },
+      "countBg": { "$value": "var(--well)", "$type": "color" },
+      "countFg": { "$value": "var(--muted)", "$type": "color" }
     },
     "status": {
       "synced": { "$value": "var(--success)", "$type": "color" },
@@ -105,13 +112,22 @@
       "deleteBg": { "$value": "var(--danger-soft)", "$type": "color" },
       "deleteFg": { "$value": "var(--danger)", "$type": "color" }
     },
+    "sidebar": {
+      "width": { "$value": "248px", "$type": "dimension" },
+      "collapsedWidth": { "$value": "56px", "$type": "dimension" },
+      "headerHeight": { "$value": "60px", "$type": "dimension" },
+      "itemRadius": { "$value": "10px", "$type": "dimension" }
+    },
     "mobileTopbar": {
       "height": { "$value": "52px", "$type": "dimension" },
       "paddingX": { "$value": "var(--space-3)", "$type": "dimension" }
     },
-    "mobileBottomNav": {
-      "height": { "$value": "60px", "$type": "dimension" },
-      "radius": { "$value": "var(--radius-pill)", "$type": "dimension" }
+    "drawer": {
+      "width": { "$value": "min(300px, 84vw)", "$type": "dimension" },
+      "zIndex": { "$value": "var(--z-drawer)", "$type": "number" },
+      "backdropZIndex": { "$value": "var(--z-drawer-backdrop)", "$type": "number" },
+      "backdropBg": { "$value": "var(--scrim)", "$type": "color" },
+      "transition": { "$value": "var(--motion-slow)", "$type": "duration" }
     }
   }
 }
