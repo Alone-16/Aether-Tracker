@@ -36,9 +36,26 @@
       "fast": { "$value": "120ms", "$type": "duration" },
       "base": { "$value": "150ms", "$type": "duration" },
       "slow": { "$value": "240ms", "$type": "duration" }
+    },
+    "touchTarget": {
+      "min": { "$value": "44px", "$type": "dimension" }
+    },
+    "zIndex": {
+      "topbar": { "$value": "100", "$type": "number" },
+      "mobileNav": { "$value": "120", "$type": "number" },
+      "popover": { "$value": "260", "$type": "number" },
+      "modal": { "$value": "500", "$type": "number" },
+      "toast": { "$value": "900", "$type": "number" }
     }
   },
   "semantic": {
+    "nav": {
+      "surface": { "$value": "var(--card)", "$type": "color" },
+      "surfaceMuted": { "$value": "var(--sidebar)", "$type": "color" },
+      "border": { "$value": "var(--border)", "$type": "color" },
+      "activeBg": { "$value": "var(--primary-soft)", "$type": "color" },
+      "activeFg": { "$value": "var(--primary)", "$type": "color" }
+    },
     "status": {
       "synced": { "$value": "var(--success)", "$type": "color" },
       "syncedSoft": { "$value": "var(--success-soft)", "$type": "color" },
@@ -87,6 +104,14 @@
       "updateFg": { "$value": "var(--primary)", "$type": "color" },
       "deleteBg": { "$value": "var(--danger-soft)", "$type": "color" },
       "deleteFg": { "$value": "var(--danger)", "$type": "color" }
+    },
+    "mobileTopbar": {
+      "height": { "$value": "52px", "$type": "dimension" },
+      "paddingX": { "$value": "var(--space-3)", "$type": "dimension" }
+    },
+    "mobileBottomNav": {
+      "height": { "$value": "60px", "$type": "dimension" },
+      "radius": { "$value": "var(--radius-pill)", "$type": "dimension" }
     }
   }
 }

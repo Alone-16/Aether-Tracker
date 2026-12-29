@@ -26,7 +26,26 @@
   --motion-base: 150ms;
   --motion-slow: 240ms;
 
-  /* ── Layer 2: Semantic (Status, Runtime Mode & Surface Utilities) ────── */
+  --touch-target-min: 44px;
+
+  --z-topbar:     100;
+  --z-mobile-nav: 120;
+  --z-popover:    260;
+  --z-modal:      500;
+  --z-toast:      900;
+
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-right:  env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left, 0px);
+
+  /* ── Layer 2: Semantic (Status, Navigation, Runtime Mode & Surface) ──── */
+  --nav-surface:         var(--card);
+  --nav-surface-muted:   var(--sidebar);
+  --nav-surface-glass:   color-mix(in srgb, var(--card) 92%, transparent);
+  --nav-border:          var(--border);
+  --nav-active-bg:       var(--primary-soft);
+  --nav-active-fg:       var(--primary);
   --status-synced:       var(--success);
   --status-synced-soft:  var(--success-soft);
   --status-syncing:      var(--primary);
@@ -67,4 +86,9 @@
   --diff-update-fg:       var(--primary);
   --diff-delete-bg:       var(--danger-soft);
   --diff-delete-fg:       var(--danger);
+
+  --mobile-topbar-height:     52px;
+  --mobile-topbar-px:         var(--space-3);
+  --mobile-bottom-nav-height: 60px;
+  --mobile-bottom-nav-radius: var(--radius-pill);
 }

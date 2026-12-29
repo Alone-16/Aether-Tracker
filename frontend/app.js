@@ -353,7 +353,7 @@ function updateDynamicFavicon(viewId) {
 // ─── Logo Click Handler (Expand if collapsed, navigate if expanded) ──
 function handleBrandLogoClick() {
   const sidebar = document.getElementById('sidebar');
-  if (sidebar && sidebar.classList.contains('collapsed')) {
+  if (window.innerWidth > 640 && sidebar && sidebar.classList.contains('collapsed')) {
     toggleSidebarCollapse();
   } else {
     navigateTo('dashboard');
@@ -371,7 +371,13 @@ function navigateTo(viewId) {
   views.forEach(v => {
     const navBtn = document.getElementById(`nav-item-${v}`);
     if (navBtn) {
-      navBtn.classList.toggle('active', v === viewId);
+      const isActive = v === viewId;
+      navBtn.classList.toggle('active', isActive);
+      if (isActive) {
+        navBtn.setAttribute('aria-current', 'page');
+      } else {
+        navBtn.removeAttribute('aria-current');
+      }
     }
 
     const panel = document.getElementById(`view-${v}`);
@@ -5081,7 +5087,7 @@ function applyRuntimeCapabilitiesUI() {
   const readonlySync = document.getElementById('cloud-readonly-last-sync');
 
   if (badge && badgeLabel) {
-    badge.className = `mode-badge ${isCloud ? 'cloud' : 'local'}`;
+    badge.className = `mode-badge ${isCloud ? 'cloud' : 'local'} mobile-inline-badge`;
     badgeLabel.textContent = isCloud ? 'Cloud View' : 'Local';
     badge.title = isCloud
       ? 'Read-only Cloudflare Edge Viewer backed by D1'
@@ -5466,6 +5472,10 @@ window.toggleSidebarCollapse = toggleSidebarCollapse;
 function initSidebarState() {
   const sidebar = document.getElementById('sidebar');
   if (!sidebar) return;
+  if (window.innerWidth <= 640) {
+    sidebar.classList.remove('collapsed');
+    return;
+  }
   const stored = localStorage.getItem('aether_sidebar_collapsed');
   // For Zen Browser view area or screens <= 1400px, default to collapsed icon rail mode to give max content area
   if (stored === '1' || (stored === null && window.innerWidth <= 1400)) {
@@ -5514,6 +5524,11 @@ function setPalette(id, closeAfter = false) {
   const found = PALETTES.find(p => p.id === id) || PALETTES[0];
   document.documentElement.setAttribute('data-palette', found.id);
   try { localStorage.setItem('aether_palette', found.id); } catch (e) {}
+  const metaTheme = document.getElementById('meta-theme-color');
+  if (metaTheme) {
+    const cardColor = getComputedStyle(document.documentElement).getPropertyValue('--card').trim();
+    if (cardColor) metaTheme.setAttribute('content', cardColor);
+  }
   const lbl = document.getElementById('top-palette-label');
   if (lbl) lbl.textContent = found.name;
   renderPaletteMenu();

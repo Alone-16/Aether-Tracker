@@ -2,7 +2,8 @@
 <html lang="en" data-palette="porcelain_cobalt">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" id="meta-theme-color" content="#FFFFFF">
   <title>Aether Tracker</title>
   <meta name="description" content="Local, private, offline-first gacha tracker for Arknights: Endfield, Wuthering Waves, and more.">
   <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg">
@@ -14,9 +15,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="themes.css?v=sync_v2">
-  <link rel="stylesheet" href="tokens.css?v=sync_v2">
-  <link rel="stylesheet" href="style.css?v=sync_v2">
+  <link rel="stylesheet" href="themes.css?v=mobile_nav_v3">
+  <link rel="stylesheet" href="tokens.css?v=mobile_nav_v3">
+  <link rel="stylesheet" href="style.css?v=mobile_nav_v3">
 </head>
 <body>
 <div class="app-layout">
@@ -35,39 +36,44 @@
       <div class="nav-section-title">Navigation</div>
       
       <!-- 1. Dashboard (Command Center) -->
-      <button class="nav-item active" id="nav-item-dashboard" onclick="navigateTo('dashboard')" title="Dashboard">
+      <button class="nav-item active" id="nav-item-dashboard" onclick="navigateTo('dashboard')" title="Dashboard" aria-label="Dashboard" aria-current="page">
         <span class="nav-icon" aria-hidden="true">⊞</span>
         <span class="nav-label">Dashboard</span>
+        <span class="nav-label-mobile" aria-hidden="true">Home</span>
         <span class="nav-indicator" aria-hidden="true"></span>
       </button>
 
-      <div class="nav-section-title" style="margin-top: 18px;">Games</div>
+      <div class="nav-section-title nav-section-games">Games</div>
 
       <!-- 2. Wuthering Waves -->
-      <button class="nav-item" id="nav-item-wuwa" onclick="navigateTo('wuwa')" title="Wuthering Waves">
+      <button class="nav-item" id="nav-item-wuwa" onclick="navigateTo('wuwa')" title="Wuthering Waves" aria-label="Wuthering Waves">
         <span class="nav-icon" aria-hidden="true"><img src="assets/icons/wuwa.webp" class="sidebar-game-avatar" alt="" onerror="this.replaceWith('WW')" /></span>
         <span class="nav-label">Wuthering Waves</span>
+        <span class="nav-label-mobile" aria-hidden="true">WuWa</span>
         <span class="nav-indicator" aria-hidden="true"></span>
       </button>
 
       <!-- 3. Arknights: Endfield -->
-      <button class="nav-item" id="nav-item-endfield" onclick="navigateTo('endfield')" title="Arknights: Endfield">
+      <button class="nav-item" id="nav-item-endfield" onclick="navigateTo('endfield')" title="Arknights: Endfield" aria-label="Arknights: Endfield">
         <span class="nav-icon" aria-hidden="true"><img src="assets/icons/endfield.webp" class="sidebar-game-avatar" alt="" onerror="this.replaceWith('AE')" /></span>
         <span class="nav-label">Arknights: Endfield</span>
+        <span class="nav-label-mobile" aria-hidden="true">Endfield</span>
         <span class="nav-indicator" aria-hidden="true"></span>
       </button>
 
       <!-- 4. Neverness to Everness -->
-      <button class="nav-item" id="nav-item-nte" onclick="navigateTo('nte')" title="Neverness to Everness">
+      <button class="nav-item" id="nav-item-nte" onclick="navigateTo('nte')" title="Neverness to Everness" aria-label="Neverness to Everness">
         <span class="nav-icon" aria-hidden="true"><img src="assets/icons/nte.webp" class="sidebar-game-avatar" alt="" onerror="this.replaceWith('NTE')" /></span>
         <span class="nav-label">Neverness to Everness</span>
+        <span class="nav-label-mobile" aria-hidden="true">NTE</span>
         <span class="nav-indicator" aria-hidden="true"></span>
       </button>
 
       <!-- 5. Silver Palace -->
-      <button class="nav-item" id="nav-item-silver_palace" onclick="navigateTo('silver_palace')" title="Silver Palace">
+      <button class="nav-item" id="nav-item-silver_palace" onclick="navigateTo('silver_palace')" title="Silver Palace" aria-label="Silver Palace">
         <span class="nav-icon" aria-hidden="true"><img src="assets/icons/silver_palace.webp?v=fandom" class="sidebar-game-avatar" alt="" onerror="this.replaceWith('SP')" /></span>
         <span class="nav-label">Silver Palace</span>
+        <span class="nav-label-mobile" aria-hidden="true">Silver</span>
         <span class="nav-indicator" aria-hidden="true"></span>
       </button>
     </nav>
@@ -90,30 +96,38 @@
   <div class="main-wrapper">
     <!-- Top Bar -->
     <header class="top-bar">
-      <div class="breadcrumbs" id="breadcrumbs">
-        <span class="breadcrumb-item">Overview</span>
-        <span class="breadcrumb-sep">/</span>
-        <span class="breadcrumb-current" id="breadcrumb-current">Dashboard</span>
-      </div>
-      <div class="top-bar-actions">
-        <span class="mode-badge local" id="runtime-mode-badge" title="Runtime mode">
+      <div class="top-bar-leading">
+        <button type="button" class="mobile-brand-btn" onclick="navigateTo('dashboard')" aria-label="Aether Tracker Home" title="Aether Tracker">
+          <span class="brand-monogram">AT</span>
+        </button>
+        <div class="breadcrumbs" id="breadcrumbs">
+          <span class="breadcrumb-item">Overview</span>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumb-current">Dashboard</span>
+        </div>
+        <span class="mode-badge local mobile-inline-badge" id="runtime-mode-badge" title="Runtime mode">
           <span class="mode-badge-dot" aria-hidden="true"></span>
           <span id="runtime-mode-label">Local</span>
         </span>
-        <button class="sync-status-pill local-only-control" id="top-sync-pill" type="button" data-state="offline" onclick="openD1HistoryModal()" title="Cloudflare D1 sync status — click to preview &amp; push">
+      </div>
+      <div class="top-bar-actions">
+        <button class="sync-status-pill local-only-control" id="top-sync-pill" type="button" data-state="offline" onclick="openD1HistoryModal()" title="Cloudflare D1 sync status — click to preview &amp; push" aria-label="Cloudflare D1 sync status">
           <span class="sync-dot" aria-hidden="true"></span>
-          <span id="top-sync-pill-label">Cloud Sync</span>
+          <span class="btn-text" id="top-sync-pill-label">Cloud Sync</span>
         </button>
-        <button class="top-bar-btn" id="top-export-btn" onclick="openExportModal()" title="Export & Backup Pull History">
+        <button class="top-bar-btn" id="top-export-btn" type="button" onclick="openExportModal()" title="Export &amp; Backup Pull History" aria-label="Export pull history">
+          <svg class="top-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           <span class="btn-text">Export</span>
         </button>
-        <button class="top-bar-btn" id="top-import-btn" onclick="openImportModal()" title="Import & Restore Pull History">
+        <button class="top-bar-btn" id="top-import-btn" type="button" onclick="openImportModal()" title="Import &amp; Restore Pull History" aria-label="Import pull history">
+          <svg class="top-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 20h14"/></svg>
           <span class="btn-text">Import</span>
         </button>
-        <button class="top-bar-btn" id="top-d1-history-btn" onclick="openD1HistoryModal()" title="Cloudflare D1 Version History & Rollback Snapshots">
+        <button class="top-bar-btn" id="top-d1-history-btn" type="button" onclick="openD1HistoryModal()" title="Cloudflare D1 Version History &amp; Rollback Snapshots" aria-label="D1 version history">
+          <svg class="top-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
           <span class="btn-text">D1 Rollback</span>
         </button>
-        <button class="top-bar-btn" id="top-palette-btn" type="button" onclick="togglePaletteMenu()" title="Switch color theme / palette" aria-haspopup="true" aria-expanded="false">
+        <button class="top-bar-btn" id="top-palette-btn" type="button" onclick="togglePaletteMenu()" title="Switch color theme / palette" aria-label="Switch color theme" aria-haspopup="true" aria-expanded="false">
           <span class="palette-swatch-dot" aria-hidden="true"></span>
           <span class="btn-text" id="top-palette-label">Palette</span>
         </button>
@@ -124,7 +138,7 @@
           </div>
           <div class="palette-grid" id="palette-grid"></div>
         </div>
-        <div class="quick-stat-chip" id="quick-stat-chip">
+        <div class="quick-stat-chip" id="quick-stat-chip" title="Total Pulls Recorded">
           <span class="chip-label">Total Pulls:</span>
           <span class="chip-val" id="top-total-pulls">—</span>
         </div>
@@ -1616,6 +1630,6 @@
 <!-- Toast notifications -->
 <div id="toast-container" aria-live="assertive"></div>
 
-<script src="app.js?v=minimal_ui_13"></script>
+<script src="app.js?v=mobile_nav_v2"></script>
 </body>
 </html>
