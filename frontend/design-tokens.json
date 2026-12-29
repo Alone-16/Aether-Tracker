@@ -2,9 +2,9 @@
   "$schema": "https://www.designtokens.org/schemas/draft.json",
   "meta": {
     "name": "Aether Tracker Design Tokens",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "architecture": "primitive -> semantic -> component",
-    "note": "Palette hues live in themes.css (16 palettes); this file defines scale primitives, cloud/sync semantic aliases, sidebar/drawer navigation tokens, and component tokens."
+    "note": "Palette hues live in themes.css (16 palettes); this file defines scale primitives, cloud/sync semantic aliases, sidebar/drawer navigation tokens, mobile viewport safe clearance tokens, and component tokens."
   },
   "primitive": {
     "space": {
@@ -39,6 +39,9 @@
     },
     "touchTarget": {
       "min": { "$value": "44px", "$type": "dimension" }
+    },
+    "viewport": {
+      "bottomInset": { "$value": "0px", "$type": "dimension" }
     },
     "zIndex": {
       "topbar": { "$value": "100", "$type": "number" },
@@ -121,6 +124,11 @@
     "mobileTopbar": {
       "height": { "$value": "52px", "$type": "dimension" },
       "paddingX": { "$value": "var(--space-3)", "$type": "dimension" }
+    },
+    "mobileBottom": {
+      "clearance": { "$value": "104px", "$type": "dimension" },
+      "safe": { "$value": "calc(max(var(--mobile-bottom-clearance), calc(var(--browser-bottom-inset) + var(--space-6))) + var(--safe-bottom))", "$type": "dimension" },
+      "overlaySafe": { "$value": "calc(max(var(--space-4), var(--browser-bottom-inset)) + var(--safe-bottom))", "$type": "dimension" }
     },
     "drawer": {
       "width": { "$value": "min(300px, 84vw)", "$type": "dimension" },

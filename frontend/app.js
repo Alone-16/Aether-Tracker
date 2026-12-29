@@ -5763,10 +5763,42 @@ function setupDrawerAndPaletteDismiss() {
   });
 }
 
+// ─── Dynamic Mobile Viewport Bottom Inset ─────────────────────────
+function initMobileViewportInset() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+
+  let rafId = 0;
+  const updateInset = () => {
+    rafId = 0;
+    if (window.innerWidth > 640) {
+      document.documentElement.style.setProperty('--browser-bottom-inset', '0px');
+      return;
+    }
+    if (vv.scale && vv.scale > 1.05) return;
+    const rawInset = window.innerHeight - vv.height - vv.offsetTop;
+    const bottomInset = Number.isFinite(rawInset)
+      ? Math.min(600, Math.max(0, Math.round(rawInset)))
+      : 0;
+    document.documentElement.style.setProperty('--browser-bottom-inset', `${bottomInset}px`);
+  };
+
+  const scheduleUpdate = () => {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(updateInset);
+  };
+
+  updateInset();
+  vv.addEventListener('resize', scheduleUpdate, { passive: true });
+  vv.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+}
+
 // ─── Initialization ───────────────────────────────────────────────
 async function initApp() {
   initPalette();
   initSidebarState();
+  initMobileViewportInset();
   setupDrawerAndPaletteDismiss();
   await initRuntimeCapabilities();
   pingHealth();

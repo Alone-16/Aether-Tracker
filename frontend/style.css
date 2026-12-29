@@ -2798,6 +2798,10 @@ kbd {
 }
 
 @media (max-width: 640px) {
+  html {
+    scroll-padding-bottom: var(--mobile-bottom-safe);
+  }
+
   /* ── Mobile Layout Shell ── */
   .app-layout {
     flex-direction: column;
@@ -2918,7 +2922,7 @@ kbd {
     left: calc(var(--space-3) + var(--safe-left));
     right: calc(var(--space-3) + var(--safe-right));
     width: auto;
-    max-height: calc(100dvh - var(--mobile-topbar-height) - var(--safe-top) - var(--safe-bottom) - 24px);
+    max-height: calc(100dvh - var(--mobile-topbar-height) - var(--safe-top) - var(--mobile-overlay-bottom-safe) - 16px);
     z-index: var(--z-popover);
   }
 
@@ -2954,8 +2958,8 @@ kbd {
     height: 100vh;
     height: 100dvh;
     padding-top: var(--safe-top);
-    padding-bottom: var(--safe-bottom);
     padding-left: var(--safe-left);
+    overscroll-behavior-y: contain;
     background: var(--nav-surface);
     border-right: 1px solid var(--nav-border);
     box-shadow: 8px 0 32px var(--scrim);
@@ -3021,13 +3025,28 @@ kbd {
     align-items: stretch;
   }
 
+  .sidebar .sidebar-nav,
+  .sidebar.collapsed .sidebar-nav {
+    overscroll-behavior-y: contain;
+  }
+
+  .sidebar .sidebar-footer,
+  .sidebar.collapsed .sidebar-footer {
+    padding-bottom: var(--mobile-overlay-bottom-safe);
+  }
+
+  .modal-body {
+    padding-bottom: var(--mobile-bottom-safe);
+    overscroll-behavior-y: contain;
+  }
+
   /* ── Content Clearance & Mobile Spacing ── */
   .main-wrapper {
     min-height: 100dvh;
   }
 
   .content-container {
-    padding: var(--space-3) calc(var(--space-3) + var(--safe-right)) calc(var(--safe-bottom) + var(--space-6)) calc(var(--space-3) + var(--safe-left));
+    padding: var(--space-3) calc(var(--space-3) + var(--safe-right)) var(--mobile-bottom-safe) calc(var(--space-3) + var(--safe-left));
   }
 
   .cloud-readonly-strip {
@@ -3039,7 +3058,7 @@ kbd {
   #toast-container {
     left: calc(var(--space-3) + var(--safe-left));
     right: calc(var(--space-3) + var(--safe-right));
-    bottom: calc(var(--safe-bottom) + var(--space-3));
+    bottom: var(--mobile-overlay-bottom-safe);
     max-width: none;
   }
 
