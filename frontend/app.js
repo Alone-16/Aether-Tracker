@@ -692,14 +692,15 @@ function renderDashboardMasterMetrics(data) {
 
   // Process Running Check
   const runningBadge = document.getElementById('dashboard-running-badge');
-  const anyRunning = games.find(g => g.game_running);
   if (runningBadge) {
+    const anyRunning = !isCloudReadOnly() ? games.find(g => g.game_running) : null;
     if (anyRunning) {
       runningBadge.style.display = 'inline-flex';
       runningBadge.textContent = `${anyRunning.name} Running`;
       runningBadge.onclick = () => openGameRunningModal(anyRunning.id);
     } else {
       runningBadge.style.display = 'none';
+      runningBadge.onclick = null;
     }
   }
 }
@@ -751,7 +752,7 @@ function renderDashboardGameCards(data) {
 
   container.innerHTML = games.map(g => {
     const shortCode = g.id === 'wuwa' ? 'WW' : (g.id === 'endfield' ? 'AE' : (g.id === 'silver_palace' ? 'SP' : 'NTE'));
-    const runningPill = g.game_running
+    const runningPill = (!isCloudReadOnly() && g.game_running)
       ? `<span class="badge badge-running" onclick="event.stopPropagation();openGameRunningModal('${g.id}')">Running</span>`
       : '';
     const win5050 = g.fifty_fifty_won_pct !== null && g.fifty_fifty_won_pct !== undefined
@@ -982,21 +983,24 @@ async function loadWuwaFullView() {
     refreshBtn.onclick = () => triggerRefresh(gameId);
   }
 
-  // Check if refresh is currently running
-  try {
-    const status = await API.get(`/api/games/${gameId}/refresh/status`);
-    if (status && status.state === 'running') {
-      setRefreshRunning(true, gameId);
-      updateRefreshUI(status, gameId);
-      startPolling(gameId);
-    } else {
-      setRefreshRunning(false, gameId);
+  // Check if refresh is currently running (local collector only)
+  if (!isCloudReadOnly()) {
+    try {
+      const status = await API.get(`/api/games/${gameId}/refresh/status`);
+      if (status && status.state === 'running') {
+        setRefreshRunning(true, gameId);
+        updateRefreshUI(status, gameId);
+        startPolling(gameId);
+      } else {
+        setRefreshRunning(false, gameId);
+      }
+    } catch (e) {
+      // Non-fatal
     }
-  } catch (e) {
-    // Non-fatal
+    checkAndDisplayRunningStatus(gameId);
+  } else {
+    updateGameRunningBadge(gameId, false);
   }
-
-  checkAndDisplayRunningStatus(gameId);
   await refreshWuwaData();
 }
 
@@ -1275,7 +1279,7 @@ function renderWuwaGroups() {
         <div class="empty-state">
           <div class="empty-icon">🌊</div>
           <h2>No Convene Data</h2>
-          <p>Click "Auto-Detect &amp; Refresh" or "Import URL / JSON" to load your pulls.</p>
+          <p>${isCloudReadOnly() ? 'No synced pull records yet.' : 'Click "Auto-Detect &amp; Refresh" or "Import URL / JSON" to load your pulls.'}</p>
         </div>`;
     }
   }
@@ -1666,7 +1670,11 @@ function renderWuwaPullTable(container, data, groupId, bannerId, offset, limit, 
 // ═══════════════════════════════════════════════════════════════════
 async function loadNteFullView() {
   const gameId = 'nte';
-  checkAndDisplayRunningStatus(gameId);
+  if (!isCloudReadOnly()) {
+    checkAndDisplayRunningStatus(gameId);
+  } else {
+    updateGameRunningBadge(gameId, false);
+  }
   await refreshNteData();
 }
 
@@ -1817,7 +1825,7 @@ function renderNteRecentDropsGallery() {
 
   if (total === 0) {
     const label = _nteDropFilterRarity === 5 ? 'S-Rank (5★)' : 'A-Rank (4★)';
-    container.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;padding:12px">No ${label} drops recorded yet. Upload a screenshot to extract pulls!</div>`;
+    container.innerHTML = `<div style="color:var(--text-muted);font-size:0.84rem;padding:12px">${isCloudReadOnly() ? `No ${label} drops synced yet.` : `No ${label} drops recorded yet. Upload a screenshot to extract pulls!`}</div>`;
     if (countLabel) countLabel.textContent = '0 of 0';
     return;
   }
@@ -1870,7 +1878,7 @@ function renderNteGroups() {
         <div class="empty-state">
           <div class="empty-icon">🎲</div>
           <h2>No Convene Data Yet</h2>
-          <p>Click "Upload Screenshot (AI Scan)" to parse in-game history with AI Vision.</p>
+          <p>${isCloudReadOnly() ? 'No synced pull records yet.' : 'Click "Upload Screenshot (AI Scan)" to parse in-game history with AI Vision.'}</p>
         </div>`;
     }
   }
@@ -2219,7 +2227,7 @@ function renderNteHistoryTable() {
             </tr>
           </thead>
           <tbody>
-            ${total > 0 ? rows : `<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-muted)">No pulls recorded yet. Click "Upload Screenshot (AI Scan)" above to import.</td></tr>`}
+            ${total > 0 ? rows : `<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-muted)">${isCloudReadOnly() ? 'No synced pull records yet.' : 'No pulls recorded yet. Click "Upload Screenshot (AI Scan)" above to import.'}</td></tr>`}
           </tbody>
         </table>
       </div>
@@ -2249,6 +2257,7 @@ function paginateNteHistory(newOffset) {
 // ─── Neverness to Everness Screenshot Upload & AI Scanner ─────────
 // ═══════════════════════════════════════════════════════════════════
 function openScreenshotModal(gameId = 'nte') {
+  if (isCloudReadOnly()) return;
   const modal = document.getElementById('screenshot-modal');
   if (!modal) return;
 
@@ -2780,18 +2789,21 @@ async function loadSilverPalaceFullView() {
     refreshBtn.onclick = () => triggerRefresh(gameId);
   }
 
-  try {
-    const status = await API.get(`/api/games/${gameId}/refresh/status`);
-    if (status && status.state === 'running') {
-      setRefreshRunning(true, gameId);
-      updateRefreshUI(status, gameId);
-      startPolling(gameId);
-    } else {
-      setRefreshRunning(false, gameId);
-    }
-  } catch (_) {}
-
-  checkAndDisplayRunningStatus(gameId);
+  if (!isCloudReadOnly()) {
+    try {
+      const status = await API.get(`/api/games/${gameId}/refresh/status`);
+      if (status && status.state === 'running') {
+        setRefreshRunning(true, gameId);
+        updateRefreshUI(status, gameId);
+        startPolling(gameId);
+      } else {
+        setRefreshRunning(false, gameId);
+      }
+    } catch (_) {}
+    checkAndDisplayRunningStatus(gameId);
+  } else {
+    updateGameRunningBadge(gameId, false);
+  }
   await ensureSilverPalaceCatalog();
   await refreshSilverPalaceData();
 }
@@ -2974,7 +2986,7 @@ function renderSilverPalaceGroups() {
         <div class="empty-state">
           <div class="empty-icon">🕵️</div>
           <h2>No Revelation Data</h2>
-          <p>Click "Auto-Detect &amp; Refresh" or "Import History" to load your pulls.</p>
+          <p>${isCloudReadOnly() ? 'No synced Revelation records yet.' : 'Click "Auto-Detect &amp; Refresh" or "Import History" to load your pulls.'}</p>
         </div>`;
     }
   }
@@ -3324,7 +3336,7 @@ function renderSilverPalacePullTable(container, data, groupId, bannerId, offset,
             </tr>
           </thead>
           <tbody>
-            ${total > 0 ? rows : `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted)">No Revelations recorded yet. Open Revelation Records in Silver Palace, close the game, and click "Auto-Detect &amp; Refresh".</td></tr>`}
+            ${total > 0 ? rows : `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted)">${isCloudReadOnly() ? 'No synced Revelation records yet.' : 'No Revelations recorded yet. Open Revelation Records in Silver Palace, close the game, and click "Auto-Detect &amp; Refresh".'}</td></tr>`}
           </tbody>
         </table>
       </div>
@@ -3337,6 +3349,7 @@ function renderSilverPalacePullTable(container, data, groupId, bannerId, offset,
 let _spCapturePollTimer = null;
 
 async function openSpLiveCaptureModal() {
+  if (isCloudReadOnly()) return;
   const modal = document.getElementById('sp-live-capture-modal');
   if (!modal) return;
   modal.style.display = 'flex';
@@ -3495,6 +3508,7 @@ async function cancelSpLiveCapture() {
 
 // ─── Clear Game Data Handler ──────────────────────────────────────
 async function confirmClearGameData(gameId) {
+  if (isCloudReadOnly()) return;
   const isAll = gameId === 'all';
   const gameNames = {
     all: 'All Games',
@@ -3590,6 +3604,7 @@ async function updateScannerProviderBadge() {
 }
 
 async function openAiSettingsModal() {
+  if (isCloudReadOnly()) return;
   const modal = document.getElementById('ai-settings-modal');
   if (!modal) return;
   modal.style.display = 'flex';
@@ -3760,20 +3775,23 @@ async function loadEndfieldFullView() {
     refreshBtn.onclick = () => triggerRefresh(gameId);
   }
 
-  try {
-    const status = await API.get(`/api/games/${gameId}/refresh/status`);
-    if (status && status.state === 'running') {
-      setRefreshRunning(true, gameId);
-      updateRefreshUI(status, gameId);
-      startPolling(gameId);
-    } else {
-      setRefreshRunning(false, gameId);
+  if (!isCloudReadOnly()) {
+    try {
+      const status = await API.get(`/api/games/${gameId}/refresh/status`);
+      if (status && status.state === 'running') {
+        setRefreshRunning(true, gameId);
+        updateRefreshUI(status, gameId);
+        startPolling(gameId);
+      } else {
+        setRefreshRunning(false, gameId);
+      }
+    } catch (e) {
+      // Non-fatal
     }
-  } catch (e) {
-    // Non-fatal
+    checkAndDisplayRunningStatus(gameId);
+  } else {
+    updateGameRunningBadge(gameId, false);
   }
-
-  checkAndDisplayRunningStatus(gameId);
   await refreshEndfieldData();
 }
 
@@ -4342,6 +4360,7 @@ function renderPullTable(container, data, gameId, groupId, bannerId, offset, lim
 // ─── Refresh Trigger & Polling (Unified for all games) ────────────
 // ═══════════════════════════════════════════════════════════════════
 async function triggerRefresh(gameId) {
+  if (isCloudReadOnly()) return;
   const errPrefix = getGameDomPrefix(gameId);
   const errBanner = document.getElementById(`${errPrefix}error`);
   const errActions = document.getElementById(`${errPrefix}error-actions`);
@@ -4494,6 +4513,7 @@ function showGameError(msg, hint, gameId = 'endfield', isGameRunning = false) {
 let _activeRunningModalGameId = 'wuwa';
 
 function openGameRunningModal(gameId, data = null) {
+  if (isCloudReadOnly()) return;
   _activeRunningModalGameId = gameId || 'wuwa';
   const modal = document.getElementById('game-running-modal');
   if (!modal) return;
@@ -4599,6 +4619,10 @@ function updateGameRunningBadge(gameId, isRunning) {
 }
 
 async function checkAndDisplayRunningStatus(gameId) {
+  if (isCloudReadOnly()) {
+    updateGameRunningBadge(gameId, false);
+    return;
+  }
   try {
     const data = await API.get(`/api/games/${gameId}/check_running`);
     updateGameRunningBadge(gameId, data.is_running);
@@ -4760,6 +4784,7 @@ let _selectedImportText = null;
 let _importPreviewData = null;
 
 function openImportModal(gameId = null) {
+  if (isCloudReadOnly()) return;
   if (window.innerWidth <= 640) closeMobileDrawer(false);
   _currentImportGameId = gameId || (_activeView === 'endfield' ? 'endfield' : (_activeView === 'nte' ? 'nte' : (_activeView === 'silver_palace' ? 'silver_palace' : 'wuwa')));
   _selectedImportFile = null;
@@ -5080,9 +5105,22 @@ async function initRuntimeCapabilities() {
   applyRuntimeCapabilitiesUI();
 }
 
+function isCloudReadOnly() {
+  return Boolean(
+    _runtimeCapabilities.read_only ||
+    _runtimeCapabilities.mode === 'cloud' ||
+    document.body.classList.contains('cloud-read-only')
+  );
+}
+
 function applyRuntimeCapabilitiesUI() {
   const isCloud = Boolean(_runtimeCapabilities.read_only || _runtimeCapabilities.mode === 'cloud');
   document.body.classList.toggle('cloud-read-only', isCloud);
+  if (isCloud) {
+    document.querySelectorAll('.badge-running').forEach((el) => {
+      el.style.display = 'none';
+    });
+  }
 
   const badge = document.getElementById('runtime-mode-badge');
   const badgeLabel = document.getElementById('runtime-mode-label');
@@ -5182,6 +5220,7 @@ let _d1ActiveFilter = 'all';
 let _d1SnapshotsCache = [];
 
 function openD1HistoryModal() {
+  if (isCloudReadOnly()) return;
   if (window.innerWidth <= 640) closeMobileDrawer(false);
   const modal = document.getElementById('d1-history-modal');
   if (!modal) return;

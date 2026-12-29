@@ -15,9 +15,9 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="themes.css?v=viewport_safe_v1">
-  <link rel="stylesheet" href="tokens.css?v=viewport_safe_v1">
-  <link rel="stylesheet" href="style.css?v=viewport_safe_v1">
+  <link rel="stylesheet" href="themes.css?v=cloud_clean_v1">
+  <link rel="stylesheet" href="tokens.css?v=cloud_clean_v1">
+  <link rel="stylesheet" href="style.css?v=cloud_clean_v1">
 </head>
 <body>
 <div class="app-layout">
@@ -159,7 +159,7 @@
           <div class="privacy-note" id="privacy-note">Local Collector</div>
         </div>
       </div>
-      <div class="cloud-sync-status" id="cloud-sync-status" style="display: none; cursor: pointer;" onclick="openD1HistoryModal()" title="Cloudflare D1 Auto-Sync &amp; Version History (Click to preview, sync, or rollback)">
+      <div class="cloud-sync-status local-only-control" id="cloud-sync-status" style="display: none; cursor: pointer;" onclick="openD1HistoryModal()" title="Cloudflare D1 Auto-Sync &amp; Version History (Click to preview, sync, or rollback)">
         <span class="cloud-sync-dot"></span>
         <span class="cloud-sync-label">☁ D1 Sync</span>
       </div>
@@ -201,11 +201,11 @@
           <svg class="top-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
           <span class="btn-text">Export</span>
         </button>
-        <button class="top-bar-btn" id="top-import-btn" type="button" onclick="openImportModal()" title="Import &amp; Restore Pull History" aria-label="Import pull history">
+        <button class="top-bar-btn local-only-control" id="top-import-btn" type="button" onclick="openImportModal()" title="Import &amp; Restore Pull History" aria-label="Import pull history">
           <svg class="top-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 20h14"/></svg>
           <span class="btn-text">Import</span>
         </button>
-        <button class="top-bar-btn" id="top-d1-history-btn" type="button" onclick="openD1HistoryModal()" title="Cloudflare D1 Version History &amp; Rollback Snapshots" aria-label="D1 version history">
+        <button class="top-bar-btn local-only-control" id="top-d1-history-btn" type="button" onclick="openD1HistoryModal()" title="Cloudflare D1 Version History &amp; Rollback Snapshots" aria-label="D1 version history">
           <svg class="top-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
           <span class="btn-text">D1 Rollback</span>
         </button>
@@ -239,7 +239,7 @@
               <div class="game-header-title-row">
                 <h1 id="dashboard-title">Command Center</h1>
                 <span class="badge badge-verified">Cross-Game Engine</span>
-                <span class="badge badge-running" id="dashboard-running-badge" style="display: none; cursor: pointer;" title="Game or launcher process detected active">Process Active</span>
+                <span class="badge badge-running local-only-control" id="dashboard-running-badge" style="display: none; cursor: pointer;" title="Game or launcher process detected active">Process Active</span>
               </div>
               <p class="game-header-sub" id="dashboard-subtitle">Multi-game pull aggregation, nearest pity guarantees &amp; instant item lookup</p>
             </div>
@@ -247,8 +247,8 @@
 
           <div class="game-header-controls">
             <button class="btn btn-secondary" onclick="openExportModal()" title="Export / Backup All Games">Export All</button>
-            <button class="btn btn-secondary" onclick="openImportModal()" title="Import Pull History">Import</button>
-            <button class="btn btn-secondary" id="dashboard-clear-all-btn" onclick="confirmClearGameData('all')" title="Clear all recorded pull history across all games">Clear All</button>
+            <button class="btn btn-secondary local-only-control" id="dashboard-import-btn" onclick="openImportModal()" title="Import Pull History">Import</button>
+            <button class="btn btn-secondary local-only-control" id="dashboard-clear-all-btn" onclick="confirmClearGameData('all')" title="Clear all recorded pull history across all games">Clear All</button>
             <button class="btn btn-primary" id="dashboard-refresh-all-btn" onclick="loadDashboardFullView(true)" aria-label="Refresh all games data">Refresh Data</button>
           </div>
         </div>
@@ -412,18 +412,18 @@
               <div class="game-header-title-row">
                 <h1 id="wuwa-title">Wuthering Waves</h1>
                 <span class="badge badge-verified" id="wuwa-verified-badge">Verified Rules</span>
-                <span class="badge badge-running" id="wuwa-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('wuwa')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
+                <span class="badge badge-running local-only-control" id="wuwa-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('wuwa')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
               </div>
               <p class="game-header-sub" id="wuwa-subtitle">Kuro Games — Official Convene Log &amp; 50/50 Pity Engine</p>
             </div>
           </div>
 
           <div class="game-header-controls">
-            <button class="btn btn-secondary" id="wuwa-import-btn" onclick="openImportModal('wuwa')">Import History</button>
+            <button class="btn btn-secondary local-only-control" id="wuwa-import-btn" onclick="openImportModal('wuwa')">Import History</button>
             <button class="btn btn-secondary" id="wuwa-export-btn" onclick="openExportModal('wuwa')">Export</button>
-            <button class="btn btn-secondary" id="wuwa-clear-btn" onclick="confirmClearGameData('wuwa')" title="Clear all recorded pulls for Wuthering Waves">Clear History</button>
-            <button class="btn btn-primary" id="wuwa-refresh-btn" aria-label="Refresh pull history">Auto-Detect &amp; Refresh</button>
-            <div class="refresh-status-box" id="wuwa-refresh-status" aria-live="polite"></div>
+            <button class="btn btn-secondary local-only-control" id="wuwa-clear-btn" onclick="confirmClearGameData('wuwa')" title="Clear all recorded pulls for Wuthering Waves">Clear History</button>
+            <button class="btn btn-primary local-only-control" id="wuwa-refresh-btn" aria-label="Refresh pull history">Auto-Detect &amp; Refresh</button>
+            <div class="refresh-status-box local-only-control" id="wuwa-refresh-status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -431,7 +431,7 @@
         <div class="error-banner" id="wuwa-error" style="display:none;" role="alert">
           <div class="error-msg" id="wuwa-error-msg"></div>
           <div class="hint-text" id="wuwa-error-hint"></div>
-          <div class="error-actions" id="wuwa-error-actions" style="display: none; margin-top: 10px;">
+          <div class="error-actions local-only-control" id="wuwa-error-actions" style="display: none; margin-top: 10px;">
             <button class="btn btn-sm btn-alert" onclick="openGameRunningModal('wuwa')">⚠️ View Running Processes &amp; Instructions →</button>
           </div>
         </div>
@@ -560,18 +560,18 @@
                 <h1 id="endfield-title">Arknights: Endfield</h1>
                 <span class="badge badge-verified" id="endfield-verified-badge">Verified Rules</span>
                 <span class="badge badge-unverified" id="unverified-badge" style="display: none;">Review Rules</span>
-                <span class="badge badge-running" id="endfield-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('endfield')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
+                <span class="badge badge-running local-only-control" id="endfield-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('endfield')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
               </div>
               <p class="game-header-sub" id="endfield-subtitle">Gryphline — Headhunting, Arsenal &amp; 120 Spark Tracking</p>
             </div>
           </div>
 
           <div class="game-header-controls">
-            <button class="btn btn-secondary" id="endfield-import-btn" onclick="openImportModal('endfield')">Import History</button>
+            <button class="btn btn-secondary local-only-control" id="endfield-import-btn" onclick="openImportModal('endfield')">Import History</button>
             <button class="btn btn-secondary" id="endfield-export-btn" onclick="openExportModal('endfield')">Export</button>
-            <button class="btn btn-secondary" id="endfield-clear-btn" onclick="confirmClearGameData('endfield')" title="Clear all recorded pulls for Arknights: Endfield">Clear History</button>
-            <button class="btn btn-primary" id="game-refresh-btn" aria-label="Refresh pull history">Auto-Detect &amp; Refresh</button>
-            <div class="refresh-status-box" id="game-refresh-status" aria-live="polite"></div>
+            <button class="btn btn-secondary local-only-control" id="endfield-clear-btn" onclick="confirmClearGameData('endfield')" title="Clear all recorded pulls for Arknights: Endfield">Clear History</button>
+            <button class="btn btn-primary local-only-control" id="game-refresh-btn" aria-label="Refresh pull history">Auto-Detect &amp; Refresh</button>
+            <div class="refresh-status-box local-only-control" id="game-refresh-status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -579,7 +579,7 @@
         <div class="error-banner" id="game-error" style="display:none;" role="alert">
           <div class="error-msg" id="game-error-msg"></div>
           <div class="hint-text" id="game-error-hint"></div>
-          <div class="error-actions" id="game-error-actions" style="display: none; margin-top: 10px;">
+          <div class="error-actions local-only-control" id="game-error-actions" style="display: none; margin-top: 10px;">
             <button class="btn btn-sm btn-alert" onclick="openGameRunningModal('endfield')">⚠️ View Running Processes &amp; Instructions →</button>
           </div>
         </div>
@@ -706,20 +706,20 @@
               <div class="game-header-title-row">
                 <h1 id="nte-title">Neverness to Everness</h1>
                 <span class="badge badge-verified">100% S-Rank Guarantee</span>
-                <span class="badge badge-vision" style="cursor: pointer;" onclick="openScreenshotModal('nte')" title="Upload screenshot for AI parsing">AI Vision Parser</span>
-                <span class="badge badge-running" id="nte-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('nte')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
+                <span class="badge badge-vision local-only-control" style="cursor: pointer;" onclick="openScreenshotModal('nte')" title="Upload screenshot for AI parsing">AI Vision Parser</span>
+                <span class="badge badge-running local-only-control" id="nte-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('nte')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
               </div>
               <p class="game-header-sub" id="nte-subtitle">Hotta Studio — Resonance, Arcs &amp; AI Screenshot Scanner</p>
             </div>
           </div>
 
           <div class="game-header-controls">
-            <button class="btn btn-primary" id="nte-upload-screenshot-btn" onclick="openScreenshotModal('nte')">AI Screenshot Scan</button>
-            <button class="btn btn-secondary" id="nte-ai-settings-btn" onclick="openAiSettingsModal()">AI Settings</button>
-            <button class="btn btn-secondary" id="nte-import-btn" onclick="openImportModal('nte')">Import History</button>
+            <button class="btn btn-primary local-only-control" id="nte-upload-screenshot-btn" onclick="openScreenshotModal('nte')">AI Screenshot Scan</button>
+            <button class="btn btn-secondary local-only-control" id="nte-ai-settings-btn" onclick="openAiSettingsModal()">AI Settings</button>
+            <button class="btn btn-secondary local-only-control" id="nte-import-btn" onclick="openImportModal('nte')">Import History</button>
             <button class="btn btn-secondary" id="nte-export-btn" onclick="openExportModal('nte')">Export</button>
-            <button class="btn btn-secondary" id="nte-clear-btn" onclick="confirmClearGameData('nte')" title="Clear all recorded pulls for Neverness to Everness">Clear History</button>
-            <div class="refresh-status-box" id="nte-refresh-status" aria-live="polite"></div>
+            <button class="btn btn-secondary local-only-control" id="nte-clear-btn" onclick="confirmClearGameData('nte')" title="Clear all recorded pulls for Neverness to Everness">Clear History</button>
+            <div class="refresh-status-box local-only-control" id="nte-refresh-status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -866,19 +866,19 @@
               <div class="game-header-title-row">
                 <h1 id="silver_palace-title">Silver Palace</h1>
                 <span class="badge badge-verified" id="silver_palace-verified-badge">Verified Rules</span>
-                <span class="badge badge-running" id="silver_palace-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('silver_palace')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
+                <span class="badge badge-running local-only-control" id="silver_palace-running-badge" style="display: none; cursor: pointer;" onclick="openGameRunningModal('silver_palace')" title="Game or launcher is currently running. Click for details.">Game/Launcher Running</span>
               </div>
               <p class="game-header-sub" id="silver_palace-subtitle">Elementa Games — Revelation Records &amp; 50/50 Pity Engine</p>
             </div>
           </div>
 
           <div class="game-header-controls">
-            <button class="btn btn-primary" id="silver_palace-live-capture-btn" onclick="openSpLiveCaptureModal()">Live Capture (In-Game)</button>
-            <button class="btn btn-secondary" id="silver_palace-import-btn" onclick="openImportModal('silver_palace')">Import History</button>
+            <button class="btn btn-primary local-only-control" id="silver_palace-live-capture-btn" onclick="openSpLiveCaptureModal()">Live Capture (In-Game)</button>
+            <button class="btn btn-secondary local-only-control" id="silver_palace-import-btn" onclick="openImportModal('silver_palace')">Import History</button>
             <button class="btn btn-secondary" id="silver_palace-export-btn" onclick="openExportModal('silver_palace')">Export</button>
-            <button class="btn btn-secondary" id="silver_palace-clear-btn" onclick="confirmClearGameData('silver_palace')" title="Clear all recorded pulls for Silver Palace">Clear History</button>
-            <button class="btn btn-secondary" id="silver_palace-refresh-btn" aria-label="Refresh pull history" title="Try reading webcache History directly">Auto-Detect &amp; Refresh</button>
-            <div class="refresh-status-box" id="silver_palace-refresh-status" aria-live="polite"></div>
+            <button class="btn btn-secondary local-only-control" id="silver_palace-clear-btn" onclick="confirmClearGameData('silver_palace')" title="Clear all recorded pulls for Silver Palace">Clear History</button>
+            <button class="btn btn-secondary local-only-control" id="silver_palace-refresh-btn" aria-label="Refresh pull history" title="Try reading webcache History directly">Auto-Detect &amp; Refresh</button>
+            <div class="refresh-status-box local-only-control" id="silver_palace-refresh-status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -886,10 +886,10 @@
         <div class="error-banner" id="silver_palace-error" style="display:none;" role="alert">
           <div class="error-msg" id="silver_palace-error-msg"></div>
           <div class="hint-text" id="silver_palace-error-hint"></div>
-          <div class="error-actions" id="silver_palace-error-actions" style="display: none; margin-top: 10px;">
+          <div class="error-actions local-only-control" id="silver_palace-error-actions" style="display: none; margin-top: 10px;">
             <button class="btn btn-sm btn-alert" onclick="openGameRunningModal('silver_palace')">⚠️ View Running Processes &amp; Instructions →</button>
           </div>
-          <div style="margin-top: 10px;">
+          <div class="local-only-control" style="margin-top: 10px;">
             <button class="btn btn-sm btn-primary" onclick="openSpLiveCaptureModal()">📡 Use Live Capture (In-Game) Instead →</button>
           </div>
         </div>
@@ -1708,6 +1708,6 @@
 <!-- Toast notifications -->
 <div id="toast-container" aria-live="assertive"></div>
 
-<script src="app.js?v=viewport_safe_v1"></script>
+<script src="app.js?v=cloud_clean_v1"></script>
 </body>
 </html>
