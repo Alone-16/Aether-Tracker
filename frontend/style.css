@@ -2542,7 +2542,9 @@ kbd {
 .drops-split-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px 10px;
+  padding-top: 4px;
+  padding-right: 4px;
 }
 
 .drops-split-empty {
@@ -2556,22 +2558,21 @@ kbd {
 }
 
 .min-drop-card {
+  position: relative;
   width: 52px;
+  height: 52px;
   flex: 0 0 52px;
   padding: 0;
   border: none;
   background: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  overflow: visible;
 }
 
 .min-drop-avatar {
   position: relative;
   width: 52px;
   height: 52px;
-  border-radius: 12px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
   background: var(--well);
   border: 2px solid var(--purple);
@@ -2581,7 +2582,6 @@ kbd {
   justify-content: center;
   font-size: 12px;
   font-weight: 700;
-  flex-shrink: 0;
 }
 
 .min-drop-avatar.is-top {
@@ -2595,21 +2595,25 @@ kbd {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--radius-pill);
   display: block;
 }
 
 .min-drop-pity {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 3;
+  min-width: 20px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-  min-width: 28px;
-  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 1px 4px;
   border-radius: var(--radius-pill);
-  background: var(--well);
-  border: 1px solid var(--border);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
   color: var(--text);
   text-align: center;
   white-space: nowrap;
