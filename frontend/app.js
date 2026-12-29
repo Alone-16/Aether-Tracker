@@ -1132,6 +1132,7 @@ function renderMinDropCard(gameId, d, topRank, elemText = '') {
   const pity = d.pity || 1;
   const isTop = d.rarity >= topRank;
   const avatarSrc = getAvatarSrc(gameId, name);
+  const pityTier = pity <= 25 ? 'early' : (pity >= 65 ? 'high' : 'mid');
   const rawType = String(d.item_type || d.type || (d.kind && d.kind !== 'draw' ? d.kind : '')).toLowerCase();
   const typeLabel = rawType === 'character'
     ? (gameId === 'endfield' ? 'Operator' : (gameId === 'wuwa' ? 'Resonator' : 'Character'))
@@ -1140,21 +1141,16 @@ function renderMinDropCard(gameId, d, topRank, elemText = '') {
     : rawType === 'motive'
     ? 'Motive'
     : (rawType ? rawType.charAt(0).toUpperCase() + rawType.slice(1) : (isCharacterDrop(d) ? 'Character' : 'Weapon'));
-  // Only render a badge on the avatar for genuine elements (never "Cha"/"Wea"/"Ope"/"Mot")
-  const cleanElem = String(elemText || '').trim();
-  const isTypeWord = /^(char|character|weap|weapon|oper|operator|reso|resonator|motive|arc|drop|item|glider|gift)$/i.test(cleanElem);
-  const elemBadge = (cleanElem && !isTypeWord) ? `<span class="min-drop-elem">${escHtml(cleanElem.slice(0, 3))}</span>` : '';
+  const bannerLabel = d.banner_name ? ` · ${d.banner_name}` : '';
+  const summary = `${name} (${d.rarity}★ ${typeLabel}) — Pity ${pity}${bannerLabel}`;
+  const escSummary = escHtml(summary);
   return `
-    <div class="min-drop-card" title="${escHtml(name)} (${d.rarity}★) — Pity ${pity} · ${escHtml(d.banner_name || '')}">
+    <div class="min-drop-card" title="${escSummary}" aria-label="${escSummary}">
       <div class="min-drop-avatar${isTop ? ' is-top' : ''}">
         <span>${escHtml(initials)}</span>
         <img src="${avatarSrc}" alt="" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()" loading="lazy" />
-        ${elemBadge}
       </div>
-      <div class="min-drop-info">
-        <div class="min-drop-name">${escHtml(name)}</div>
-        <div class="min-drop-meta">Pity ${pity}</div>
-      </div>
+      <span class="min-drop-pity ${pityTier}" aria-hidden="true">${pity}</span>
     </div>
   `;
 }
